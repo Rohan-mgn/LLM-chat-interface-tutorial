@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "source_hashes_unchanged": true,
+  "source_count": 157,
+  "database_unchanged": true,
+  "models_unchanged": true,
+  "environment_settings_unchanged": true,
+  "dependencies_unchanged": true,
+  "regressions": {
+    "focused": {
+      "tests": 139,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "seconds": 307.757
+    },
+    "full": {
+      "tests": 363,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "seconds": 1626.818
+    }
+  },
+  "commands": {
+    "regression": [
+      {
+        "name": "focused",
+        "exit_code": 0,
+        "seconds": 309.273
+      },
+      {
+        "name": "full",
+        "exit_code": 0,
+        "seconds": 1629.603
+      }
+    ],
+    "browser": [
+      {
+        "name": "chat",
+        "exit_code": 0,
+        "seconds": 37.128
+      },
+      {
+        "name": "attachments",
+        "exit_code": 0,
+        "seconds": 12.575
+      },
+      {
+        "name": "drawings",
+        "exit_code": 0,
+        "seconds": 15.133
+      },
+      {
+        "name": "scrolling",
+        "exit_code": 0,
+        "seconds": 4.064
+      },
+      {
+        "name": "composer",
+        "exit_code": 0,
+        "seconds": 3.062
+      },
+      {
+        "name": "reviewer",
+        "exit_code": 0,
+        "seconds": 4.51
+      }
+    ],
+    "live": [
+      {
+        "name": "table-development",
+        "exit_code": 0,
+        "seconds": 45.254
+      },
+      {
+        "name": "table-historical-regression",
+        "exit_code": 0,
+        "seconds": 56.143
+      },
+      {
+        "name": "complete-context",
+        "exit_code": 0,
+        "seconds": 108.184
+      },
+      {
+        "name": "book",
+        "exit_code": 0,
+        "seconds": 52.078
+      },
+      {
+        "name": "drawings",
+        "exit_code": 0,
+        "seconds": 35.559
+      },
+      {
+        "name": "planner",
+        "exit_code": 0,
+        "seconds": 19.023
+      },
+      {
+        "name": "retrieval-historical",
+        "exit_code": 0,
+        "seconds": 210.895
+      }
+    ],
+    "performance": [
+      {
+        "name": "baseline",
+        "exit_code": 0,
+        "seconds": 39.561
+      },
+      {
+        "name": "candidate",
+        "exit_code": 0,
+        "seconds": 35.544
+      }
+    ]
+  },
+  "matched_performance": [
+    {
+      "application": "baseline",
+      "case": "water-cycle-child",
+      "cache": "cold",
+      "total_seconds": 10.843,
+      "first_released_ms": 9671.14,
+      "preparation_ms": null,
+      "verification_ms": null,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 909,
+          "eval_count": 235,
+          "prompt_eval_duration": 341878000,
+          "eval_duration": 2828702000
+        }
+      ],
+      "estimated_input_tokens": 759,
+      "repair_attempts": null,
+      "errors": [],
+      "python_lifetime_peak_bytes": 89481216,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "baseline",
+      "case": "water-cycle-child",
+      "cache": "warm",
+      "total_seconds": 4.092,
+      "first_released_ms": 3269.43,
+      "preparation_ms": null,
+      "verification_ms": null,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 909,
+          "eval_count": 235,
+          "prompt_eval_duration": 186999000,
+          "eval_duration": 2842579000
+        }
+      ],
+      "estimated_input_tokens": 759,
+      "repair_attempts": null,
+      "errors": [],
+      "python_lifetime_peak_bytes": 90996736,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "baseline",
+      "case": "maintenance-study",
+      "cache": "cold",
+      "total_seconds": 6.406,
+      "first_released_ms": 5562.97,
+      "preparation_ms": null,
+      "verification_ms": null,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 907,
+          "eval_count": 251,
+          "prompt_eval_duration": 329827000,
+          "eval_duration": 3028671000
+        }
+      ],
+      "estimated_input_tokens": 773,
+      "repair_attempts": null,
+      "errors": [],
+      "python_lifetime_peak_bytes": 92475392,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "baseline",
+      "case": "maintenance-study",
+      "cache": "warm",
+      "total_seconds": 4.068,
+      "first_released_ms": 3462.53,
+      "preparation_ms": null,
+      "verification_ms": null,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 907,
+          "eval_count": 241,
+          "prompt_eval_duration": 114454000,
+          "eval_duration": 3079330000
+        }
+      ],
+      "estimated_input_tokens": 773,
+      "repair_attempts": null,
+      "errors": [],
+      "python_lifetime_peak_bytes": 93585408,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "candidate",
+      "case": "water-cycle-child",
+      "cache": "cold",
+      "total_seconds": 6.139,
+      "first_released_ms": 5449.76,
+      "preparation_ms": 9.97,
+      "verification_ms": 12.91,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 949,
+          "eval_count": 235,
+          "prompt_eval_duration": 334581000,
+          "eval_duration": 2847758000
+        }
+      ],
+      "estimated_input_tokens": 759,
+      "repair_attempts": 0,
+      "errors": [],
+      "python_lifetime_peak_bytes": 89206784,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "candidate",
+      "case": "water-cycle-child",
+      "cache": "warm",
+      "total_seconds": 4.013,
+      "first_released_ms": 3256.78,
+      "preparation_ms": 6.34,
+      "verification_ms": 10.71,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 949,
+          "eval_count": 235,
+          "prompt_eval_duration": 179149000,
+          "eval_duration": 2846358000
+        }
+      ],
+      "estimated_input_tokens": 759,
+      "repair_attempts": 0,
+      "errors": [],
+      "python_lifetime_peak_bytes": 91475968,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "candidate",
+      "case": "maintenance-study",
+      "cache": "cold",
+      "total_seconds": 6.071,
+      "first_released_ms": 5448.6,
+      "preparation_ms": 6.53,
+      "verification_ms": 12.34,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 947,
+          "eval_count": 242,
+          "prompt_eval_duration": 333098000,
+          "eval_duration": 2931072000
+        }
+      ],
+      "estimated_input_tokens": 773,
+      "repair_attempts": 0,
+      "errors": [],
+      "python_lifetime_peak_bytes": 92508160,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    },
+    {
+      "application": "candidate",
+      "case": "maintenance-study",
+      "cache": "warm",
+      "total_seconds": 4.227,
+      "first_released_ms": 3519.66,
+      "preparation_ms": 5.78,
+      "verification_ms": 12.1,
+      "calls": 1,
+      "call_breakdown": {
+        "generation": 1
+      },
+      "tokens": [
+        {
+          "purpose": "generation",
+          "prompt_eval_count": 947,
+          "eval_count": 242,
+          "prompt_eval_duration": 252925000,
+          "eval_duration": 3036940000
+        }
+      ],
+      "estimated_input_tokens": 773,
+      "repair_attempts": 0,
+      "errors": [],
+      "python_lifetime_peak_bytes": 92856320,
+      "model_residency": [
+        {
+          "name": "llama3.2:3b",
+          "size": 4075164794,
+          "size_vram": 4075164794
+        }
+      ]
+    }
+  ],
+  "performance_limits": "Two exposed cases per cache condition; no p95 or general speedup claim. Cold model residency only. Python lifetime peak and Ollama residency exclude GPU/OS peaks. Baseline separate preparation/verification timing unavailable.",
+  "acceptance": {
+    "engineering_regressions": "Passed",
+    "automated_answer_quality": "Not Qualified",
+    "experimental_planner": "Not Qualified",
+    "general_human": "Pending",
+    "real_pid_human": "Pending",
+    "release_owner": "Pending",
+    "remote_review": "Not Implemented"
+  },
+  "unperformed_security_probe": "Actual file symlink requires unavailable Windows privilege; recorded skipped. Directory-junction export rejection separately passed.",
+  "documentation_sha256": {
+    "STAGE9_COMPLETION_REPORT.md": "ea4f5e821d043c36bf603e4b45b926a337659f68b02127ad7056cc4afaf73619",
+    "IMPLEMENTATION_STATUS.md": "3cdbd33ee1d1d1fb2395d1a4bce856780e42b553e95c1bde91a707a9a86d010a"
+  }
+}

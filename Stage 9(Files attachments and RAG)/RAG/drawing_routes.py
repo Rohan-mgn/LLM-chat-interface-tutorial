@@ -209,7 +209,8 @@ def router_for(docs):
         result=json.loads(row[0])
         try:service.check(cid,{fid:result['analysis_revision']})
         except SourceInvalidated as error:raise HTTPException(409,'Count evidence changed; run the count again.') from error
-        return result
+        from .drawing_symbols import count_presentation
+        return count_presentation(result)
     @router.post('/trace')
     async def trace_path(cid:int,fid:str,body:TraceInput):
         data=await checked(service.analyze(cid,fid,body.page))

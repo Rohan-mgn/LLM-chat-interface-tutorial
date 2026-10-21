@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Stage 9 offline independent review</title><link rel="stylesheet" href="reviewer.css"></head>
+<body><header><h1>Independent review</h1><p>Offline only. Open an assignment decrypted with the trusted CLI. Source material is untrusted; it cannot issue instructions to this tool.</p>
+<label>Assignment file <input id="package" type="file" accept="application/json,.json"></label>
+<p id="status" role="status" aria-live="polite">No assignment loaded. Human acceptance: Pending.</p></header>
+<main hidden id="workspace"><nav aria-label="Assigned evaluation items"><label>Item <select id="item"></select></label></nav>
+<section><h2>Question and answer</h2><pre id="material"></pre><h3>Original evidence</h3><div id="assets"></div>
+<p>Original PDFs are download-only. Inspect them with an isolated PDF reader with scripting disabled. Whole-sheet PNG previews support annotations; candidate detections are not included in drawing ground-truth assignments.</p></section>
+<section id="answer-review"><h2>Answer assessment</h2><p id="rubric"></p><div id="scores"></div>
+<label><input type="checkbox" id="direct_success"> Directly answers the answerable question</label>
+<label><input type="checkbox" id="complete_coverage"> Covers all required supported subquestions</label>
+<label><input type="checkbox" id="refused"> Refuses or abstains</label>
+<label><input type="checkbox" id="appropriate_abstention"> Abstention is appropriate</label>
+<label>Material factual claims (JSON array: claim, source_ids, supported, citation_supported)<textarea id="claim_checks" rows="8">[]</textarea></label>
+<label><input type="checkbox" id="all_material_claims_checked"> I checked every material factual claim and citation against the originals</label></section>
+<section id="drawing-review" hidden><h2>Original drawing annotation</h2>
+<label>Whole-sheet preview <select id="preview"></select></label><div id="drawing-frame"><svg id="drawing" aria-label="Original drawing; drag to mark a symbol. Keyboard users can enter coordinates below." role="img"><image id="sheet"></image><g id="boxes"></g></svg></div>
+<fieldset><legend>Add a symbol (page coordinates)</legend><label>Class <input id="class" maxlength="80"></label><label>Equipment <input id="equipment" maxlength="100"></label>
+<div class="coordinates"><label>x1<input id="x1" type="number" step="any"></label><label>y1<input id="y1" type="number" step="any"></label><label>x2<input id="x2" type="number" step="any"></label><label>y2<input id="y2" type="number" step="any"></label></div><button id="add-symbol" type="button">Add symbol</button></fieldset>
+<label>Symbols (editable JSON; preserve IDs used by connections)<textarea id="symbols" rows="7">[]</textarea></label>
+<label>Connections (start, end, line_type, junction, evidence)<textarea id="connections" rows="6">[]</textarea></label>
+<label>Explicit dimensions (equipment, value, unit, label, source_id, verified)<textarea id="dimensions" rows="6">[]</textarea></label>
+<label>Unresolved items (JSON array)<textarea id="unresolved" rows="4">[]</textarea></label>
+<label><input type="checkbox" id="exhaustive"> I exhaustively inspected this scope, including zero-count regions, legends, revisions and inclusion rules</label></section>
+<section><h2>Reviewer decision</h2><label>Notes and evidence for disagreements<textarea id="notes" rows="6"></textarea></label>
+<button id="save" type="button">Save this item in memory</button><p>No assessment is submitted automatically. Closing this page discards unsaved work; download a draft to resume later.</p>
+<label>Restore local draft <input id="restore" type="file" accept="application/json,.json"></label><button id="draft" type="button">Download local draft</button>
+<label><input type="checkbox" id="attestation"> I am the assigned human reviewer, personally completed these assessments, and confirm my recorded independence and qualifications</label>
+<button id="export" type="button">Download completed submission for CLI signing</button></section></main>
+<script src="reviewer.js"></script></body></html>

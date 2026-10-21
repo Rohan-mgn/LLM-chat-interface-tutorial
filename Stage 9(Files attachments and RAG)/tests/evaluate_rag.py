@@ -147,7 +147,11 @@ def main():
                     "model_ms":debug.get("timings_ms",{}).get("model_inference"),
                     "model_calls":debug.get("model_call_count"),"metrics":debug.get("timings_ms",{}),
                     "answer":response if args.live or is_tool else None,
-                    "errors":[e.get("message") for e in events if e["type"]=="error"]}
+                    "errors":[e.get("message") for e in events if e["type"]=="error"],
+                    "claim_validation":debug.get("claim_gate"),
+                    "acquisition":debug.get("acquisition"),
+                    "acquisition_coverage":debug.get("qa_context_coverage"),
+                    "released_equals_persisted":''.join(e.get('content','') for e in events if e["type"]=="delta")==response}
                 results.append(record)
                 print(json.dumps({k:record[k] for k in ("id","status","route_correct","total_ms")}),flush=True)
                 groups=defaultdict(list)

@@ -86,7 +86,15 @@ async def prepare(docs,job,question,files,_kind=None):
     service=Drawings(docs);answers=[];tools=[]
     for file in selected:
         job['queue'].put_nowait({'type':'status','message':'Inspecting native drawing geometry and title-block evidence...'})
-        data=await service.analyze(job['conversation_id'],file['id'],page)
+        try:
+            data=await service.analyze(job['conversation_id'],file['id'],page)
+        except (OSError,TimeoutError) as error:
+            # Worker/process failures are not evidence of zero symbols, and are
+            # unrelated to the answering model. Preserve a narrow safe refusal.
+            answers.append('**Unverified:** native drawing analysis is unavailable for '+escape(file['original_filename'])+
+                '. The requested count, dimension or connection could not be verified; no engineering result has been established.')
+            job.setdefault('drawing_unavailable',[]).append({'file_id':file['id'],'page':page,'reason':type(error).__name__})
+            continue
         evidence_revision=service.revision(job['conversation_id'],file['id'])
         from .drawing_annotations import latest,trace_reviewed
         corrections=latest(service,job['conversation_id'],file['id'])
@@ -106,8 +114,10 @@ async def prepare(docs,job,question,files,_kind=None):
             else:
                 pages=list(range(1,data['page_count']+1)) if re.search(r'\b(all pages|across)\b',question,re.I) else [page]
                 counted=await service.count(job['conversation_id'],file['id'],pages,matching[0])
-                answer=f"**{counted['label']}: {counted['count']}** matches for {escape(templates[matching[0]]['name'])} in PDF page(s) {', '.join(map(str,pages))}."
-                if counted['label']!='Exact':answer+=' This is not an independently verified total; missed or misclassified symbols remain possible.'
+                answer=f"**{counted['display_label']}: {counted['count']}** matches for {escape(templates[matching[0]]['name'])} in PDF page(s) {', '.join(map(str,pages))}."
+                if counted['label']=='Exact':
+                    answer+=' This is a local reviewer attestation. Independent expert acceptance remains Pending.'
+                else:answer+=' This is not an independently verified total; missed or misclassified symbols remain possible.'
                 result.update(counted);regions=counted['detections']
         elif kind=='dimension':
             result.update(dimensions=data['dimensions'],not_to_scale=data['not_to_scale']);regions=data['dimensions']
@@ -151,5 +161,6 @@ async def prepare(docs,job,question,files,_kind=None):
     service.check(job['conversation_id'],job['drawing_versions'])
     return {'sources':[],'tools':tools,'direct':'\n\n'.join(answers),'instructions':'',
         'debug':{'route':'DRAWING_'+kind.upper(),'original_query':question,
+            'drawing_unavailable':job.get('drawing_unavailable',[]),
             'drawing_context':{'files':{f['id']:f['sha256'] for f in selected},'page':page,'kind':kind},
             'claim_gate':{'before_release':True,'method':'deterministic_drawing_tool','independent_semantic_verification':False}}}

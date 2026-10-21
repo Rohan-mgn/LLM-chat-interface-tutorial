@@ -1,0 +1,2778 @@
+{
+  "kind": "two development smoke scenarios, not full acceptance",
+  "timing_limitations": "One run per case/strategy; regression work may overlap. Not a percentage speedup or model-quality proof.",
+  "ingestion": "Isolated fixture ingestion; real configured Ollama chat model during timed answering.",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "instruction_suffix": "",
+  "instruction_suffix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows": [
+    {
+      "case": "water-cycle-child",
+      "strategy": "forced_hierarchical_control",
+      "question": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+      "document_sha256": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+      "status": {
+        "type": "done",
+        "status": "completed",
+        "generation_id": "758d47fe-02d5-477c-87d8-2f20e480aa19"
+      },
+      "errors": [],
+      "seconds": 8.721,
+      "answer": "### Evaporation\n\nThe sun warms water in lakes. [SOURCE_7ee22bed4883d1975af470e3]\n\nSome liquid water becomes water vapor and rises into the air. [SOURCE_7ee22bed4883d1975af470e3]\n\n### Condensation\n\nHigher air is cooler. [SOURCE_9a87e13f13a0c6d7c0608636]\n\nWater vapor becomes tiny liquid drops that form clouds. [SOURCE_9a87e13f13a0c6d7c0608636]\n\n### Precipitation\n\nWhen drops become heavy, they fall as rain. [SOURCE_81730204a79fc5a3c6b692c1]\n\nThe water returns to streams and lakes. [SOURCE_81730204a79fc5a3c6b692c1]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "required_terms_present": {
+        "evaporation": true,
+        "condensation": true,
+        "precipitation": true
+      },
+      "details": {
+        "route": "SUMMARIZE_DOCUMENT",
+        "original_query": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "SUMMARIZE_DOCUMENT",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+          "files": [
+            {
+              "id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "name": "lesson.md"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+          "authorized_files": [
+            "e7aaa900a9d94b5cbb07cde032741cf8"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v2-compact-evidence",
+        "coverage_manifest": {
+          "version": 1,
+          "required_sections": [
+            {
+              "id": "9f261ba99a31b6e04dc051d8",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "location": {
+                "section": "Evaporation"
+              },
+              "source_ids": [
+                "SOURCE_e679341e13203d7057d0943d",
+                "SOURCE_7ee22bed4883d1975af470e3"
+              ]
+            },
+            {
+              "id": "5870484c384839cfbb7e8d43",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "location": {
+                "section": "Condensation"
+              },
+              "source_ids": [
+                "SOURCE_a5c09972733393df4617ca9c",
+                "SOURCE_9a87e13f13a0c6d7c0608636"
+              ]
+            },
+            {
+              "id": "d62a456a3f43f2673edf3e3a",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "location": {
+                "section": "Precipitation"
+              },
+              "source_ids": [
+                "SOURCE_d04fe9860ea58747131895c8",
+                "SOURCE_81730204a79fc5a3c6b692c1"
+              ]
+            }
+          ],
+          "extraction": [
+            {
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "coverage": {
+                "complete": true,
+                "unreadable": [],
+                "vision": false,
+                "warning": null
+              }
+            }
+          ],
+          "answer_checked": true
+        },
+        "calls": 1,
+        "elapsed_seconds": 3.52,
+        "coverage": "all readable blocks",
+        "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "summary_prompt_version": "summary-v4-task-aware",
+        "final_reductions": 0,
+        "summary_cache_writes": 1,
+        "acquisition": "hierarchical_complete",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hierarchical_complete",
+          "documents": [
+            {
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_e679341e13203d7057d0943d",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "a85c3004a0e0443ba581366aa488c751720932ac3dc50c052e60ec546f074c02",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_7ee22bed4883d1975af470e3",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "3c11c830f8a955985f0d0778a2656e72264c597c10e44c029e53b2d0ebfd34e3",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_a5c09972733393df4617ca9c",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "2bca22703bf59ca1d3075ae3a0b138aaaeb69959712ab6e0fb315da5c807418e",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_9a87e13f13a0c6d7c0608636",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "8da35a98cd271104d64d777b0e1f00bc2e3f8dbc0f0157c9bb69763fe0956f3c",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_d04fe9860ea58747131895c8",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "ec5ad1e150bd860df5922e64ab06a8c7aa3aa6cd3915cb4d4d719fcab22c5051",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_81730204a79fc5a3c6b692c1",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "text_fingerprint": "ee9ce3adc35f7b7153dfc22a891ae6ae4a2c80b7a19bb231323a1e88af73cad1",
+              "origin": "native"
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "a22adc92ea196c5351ab137751c20d40d811e5ea9658ab0b362661c361d8b2df",
+          "files": [
+            {
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+            "subquestions": [
+              "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order."
+            ],
+            "scope": [
+              "e7aaa900a9d94b5cbb07cde032741cf8"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_e679341e13203d7057d0943d",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Evaporation",
+                "heading_level": 1,
+                "section": "Evaporation",
+                "paragraph": 1,
+                "id": "BLOCK_e679341e13203d7057d0943d",
+                "parent_id": "PARENT_2b91194cee78b75a3025ded0",
+                "block_index": 0,
+                "start": 0,
+                "end": 13,
+                "logical_group": "BLOCK_e679341e13203d7057d0943d"
+              },
+              "text_sha256": "a85c3004a0e0443ba581366aa488c751720932ac3dc50c052e60ec546f074c02"
+            },
+            {
+              "id": "SOURCE_7ee22bed4883d1975af470e3",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Evaporation",
+                "heading_level": 1,
+                "section": "Evaporation",
+                "paragraph": 2,
+                "id": "BLOCK_7ee22bed4883d1975af470e3",
+                "parent_id": "PARENT_2b91194cee78b75a3025ded0",
+                "block_index": 1,
+                "start": 0,
+                "end": 91,
+                "logical_group": "BLOCK_7ee22bed4883d1975af470e3"
+              },
+              "text_sha256": "3c11c830f8a955985f0d0778a2656e72264c597c10e44c029e53b2d0ebfd34e3"
+            },
+            {
+              "id": "SOURCE_a5c09972733393df4617ca9c",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Condensation",
+                "heading_level": 1,
+                "section": "Condensation",
+                "paragraph": 3,
+                "id": "BLOCK_a5c09972733393df4617ca9c",
+                "parent_id": "PARENT_23588c0f6d420dde01a9cef9",
+                "block_index": 2,
+                "start": 0,
+                "end": 14,
+                "logical_group": "BLOCK_a5c09972733393df4617ca9c"
+              },
+              "text_sha256": "2bca22703bf59ca1d3075ae3a0b138aaaeb69959712ab6e0fb315da5c807418e"
+            },
+            {
+              "id": "SOURCE_9a87e13f13a0c6d7c0608636",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Condensation",
+                "heading_level": 1,
+                "section": "Condensation",
+                "paragraph": 4,
+                "id": "BLOCK_9a87e13f13a0c6d7c0608636",
+                "parent_id": "PARENT_23588c0f6d420dde01a9cef9",
+                "block_index": 3,
+                "start": 0,
+                "end": 77,
+                "logical_group": "BLOCK_9a87e13f13a0c6d7c0608636"
+              },
+              "text_sha256": "8da35a98cd271104d64d777b0e1f00bc2e3f8dbc0f0157c9bb69763fe0956f3c"
+            },
+            {
+              "id": "SOURCE_d04fe9860ea58747131895c8",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Precipitation",
+                "heading_level": 1,
+                "section": "Precipitation",
+                "paragraph": 5,
+                "id": "BLOCK_d04fe9860ea58747131895c8",
+                "parent_id": "PARENT_1965b93ea4f8eca8ea3e1c67",
+                "block_index": 4,
+                "start": 0,
+                "end": 15,
+                "logical_group": "BLOCK_d04fe9860ea58747131895c8"
+              },
+              "text_sha256": "ec5ad1e150bd860df5922e64ab06a8c7aa3aa6cd3915cb4d4d719fcab22c5051"
+            },
+            {
+              "id": "SOURCE_81730204a79fc5a3c6b692c1",
+              "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Precipitation",
+                "heading_level": 1,
+                "section": "Precipitation",
+                "paragraph": 6,
+                "id": "BLOCK_81730204a79fc5a3c6b692c1",
+                "parent_id": "PARENT_1965b93ea4f8eca8ea3e1c67",
+                "block_index": 5,
+                "start": 0,
+                "end": 83,
+                "logical_group": "BLOCK_81730204a79fc5a3c6b692c1"
+              },
+              "text_sha256": "ee9ce3adc35f7b7153dfc22a891ae6ae4a2c80b7a19bb231323a1e88af73cad1"
+            }
+          ],
+          "coverage": {
+            "version": 1,
+            "required_sections": [
+              {
+                "id": "9f261ba99a31b6e04dc051d8",
+                "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+                "location": {
+                  "section": "Evaporation"
+                },
+                "source_ids": [
+                  "SOURCE_e679341e13203d7057d0943d",
+                  "SOURCE_7ee22bed4883d1975af470e3"
+                ]
+              },
+              {
+                "id": "5870484c384839cfbb7e8d43",
+                "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+                "location": {
+                  "section": "Condensation"
+                },
+                "source_ids": [
+                  "SOURCE_a5c09972733393df4617ca9c",
+                  "SOURCE_9a87e13f13a0c6d7c0608636"
+                ]
+              },
+              {
+                "id": "d62a456a3f43f2673edf3e3a",
+                "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+                "location": {
+                  "section": "Precipitation"
+                },
+                "source_ids": [
+                  "SOURCE_d04fe9860ea58747131895c8",
+                  "SOURCE_81730204a79fc5a3c6b692c1"
+                ]
+              }
+            ],
+            "extraction": [
+              {
+                "file_id": "e7aaa900a9d94b5cbb07cde032741cf8",
+                "coverage": {
+                  "complete": true,
+                  "unreadable": [],
+                  "vision": false,
+                  "warning": null
+                }
+              }
+            ],
+            "answer_checked": true
+          },
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "The sun warms water in lakes.",
+              "source_ids": [
+                "SOURCE_7ee22bed4883d1975af470e3"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Higher air is cooler.",
+              "source_ids": [
+                "SOURCE_9a87e13f13a0c6d7c0608636"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "When drops become heavy, they fall as rain.",
+              "source_ids": [
+                "SOURCE_81730204a79fc5a3c6b692c1"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "The water returns to streams and lakes.",
+              "source_ids": [
+                "SOURCE_81730204a79fc5a3c6b692c1"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Water vapor becomes tiny liquid drops that form clouds.",
+              "source_ids": [
+                "SOURCE_9a87e13f13a0c6d7c0608636"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Some liquid water becomes water vapor and rises into the air.",
+              "source_ids": [
+                "SOURCE_7ee22bed4883d1975af470e3"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "**Lesson Summary for an Eight-Year-Old**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Stage 1: Evaporation** The sun's warmth makes water turn into water vapor, like a magic mist that rises into the air.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Stage 2: Condensation** When the mist in the air cools down, it turns back into tiny liquid drops that gather together to form clouds.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Stage 3: Precipitation** When the drops in the clouds get too heavy, they fall to the ground as rain, and the rainwater flows back into streams and lakes, starting the cycle all over again.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Analogy:** Water, water, everywhere!",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "It's like a big circle: water evaporates, forms clouds, and then falls back to the earth as rain.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": true,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "12767a6e92d4ed182e8a6c2f65c2611f6f909299d16cf1772b63ae24bc787430",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "answer_coverage": {
+          "version": 1,
+          "method": "substantive cited output spans; semantic completeness unverified",
+          "required": 3,
+          "linked": 3,
+          "missing": [],
+          "map": [
+            {
+              "section_id": "9f261ba99a31b6e04dc051d8",
+              "portions": [
+                {
+                  "start": 17,
+                  "end": 80,
+                  "source_ids": [
+                    "SOURCE_7ee22bed4883d1975af470e3"
+                  ]
+                },
+                {
+                  "start": 82,
+                  "end": 177,
+                  "source_ids": [
+                    "SOURCE_7ee22bed4883d1975af470e3"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "5870484c384839cfbb7e8d43",
+              "portions": [
+                {
+                  "start": 197,
+                  "end": 252,
+                  "source_ids": [
+                    "SOURCE_9a87e13f13a0c6d7c0608636"
+                  ]
+                },
+                {
+                  "start": 254,
+                  "end": 343,
+                  "source_ids": [
+                    "SOURCE_9a87e13f13a0c6d7c0608636"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "d62a456a3f43f2673edf3e3a",
+              "portions": [
+                {
+                  "start": 364,
+                  "end": 441,
+                  "source_ids": [
+                    "SOURCE_81730204a79fc5a3c6b692c1"
+                  ]
+                },
+                {
+                  "start": 443,
+                  "end": 516,
+                  "source_ids": [
+                    "SOURCE_81730204a79fc5a3c6b692c1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "semantic_complete": null
+        },
+        "generation_ms": 7062.6,
+        "estimated_input_tokens": 643,
+        "model_token_usage": [
+          {
+            "purpose": "summarization",
+            "prompt_eval_count": 584,
+            "eval_count": 213,
+            "prompt_eval_duration": 447673000,
+            "eval_duration": 2547738000
+          },
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 897,
+            "eval_count": 151,
+            "prompt_eval_duration": 106361000,
+            "eval_duration": 1838738000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "metadata": 2,
+          "summarization": 1,
+          "generation": 1
+        },
+        "model_call_count": 2,
+        "timings_ms": {
+          "history_compression": 0.02,
+          "model_queue": 0.03,
+          "model_inference": 5048.67,
+          "summarization": 3031.51,
+          "answer_generation": 2019.64
+        },
+        "total_ms": 7062.75,
+        "time_to_first_token_ms": 5942.66,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "case": "water-cycle-child",
+      "strategy": "direct",
+      "question": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+      "document_sha256": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+      "status": {
+        "type": "done",
+        "status": "completed",
+        "generation_id": "f3d9dad1-2ca1-4eea-9f6c-b518593acecd"
+      },
+      "errors": [],
+      "seconds": 6.122,
+      "answer": "### Evaporation\n\nThe sun warms water in lakes. [SOURCE_ed80c959b9db60ee3aa77c8f]\n\nSome liquid water becomes water vapor and rises into the air. [SOURCE_ed80c959b9db60ee3aa77c8f]\n\n### Condensation\n\nHigher air is cooler. [SOURCE_bc05e82dc1a41cf198175eed]\n\nWater vapor becomes tiny liquid drops that form clouds. [SOURCE_bc05e82dc1a41cf198175eed]\n\n### Precipitation\n\nWhen drops become heavy, they fall as rain. [SOURCE_2174af6db4aac6d12e5e95c8]\n\nThe water returns to streams and lakes. [SOURCE_2174af6db4aac6d12e5e95c8]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "required_terms_present": {
+        "evaporation": true,
+        "condensation": true,
+        "precipitation": true
+      },
+      "details": {
+        "route": "SUMMARIZE_DOCUMENT",
+        "original_query": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "SUMMARIZE_DOCUMENT",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+          "files": [
+            {
+              "id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "name": "lesson.md"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+          "authorized_files": [
+            "8158fa3a95d04568aa188f695c1a2327"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v2-compact-evidence",
+        "coverage_manifest": {
+          "version": 1,
+          "required_sections": [
+            {
+              "id": "cb4647449024cb536676528f",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "location": {
+                "section": "Evaporation"
+              },
+              "source_ids": [
+                "SOURCE_d711d01f8c91062ce84cfd85",
+                "SOURCE_ed80c959b9db60ee3aa77c8f"
+              ]
+            },
+            {
+              "id": "2f2881751a82771b3401cf0d",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "location": {
+                "section": "Condensation"
+              },
+              "source_ids": [
+                "SOURCE_d4a1be1c7c3addc899285758",
+                "SOURCE_bc05e82dc1a41cf198175eed"
+              ]
+            },
+            {
+              "id": "fde54e79fb5002520b9d3578",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "location": {
+                "section": "Precipitation"
+              },
+              "source_ids": [
+                "SOURCE_f630eac6e07ba43fc6c5cf08",
+                "SOURCE_2174af6db4aac6d12e5e95c8"
+              ]
+            }
+          ],
+          "extraction": [
+            {
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "coverage": {
+                "complete": true,
+                "unreadable": [],
+                "vision": false,
+                "warning": null
+              }
+            }
+          ],
+          "answer_checked": true
+        },
+        "acquisition": "direct_complete",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "direct_complete",
+          "documents": [
+            {
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_d711d01f8c91062ce84cfd85",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "a85c3004a0e0443ba581366aa488c751720932ac3dc50c052e60ec546f074c02",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_ed80c959b9db60ee3aa77c8f",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "3c11c830f8a955985f0d0778a2656e72264c597c10e44c029e53b2d0ebfd34e3",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_d4a1be1c7c3addc899285758",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "2bca22703bf59ca1d3075ae3a0b138aaaeb69959712ab6e0fb315da5c807418e",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_bc05e82dc1a41cf198175eed",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "8da35a98cd271104d64d777b0e1f00bc2e3f8dbc0f0157c9bb69763fe0956f3c",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_f630eac6e07ba43fc6c5cf08",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "ec5ad1e150bd860df5922e64ab06a8c7aa3aa6cd3915cb4d4d719fcab22c5051",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_2174af6db4aac6d12e5e95c8",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "text_fingerprint": "ee9ce3adc35f7b7153dfc22a891ae6ae4a2c80b7a19bb231323a1e88af73cad1",
+              "origin": "native"
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "219a4764577b81ed4622913766c21c5fc8026339c876d0fd961b130f1eddea24",
+          "files": [
+            {
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order.",
+            "subquestions": [
+              "Summarize this whole lesson for an eight-year-old, with one short section for each stage and a simple analogy. Keep the stages in order."
+            ],
+            "scope": [
+              "8158fa3a95d04568aa188f695c1a2327"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_d711d01f8c91062ce84cfd85",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Evaporation",
+                "heading_level": 1,
+                "section": "Evaporation",
+                "paragraph": 1,
+                "id": "BLOCK_d711d01f8c91062ce84cfd85",
+                "parent_id": "PARENT_19f798b2d83fdbba14481cb3",
+                "block_index": 0,
+                "start": 0,
+                "end": 13,
+                "logical_group": "BLOCK_d711d01f8c91062ce84cfd85"
+              },
+              "text_sha256": "a85c3004a0e0443ba581366aa488c751720932ac3dc50c052e60ec546f074c02"
+            },
+            {
+              "id": "SOURCE_ed80c959b9db60ee3aa77c8f",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Evaporation",
+                "heading_level": 1,
+                "section": "Evaporation",
+                "paragraph": 2,
+                "id": "BLOCK_ed80c959b9db60ee3aa77c8f",
+                "parent_id": "PARENT_19f798b2d83fdbba14481cb3",
+                "block_index": 1,
+                "start": 0,
+                "end": 91,
+                "logical_group": "BLOCK_ed80c959b9db60ee3aa77c8f"
+              },
+              "text_sha256": "3c11c830f8a955985f0d0778a2656e72264c597c10e44c029e53b2d0ebfd34e3"
+            },
+            {
+              "id": "SOURCE_d4a1be1c7c3addc899285758",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Condensation",
+                "heading_level": 1,
+                "section": "Condensation",
+                "paragraph": 3,
+                "id": "BLOCK_d4a1be1c7c3addc899285758",
+                "parent_id": "PARENT_cfef64e9363d05188f13a452",
+                "block_index": 2,
+                "start": 0,
+                "end": 14,
+                "logical_group": "BLOCK_d4a1be1c7c3addc899285758"
+              },
+              "text_sha256": "2bca22703bf59ca1d3075ae3a0b138aaaeb69959712ab6e0fb315da5c807418e"
+            },
+            {
+              "id": "SOURCE_bc05e82dc1a41cf198175eed",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Condensation",
+                "heading_level": 1,
+                "section": "Condensation",
+                "paragraph": 4,
+                "id": "BLOCK_bc05e82dc1a41cf198175eed",
+                "parent_id": "PARENT_cfef64e9363d05188f13a452",
+                "block_index": 3,
+                "start": 0,
+                "end": 77,
+                "logical_group": "BLOCK_bc05e82dc1a41cf198175eed"
+              },
+              "text_sha256": "8da35a98cd271104d64d777b0e1f00bc2e3f8dbc0f0157c9bb69763fe0956f3c"
+            },
+            {
+              "id": "SOURCE_f630eac6e07ba43fc6c5cf08",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "heading",
+                "heading": "Precipitation",
+                "heading_level": 1,
+                "section": "Precipitation",
+                "paragraph": 5,
+                "id": "BLOCK_f630eac6e07ba43fc6c5cf08",
+                "parent_id": "PARENT_9dbcac90d709f98a8b070ad4",
+                "block_index": 4,
+                "start": 0,
+                "end": 15,
+                "logical_group": "BLOCK_f630eac6e07ba43fc6c5cf08"
+              },
+              "text_sha256": "ec5ad1e150bd860df5922e64ab06a8c7aa3aa6cd3915cb4d4d719fcab22c5051"
+            },
+            {
+              "id": "SOURCE_2174af6db4aac6d12e5e95c8",
+              "file_id": "8158fa3a95d04568aa188f695c1a2327",
+              "fingerprint": "85572ed0e246d055e9559ebd5d6b51e48c86d6d661a536bc05e80a79d578b981",
+              "location": {
+                "type": "paragraph",
+                "heading": "Precipitation",
+                "heading_level": 1,
+                "section": "Precipitation",
+                "paragraph": 6,
+                "id": "BLOCK_2174af6db4aac6d12e5e95c8",
+                "parent_id": "PARENT_9dbcac90d709f98a8b070ad4",
+                "block_index": 5,
+                "start": 0,
+                "end": 83,
+                "logical_group": "BLOCK_2174af6db4aac6d12e5e95c8"
+              },
+              "text_sha256": "ee9ce3adc35f7b7153dfc22a891ae6ae4a2c80b7a19bb231323a1e88af73cad1"
+            }
+          ],
+          "coverage": {
+            "version": 1,
+            "required_sections": [
+              {
+                "id": "cb4647449024cb536676528f",
+                "file_id": "8158fa3a95d04568aa188f695c1a2327",
+                "location": {
+                  "section": "Evaporation"
+                },
+                "source_ids": [
+                  "SOURCE_d711d01f8c91062ce84cfd85",
+                  "SOURCE_ed80c959b9db60ee3aa77c8f"
+                ]
+              },
+              {
+                "id": "2f2881751a82771b3401cf0d",
+                "file_id": "8158fa3a95d04568aa188f695c1a2327",
+                "location": {
+                  "section": "Condensation"
+                },
+                "source_ids": [
+                  "SOURCE_d4a1be1c7c3addc899285758",
+                  "SOURCE_bc05e82dc1a41cf198175eed"
+                ]
+              },
+              {
+                "id": "fde54e79fb5002520b9d3578",
+                "file_id": "8158fa3a95d04568aa188f695c1a2327",
+                "location": {
+                  "section": "Precipitation"
+                },
+                "source_ids": [
+                  "SOURCE_f630eac6e07ba43fc6c5cf08",
+                  "SOURCE_2174af6db4aac6d12e5e95c8"
+                ]
+              }
+            ],
+            "extraction": [
+              {
+                "file_id": "8158fa3a95d04568aa188f695c1a2327",
+                "coverage": {
+                  "complete": true,
+                  "unreadable": [],
+                  "vision": false,
+                  "warning": null
+                }
+              }
+            ],
+            "answer_checked": true
+          },
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "The sun warms water in lakes.",
+              "source_ids": [
+                "SOURCE_ed80c959b9db60ee3aa77c8f"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Higher air is cooler.",
+              "source_ids": [
+                "SOURCE_bc05e82dc1a41cf198175eed"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "When drops become heavy, they fall as rain.",
+              "source_ids": [
+                "SOURCE_2174af6db4aac6d12e5e95c8"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "The water returns to streams and lakes.",
+              "source_ids": [
+                "SOURCE_2174af6db4aac6d12e5e95c8"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Water vapor becomes tiny liquid drops that form clouds.",
+              "source_ids": [
+                "SOURCE_bc05e82dc1a41cf198175eed"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Some liquid water becomes water vapor and rises into the air.",
+              "source_ids": [
+                "SOURCE_ed80c959b9db60ee3aa77c8f"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "**The Water Cycle: A Journey for Water**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Do you know what happens to the water in the lake when the sun shines?",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Let's follow the water's journey through the water cycle.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Evaporation: Water Turns into Air** Imagine you're at the beach on a hot day.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "The sun warms the water in the lake, and it turns into water vapor, like a magic mist.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "This mist rises into the air.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Condensation: Water Vapor Becomes Liquid** Now, imagine you breathe onto a cold window on a chilly day.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "The warm air from your breath makes the window foggy.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "It's like the water vapor in the air is turning back into liquid water, forming tiny drops.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Precipitation: Water Falls from the Sky** When the drops in the air get too heavy, they fall to the ground as rain.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "It's like the water is saying, \"I'm full!",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Time to go back to the lake!\" The rain returns to the streams and lakes, and the cycle starts all over again.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "That's the water cycle!",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Water keeps moving and changing, but it always comes back to where it started.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": true,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "70f5eb90d26a16fb51d1d728a3c65a68efa7fe910da5976420547d9764f2322f",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "answer_coverage": {
+          "version": 1,
+          "method": "substantive cited output spans; semantic completeness unverified",
+          "required": 3,
+          "linked": 3,
+          "missing": [],
+          "map": [
+            {
+              "section_id": "cb4647449024cb536676528f",
+              "portions": [
+                {
+                  "start": 17,
+                  "end": 80,
+                  "source_ids": [
+                    "SOURCE_ed80c959b9db60ee3aa77c8f"
+                  ]
+                },
+                {
+                  "start": 82,
+                  "end": 177,
+                  "source_ids": [
+                    "SOURCE_ed80c959b9db60ee3aa77c8f"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "2f2881751a82771b3401cf0d",
+              "portions": [
+                {
+                  "start": 197,
+                  "end": 252,
+                  "source_ids": [
+                    "SOURCE_bc05e82dc1a41cf198175eed"
+                  ]
+                },
+                {
+                  "start": 254,
+                  "end": 343,
+                  "source_ids": [
+                    "SOURCE_bc05e82dc1a41cf198175eed"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "fde54e79fb5002520b9d3578",
+              "portions": [
+                {
+                  "start": 364,
+                  "end": 441,
+                  "source_ids": [
+                    "SOURCE_2174af6db4aac6d12e5e95c8"
+                  ]
+                },
+                {
+                  "start": 443,
+                  "end": 516,
+                  "source_ids": [
+                    "SOURCE_2174af6db4aac6d12e5e95c8"
+                  ]
+                }
+              ]
+            }
+          ],
+          "semantic_complete": null
+        },
+        "generation_ms": 4697.0,
+        "estimated_input_tokens": 759,
+        "model_token_usage": [
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 949,
+            "eval_count": 233,
+            "prompt_eval_duration": 344010000,
+            "eval_duration": 2845792000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "generation": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "history_compression": 0.02,
+          "model_queue": 0.01,
+          "model_inference": 3200.65,
+          "answer_generation": 3201.41
+        },
+        "total_ms": 4697.57,
+        "time_to_first_token_ms": 3665.09,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "case": "maintenance-study",
+      "strategy": "forced_hierarchical_control",
+      "question": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+      "document_sha256": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+      "status": {
+        "type": "done",
+        "status": "completed",
+        "generation_id": "039a383f-a535-4175-af37-1f35cabface9"
+      },
+      "errors": [],
+      "seconds": 9.627,
+      "answer": "### Inspection\n\nBefore starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero. [SOURCE_cc41e51af2faa0753de8188e]\n\n### Operation\n\nOpen the inlet valve before starting the pump. [SOURCE_63d3e4c0d2b30dc656ce7770]\n\nStop the pump if pressure exceeds 90 kPa. [SOURCE_63d3e4c0d2b30dc656ce7770]\n\n### Shutdown\n\nDo not open the casing while the pump is pressurized. [SOURCE_7f94e2f563d68f71c5ef3377]\n\nTurn the motor off, close the inlet valve and record the final pressure. [SOURCE_7f94e2f563d68f71c5ef3377]\n\nI couldn't verify the remaining drafted claims against the selected sources.\n\n### Practice questions\n\nWhat does the source state about Inspection?\n\nAnswer: Before starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero. [SOURCE_cc41e51af2faa0753de8188e]\n\nWhat does the source state about Operation?\n\nAnswer: Open the inlet valve before starting the pump. [SOURCE_63d3e4c0d2b30dc656ce7770]\n\nWhat does the source state about Shutdown?\n\nAnswer: Do not open the casing while the pump is pressurized. [SOURCE_7f94e2f563d68f71c5ef3377]",
+      "required_terms_present": {
+        "90": true,
+        "inspect": true,
+        "off": true
+      },
+      "details": {
+        "route": "SUMMARIZE_DOCUMENT",
+        "original_query": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "SUMMARIZE_DOCUMENT",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+          "files": [
+            {
+              "id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "name": "lesson.md"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+          "authorized_files": [
+            "8b7bc3bc26844d2b81676a57c82b53df"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v2-compact-evidence",
+        "coverage_manifest": {
+          "version": 1,
+          "required_sections": [
+            {
+              "id": "e94d5621fa79a8a8132d1568",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "location": {
+                "section": "Inspection"
+              },
+              "source_ids": [
+                "SOURCE_5c933602110480ec0903bfc9",
+                "SOURCE_cc41e51af2faa0753de8188e"
+              ]
+            },
+            {
+              "id": "86197a8698796d1b2cb4cdbe",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "location": {
+                "section": "Operation"
+              },
+              "source_ids": [
+                "SOURCE_733f6e33c036841f9e550701",
+                "SOURCE_63d3e4c0d2b30dc656ce7770"
+              ]
+            },
+            {
+              "id": "df54694a61bb7d64f9283c5d",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "location": {
+                "section": "Shutdown"
+              },
+              "source_ids": [
+                "SOURCE_c157aa0aee7ce2c41f73b787",
+                "SOURCE_7f94e2f563d68f71c5ef3377"
+              ]
+            }
+          ],
+          "extraction": [
+            {
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "coverage": {
+                "complete": true,
+                "unreadable": [],
+                "vision": false,
+                "warning": null
+              }
+            }
+          ],
+          "answer_checked": true
+        },
+        "calls": 1,
+        "elapsed_seconds": 3.35,
+        "coverage": "all readable blocks",
+        "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "summary_prompt_version": "summary-v4-task-aware",
+        "final_reductions": 0,
+        "summary_cache_writes": 1,
+        "acquisition": "hierarchical_complete",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hierarchical_complete",
+          "documents": [
+            {
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_5c933602110480ec0903bfc9",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "e1215111b7f1ac28d3dbd844a82fc9bfadec9840f79ccfc811418ce95adbc9f1",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_cc41e51af2faa0753de8188e",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "b623fae9d4ecf314bf33b85386b5369b421ee2eebd8d8868cecb8b9aefe196fd",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_733f6e33c036841f9e550701",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "4b2ff1f085c392a17ffb71b13d53d14d870f8995f8caeb8125307b96fecaafcc",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_63d3e4c0d2b30dc656ce7770",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "d8dd36da474ec8dba9bde2bc0ee02a1c6dd1ecaaaa64b6379c4c8a5921c241f0",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_c157aa0aee7ce2c41f73b787",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "615492e6a5e9c2496a11180af6862d8919f4e4cfbc02a7f62ea8ce2e0ab526a6",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_7f94e2f563d68f71c5ef3377",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "text_fingerprint": "a36357d07c50c7c53524c27803b4544a00d338115cbff2f4a52d2f3608fc94ac",
+              "origin": "native"
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "e05ddf74f5d04e0da37bc29a2131d9db9b769335144ce365e031c4a5d9f9cbaf",
+          "files": [
+            {
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+            "subquestions": [
+              "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key."
+            ],
+            "scope": [
+              "8b7bc3bc26844d2b81676a57c82b53df"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_5c933602110480ec0903bfc9",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Inspection",
+                "heading_level": 1,
+                "section": "Inspection",
+                "paragraph": 1,
+                "id": "BLOCK_5c933602110480ec0903bfc9",
+                "parent_id": "PARENT_51162e1c56c1f0adcaff4703",
+                "block_index": 0,
+                "start": 0,
+                "end": 12,
+                "logical_group": "BLOCK_5c933602110480ec0903bfc9"
+              },
+              "text_sha256": "e1215111b7f1ac28d3dbd844a82fc9bfadec9840f79ccfc811418ce95adbc9f1"
+            },
+            {
+              "id": "SOURCE_cc41e51af2faa0753de8188e",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Inspection",
+                "heading_level": 1,
+                "section": "Inspection",
+                "paragraph": 2,
+                "id": "BLOCK_cc41e51af2faa0753de8188e",
+                "parent_id": "PARENT_51162e1c56c1f0adcaff4703",
+                "block_index": 1,
+                "start": 0,
+                "end": 100,
+                "logical_group": "BLOCK_cc41e51af2faa0753de8188e"
+              },
+              "text_sha256": "b623fae9d4ecf314bf33b85386b5369b421ee2eebd8d8868cecb8b9aefe196fd"
+            },
+            {
+              "id": "SOURCE_733f6e33c036841f9e550701",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Operation",
+                "heading_level": 1,
+                "section": "Operation",
+                "paragraph": 3,
+                "id": "BLOCK_733f6e33c036841f9e550701",
+                "parent_id": "PARENT_4831a792c8c3b41f046f2941",
+                "block_index": 2,
+                "start": 0,
+                "end": 11,
+                "logical_group": "BLOCK_733f6e33c036841f9e550701"
+              },
+              "text_sha256": "4b2ff1f085c392a17ffb71b13d53d14d870f8995f8caeb8125307b96fecaafcc"
+            },
+            {
+              "id": "SOURCE_63d3e4c0d2b30dc656ce7770",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Operation",
+                "heading_level": 1,
+                "section": "Operation",
+                "paragraph": 4,
+                "id": "BLOCK_63d3e4c0d2b30dc656ce7770",
+                "parent_id": "PARENT_4831a792c8c3b41f046f2941",
+                "block_index": 3,
+                "start": 0,
+                "end": 88,
+                "logical_group": "BLOCK_63d3e4c0d2b30dc656ce7770"
+              },
+              "text_sha256": "d8dd36da474ec8dba9bde2bc0ee02a1c6dd1ecaaaa64b6379c4c8a5921c241f0"
+            },
+            {
+              "id": "SOURCE_c157aa0aee7ce2c41f73b787",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Shutdown",
+                "heading_level": 1,
+                "section": "Shutdown",
+                "paragraph": 5,
+                "id": "BLOCK_c157aa0aee7ce2c41f73b787",
+                "parent_id": "PARENT_d82f523b28ad10fca8c4eee1",
+                "block_index": 4,
+                "start": 0,
+                "end": 10,
+                "logical_group": "BLOCK_c157aa0aee7ce2c41f73b787"
+              },
+              "text_sha256": "615492e6a5e9c2496a11180af6862d8919f4e4cfbc02a7f62ea8ce2e0ab526a6"
+            },
+            {
+              "id": "SOURCE_7f94e2f563d68f71c5ef3377",
+              "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Shutdown",
+                "heading_level": 1,
+                "section": "Shutdown",
+                "paragraph": 6,
+                "id": "BLOCK_7f94e2f563d68f71c5ef3377",
+                "parent_id": "PARENT_d82f523b28ad10fca8c4eee1",
+                "block_index": 5,
+                "start": 0,
+                "end": 126,
+                "logical_group": "BLOCK_7f94e2f563d68f71c5ef3377"
+              },
+              "text_sha256": "a36357d07c50c7c53524c27803b4544a00d338115cbff2f4a52d2f3608fc94ac"
+            }
+          ],
+          "coverage": {
+            "version": 1,
+            "required_sections": [
+              {
+                "id": "e94d5621fa79a8a8132d1568",
+                "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+                "location": {
+                  "section": "Inspection"
+                },
+                "source_ids": [
+                  "SOURCE_5c933602110480ec0903bfc9",
+                  "SOURCE_cc41e51af2faa0753de8188e"
+                ]
+              },
+              {
+                "id": "86197a8698796d1b2cb4cdbe",
+                "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+                "location": {
+                  "section": "Operation"
+                },
+                "source_ids": [
+                  "SOURCE_733f6e33c036841f9e550701",
+                  "SOURCE_63d3e4c0d2b30dc656ce7770"
+                ]
+              },
+              {
+                "id": "df54694a61bb7d64f9283c5d",
+                "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+                "location": {
+                  "section": "Shutdown"
+                },
+                "source_ids": [
+                  "SOURCE_c157aa0aee7ce2c41f73b787",
+                  "SOURCE_7f94e2f563d68f71c5ef3377"
+                ]
+              }
+            ],
+            "extraction": [
+              {
+                "file_id": "8b7bc3bc26844d2b81676a57c82b53df",
+                "coverage": {
+                  "complete": true,
+                  "unreadable": [],
+                  "vision": false,
+                  "warning": null
+                }
+              }
+            ],
+            "answer_checked": true
+          },
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "practice_coverage": {
+          "requested": true,
+          "provided": 3,
+          "required_sections": 3
+        },
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "Before starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero.",
+              "source_ids": [
+                "SOURCE_cc41e51af2faa0753de8188e"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_cc41e51af2faa0753de8188e",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Inspection",
+                    "heading_level": 1,
+                    "section": "Inspection",
+                    "paragraph": 2,
+                    "id": "BLOCK_cc41e51af2faa0753de8188e",
+                    "parent_id": "PARENT_51162e1c56c1f0adcaff4703",
+                    "block_index": 1,
+                    "start": 0,
+                    "end": 100,
+                    "logical_group": "BLOCK_cc41e51af2faa0753de8188e"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Open the inlet valve before starting the pump.",
+              "source_ids": [
+                "SOURCE_63d3e4c0d2b30dc656ce7770"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_63d3e4c0d2b30dc656ce7770",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Operation",
+                    "heading_level": 1,
+                    "section": "Operation",
+                    "paragraph": 4,
+                    "id": "BLOCK_63d3e4c0d2b30dc656ce7770",
+                    "parent_id": "PARENT_4831a792c8c3b41f046f2941",
+                    "block_index": 3,
+                    "start": 0,
+                    "end": 88,
+                    "logical_group": "BLOCK_63d3e4c0d2b30dc656ce7770"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Stop the pump if pressure exceeds 90 kPa.",
+              "source_ids": [
+                "SOURCE_63d3e4c0d2b30dc656ce7770"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_63d3e4c0d2b30dc656ce7770",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Operation",
+                    "heading_level": 1,
+                    "section": "Operation",
+                    "paragraph": 4,
+                    "id": "BLOCK_63d3e4c0d2b30dc656ce7770",
+                    "parent_id": "PARENT_4831a792c8c3b41f046f2941",
+                    "block_index": 3,
+                    "start": 0,
+                    "end": 88,
+                    "logical_group": "BLOCK_63d3e4c0d2b30dc656ce7770"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Do not open the casing while the pump is pressurized.",
+              "source_ids": [
+                "SOURCE_7f94e2f563d68f71c5ef3377"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_7f94e2f563d68f71c5ef3377",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Shutdown",
+                    "heading_level": 1,
+                    "section": "Shutdown",
+                    "paragraph": 6,
+                    "id": "BLOCK_7f94e2f563d68f71c5ef3377",
+                    "parent_id": "PARENT_d82f523b28ad10fca8c4eee1",
+                    "block_index": 5,
+                    "start": 0,
+                    "end": 126,
+                    "logical_group": "BLOCK_7f94e2f563d68f71c5ef3377"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Turn the motor off, close the inlet valve and record the final pressure.",
+              "source_ids": [
+                "SOURCE_7f94e2f563d68f71c5ef3377"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "**Three-Part Study Guide**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### **Part 1: Inspection**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "Purpose of inspecting the inlet before starting the pump: to ensure the pump is ready for operation and prevent damage.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### **Part 2: Operation**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "Practice Question: What is the maximum allowed pressure during operation?",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### **Part 3: Shutdown**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "Turn the motor off, close the inlet valve, and record the final pressure.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Practice Question: What should be done before opening the casing during shutdown?",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### **Short Answer Key**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "Inspection: Check the inlet for debris and ensure the pressure gauge reads zero.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Operation: Open the inlet valve and monitor pressure; stop the pump if pressure exceeds 90 kPa.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Shutdown: Turn off the motor, close the inlet valve, and record the final pressure; do not open the casing while pressurized.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "81b61be841e0ca545bb731546dcff934d92a2303c0739314878dd6926eae8a7e",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "answer_coverage": {
+          "version": 1,
+          "method": "substantive cited output spans; semantic completeness unverified",
+          "required": 3,
+          "linked": 3,
+          "missing": [],
+          "map": [
+            {
+              "section_id": "e94d5621fa79a8a8132d1568",
+              "portions": [
+                {
+                  "start": 16,
+                  "end": 150,
+                  "source_ids": [
+                    "SOURCE_cc41e51af2faa0753de8188e"
+                  ]
+                },
+                {
+                  "start": 685,
+                  "end": 827,
+                  "source_ids": [
+                    "SOURCE_cc41e51af2faa0753de8188e"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "86197a8698796d1b2cb4cdbe",
+              "portions": [
+                {
+                  "start": 167,
+                  "end": 247,
+                  "source_ids": [
+                    "SOURCE_63d3e4c0d2b30dc656ce7770"
+                  ]
+                },
+                {
+                  "start": 249,
+                  "end": 324,
+                  "source_ids": [
+                    "SOURCE_63d3e4c0d2b30dc656ce7770"
+                  ]
+                },
+                {
+                  "start": 874,
+                  "end": 962,
+                  "source_ids": [
+                    "SOURCE_63d3e4c0d2b30dc656ce7770"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "df54694a61bb7d64f9283c5d",
+              "portions": [
+                {
+                  "start": 340,
+                  "end": 427,
+                  "source_ids": [
+                    "SOURCE_7f94e2f563d68f71c5ef3377"
+                  ]
+                },
+                {
+                  "start": 429,
+                  "end": 535,
+                  "source_ids": [
+                    "SOURCE_7f94e2f563d68f71c5ef3377"
+                  ]
+                },
+                {
+                  "start": 1008,
+                  "end": 1103,
+                  "source_ids": [
+                    "SOURCE_7f94e2f563d68f71c5ef3377"
+                  ]
+                }
+              ]
+            }
+          ],
+          "semantic_complete": null
+        },
+        "generation_ms": 8452.3,
+        "estimated_input_tokens": 804,
+        "model_token_usage": [
+          {
+            "purpose": "summarization",
+            "prompt_eval_count": 593,
+            "eval_count": 220,
+            "prompt_eval_duration": 183920000,
+            "eval_duration": 2654578000
+          },
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 953,
+            "eval_count": 230,
+            "prompt_eval_duration": 127126000,
+            "eval_duration": 2843725000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "metadata": 2,
+          "summarization": 1,
+          "generation": 1
+        },
+        "model_call_count": 2,
+        "timings_ms": {
+          "history_compression": 0.02,
+          "model_queue": 0.02,
+          "model_inference": 5942.94,
+          "summarization": 2895.11,
+          "answer_generation": 3050.53
+        },
+        "total_ms": 8452.93,
+        "time_to_first_token_ms": 6855.73,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "case": "maintenance-study",
+      "strategy": "direct",
+      "question": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+      "document_sha256": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+      "status": {
+        "type": "done",
+        "status": "completed",
+        "generation_id": "7fa8849f-5adc-4ee0-8132-3ebadd95c22e"
+      },
+      "errors": [],
+      "seconds": 6.426,
+      "answer": "### Inspection\n\nBefore starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero. [SOURCE_571810fba39aed5452f29816]\n\n### Operation\n\nOpen the inlet valve before starting the pump. [SOURCE_48b1e8a7e3aa4e4f6297dbbb]\n\nStop the pump if pressure exceeds 90 kPa. [SOURCE_48b1e8a7e3aa4e4f6297dbbb]\n\n### Shutdown\n\nDo not open the casing while the pump is pressurized. [SOURCE_cb90cd107db10eed94163c7b]\n\nTurn the motor off, close the inlet valve and record the final pressure. [SOURCE_cb90cd107db10eed94163c7b]\n\nI couldn't verify the remaining drafted claims against the selected sources.\n\n### Practice questions\n\nWhat does the source state about Inspection?\n\nAnswer: Before starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero. [SOURCE_571810fba39aed5452f29816]\n\nWhat does the source state about Operation?\n\nAnswer: Open the inlet valve before starting the pump. [SOURCE_48b1e8a7e3aa4e4f6297dbbb]\n\nWhat does the source state about Shutdown?\n\nAnswer: Do not open the casing while the pump is pressurized. [SOURCE_cb90cd107db10eed94163c7b]",
+      "required_terms_present": {
+        "90": true,
+        "inspect": true,
+        "off": true
+      },
+      "details": {
+        "route": "SUMMARIZE_DOCUMENT",
+        "original_query": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "SUMMARIZE_DOCUMENT",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+          "files": [
+            {
+              "id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "name": "lesson.md"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+          "authorized_files": [
+            "ad64301efb4b44e59971ba84b8ab59b4"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v2-compact-evidence",
+        "coverage_manifest": {
+          "version": 1,
+          "required_sections": [
+            {
+              "id": "1a6a2d9e14b54105c5778dd2",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "location": {
+                "section": "Inspection"
+              },
+              "source_ids": [
+                "SOURCE_4845da6be5d4a35ae4d88946",
+                "SOURCE_571810fba39aed5452f29816"
+              ]
+            },
+            {
+              "id": "4a4b47f0e37d3a25e19ad243",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "location": {
+                "section": "Operation"
+              },
+              "source_ids": [
+                "SOURCE_1709f6817a6bb58d07a4b586",
+                "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+              ]
+            },
+            {
+              "id": "95cc6cf4888a0286d9c9be83",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "location": {
+                "section": "Shutdown"
+              },
+              "source_ids": [
+                "SOURCE_d5cf29dd2c296a736ebc8996",
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ]
+            }
+          ],
+          "extraction": [
+            {
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "coverage": {
+                "complete": true,
+                "unreadable": [],
+                "vision": false,
+                "warning": null
+              }
+            }
+          ],
+          "answer_checked": true
+        },
+        "acquisition": "direct_complete",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "direct_complete",
+          "documents": [
+            {
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_4845da6be5d4a35ae4d88946",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "e1215111b7f1ac28d3dbd844a82fc9bfadec9840f79ccfc811418ce95adbc9f1",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_571810fba39aed5452f29816",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "b623fae9d4ecf314bf33b85386b5369b421ee2eebd8d8868cecb8b9aefe196fd",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_1709f6817a6bb58d07a4b586",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "4b2ff1f085c392a17ffb71b13d53d14d870f8995f8caeb8125307b96fecaafcc",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_48b1e8a7e3aa4e4f6297dbbb",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "d8dd36da474ec8dba9bde2bc0ee02a1c6dd1ecaaaa64b6379c4c8a5921c241f0",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_d5cf29dd2c296a736ebc8996",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "615492e6a5e9c2496a11180af6862d8919f4e4cfbc02a7f62ea8ce2e0ab526a6",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_cb90cd107db10eed94163c7b",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "text_fingerprint": "a36357d07c50c7c53524c27803b4544a00d338115cbff2f4a52d2f3608fc94ac",
+              "origin": "native"
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "9bab583646e05c025dcde6e1ddc6989d5bf7fc2208d96949fcdecf02112369a0",
+          "files": [
+            {
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "generation": 14,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key.",
+            "subquestions": [
+              "Summarize this complete procedure as a three-part study guide. Include the stop condition, one practice question per part, and a short answer key."
+            ],
+            "scope": [
+              "ad64301efb4b44e59971ba84b8ab59b4"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_4845da6be5d4a35ae4d88946",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Inspection",
+                "heading_level": 1,
+                "section": "Inspection",
+                "paragraph": 1,
+                "id": "BLOCK_4845da6be5d4a35ae4d88946",
+                "parent_id": "PARENT_a38f2b74293e4f6aa44592be",
+                "block_index": 0,
+                "start": 0,
+                "end": 12,
+                "logical_group": "BLOCK_4845da6be5d4a35ae4d88946"
+              },
+              "text_sha256": "e1215111b7f1ac28d3dbd844a82fc9bfadec9840f79ccfc811418ce95adbc9f1"
+            },
+            {
+              "id": "SOURCE_571810fba39aed5452f29816",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Inspection",
+                "heading_level": 1,
+                "section": "Inspection",
+                "paragraph": 2,
+                "id": "BLOCK_571810fba39aed5452f29816",
+                "parent_id": "PARENT_a38f2b74293e4f6aa44592be",
+                "block_index": 1,
+                "start": 0,
+                "end": 100,
+                "logical_group": "BLOCK_571810fba39aed5452f29816"
+              },
+              "text_sha256": "b623fae9d4ecf314bf33b85386b5369b421ee2eebd8d8868cecb8b9aefe196fd"
+            },
+            {
+              "id": "SOURCE_1709f6817a6bb58d07a4b586",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Operation",
+                "heading_level": 1,
+                "section": "Operation",
+                "paragraph": 3,
+                "id": "BLOCK_1709f6817a6bb58d07a4b586",
+                "parent_id": "PARENT_fdbc92007b9f6da3b7a6f8ed",
+                "block_index": 2,
+                "start": 0,
+                "end": 11,
+                "logical_group": "BLOCK_1709f6817a6bb58d07a4b586"
+              },
+              "text_sha256": "4b2ff1f085c392a17ffb71b13d53d14d870f8995f8caeb8125307b96fecaafcc"
+            },
+            {
+              "id": "SOURCE_48b1e8a7e3aa4e4f6297dbbb",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Operation",
+                "heading_level": 1,
+                "section": "Operation",
+                "paragraph": 4,
+                "id": "BLOCK_48b1e8a7e3aa4e4f6297dbbb",
+                "parent_id": "PARENT_fdbc92007b9f6da3b7a6f8ed",
+                "block_index": 3,
+                "start": 0,
+                "end": 88,
+                "logical_group": "BLOCK_48b1e8a7e3aa4e4f6297dbbb"
+              },
+              "text_sha256": "d8dd36da474ec8dba9bde2bc0ee02a1c6dd1ecaaaa64b6379c4c8a5921c241f0"
+            },
+            {
+              "id": "SOURCE_d5cf29dd2c296a736ebc8996",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "heading",
+                "heading": "Shutdown",
+                "heading_level": 1,
+                "section": "Shutdown",
+                "paragraph": 5,
+                "id": "BLOCK_d5cf29dd2c296a736ebc8996",
+                "parent_id": "PARENT_40e9a23ae2d3ad0ae52ff8dd",
+                "block_index": 4,
+                "start": 0,
+                "end": 10,
+                "logical_group": "BLOCK_d5cf29dd2c296a736ebc8996"
+              },
+              "text_sha256": "615492e6a5e9c2496a11180af6862d8919f4e4cfbc02a7f62ea8ce2e0ab526a6"
+            },
+            {
+              "id": "SOURCE_cb90cd107db10eed94163c7b",
+              "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+              "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+              "location": {
+                "type": "paragraph",
+                "heading": "Shutdown",
+                "heading_level": 1,
+                "section": "Shutdown",
+                "paragraph": 6,
+                "id": "BLOCK_cb90cd107db10eed94163c7b",
+                "parent_id": "PARENT_40e9a23ae2d3ad0ae52ff8dd",
+                "block_index": 5,
+                "start": 0,
+                "end": 126,
+                "logical_group": "BLOCK_cb90cd107db10eed94163c7b"
+              },
+              "text_sha256": "a36357d07c50c7c53524c27803b4544a00d338115cbff2f4a52d2f3608fc94ac"
+            }
+          ],
+          "coverage": {
+            "version": 1,
+            "required_sections": [
+              {
+                "id": "1a6a2d9e14b54105c5778dd2",
+                "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+                "location": {
+                  "section": "Inspection"
+                },
+                "source_ids": [
+                  "SOURCE_4845da6be5d4a35ae4d88946",
+                  "SOURCE_571810fba39aed5452f29816"
+                ]
+              },
+              {
+                "id": "4a4b47f0e37d3a25e19ad243",
+                "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+                "location": {
+                  "section": "Operation"
+                },
+                "source_ids": [
+                  "SOURCE_1709f6817a6bb58d07a4b586",
+                  "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+                ]
+              },
+              {
+                "id": "95cc6cf4888a0286d9c9be83",
+                "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+                "location": {
+                  "section": "Shutdown"
+                },
+                "source_ids": [
+                  "SOURCE_d5cf29dd2c296a736ebc8996",
+                  "SOURCE_cb90cd107db10eed94163c7b"
+                ]
+              }
+            ],
+            "extraction": [
+              {
+                "file_id": "ad64301efb4b44e59971ba84b8ab59b4",
+                "coverage": {
+                  "complete": true,
+                  "unreadable": [],
+                  "vision": false,
+                  "warning": null
+                }
+              }
+            ],
+            "answer_checked": true
+          },
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "practice_coverage": {
+          "requested": true,
+          "provided": 3,
+          "required_sections": 3
+        },
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "Before starting the pump, inspect the inlet for debris and check that the pressure gauge reads zero.",
+              "source_ids": [
+                "SOURCE_571810fba39aed5452f29816"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_571810fba39aed5452f29816",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Inspection",
+                    "heading_level": 1,
+                    "section": "Inspection",
+                    "paragraph": 2,
+                    "id": "BLOCK_571810fba39aed5452f29816",
+                    "parent_id": "PARENT_a38f2b74293e4f6aa44592be",
+                    "block_index": 1,
+                    "start": 0,
+                    "end": 100,
+                    "logical_group": "BLOCK_571810fba39aed5452f29816"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Open the inlet valve before starting the pump.",
+              "source_ids": [
+                "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_48b1e8a7e3aa4e4f6297dbbb",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Operation",
+                    "heading_level": 1,
+                    "section": "Operation",
+                    "paragraph": 4,
+                    "id": "BLOCK_48b1e8a7e3aa4e4f6297dbbb",
+                    "parent_id": "PARENT_fdbc92007b9f6da3b7a6f8ed",
+                    "block_index": 3,
+                    "start": 0,
+                    "end": 88,
+                    "logical_group": "BLOCK_48b1e8a7e3aa4e4f6297dbbb"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Stop the pump if pressure exceeds 90 kPa.",
+              "source_ids": [
+                "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_48b1e8a7e3aa4e4f6297dbbb",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Operation",
+                    "heading_level": 1,
+                    "section": "Operation",
+                    "paragraph": 4,
+                    "id": "BLOCK_48b1e8a7e3aa4e4f6297dbbb",
+                    "parent_id": "PARENT_fdbc92007b9f6da3b7a6f8ed",
+                    "block_index": 3,
+                    "start": 0,
+                    "end": 88,
+                    "logical_group": "BLOCK_48b1e8a7e3aa4e4f6297dbbb"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Do not open the casing while the pump is pressurized.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "source_exact",
+              "evidence": [
+                {
+                  "id": "SOURCE_cb90cd107db10eed94163c7b",
+                  "fingerprint": "94d1be6a8092a380f48860ca1b8f26461e46f0efefa12152f21e28a93ce4ce26",
+                  "location": {
+                    "type": "paragraph",
+                    "heading": "Shutdown",
+                    "heading_level": 1,
+                    "section": "Shutdown",
+                    "paragraph": 6,
+                    "id": "BLOCK_cb90cd107db10eed94163c7b",
+                    "parent_id": "PARENT_40e9a23ae2d3ad0ae52ff8dd",
+                    "block_index": 5,
+                    "start": 0,
+                    "end": 126,
+                    "logical_group": "BLOCK_cb90cd107db10eed94163c7b"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Turn the motor off, close the inlet valve and record the final pressure.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "**Study Guide: Pump Operation Procedure** =====================================",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### Part 1: Inspection",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Practice Question:** What is the purpose of inspecting the inlet for debris?",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### Part 2: Operation",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "1.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "2.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Start the pump and monitor the pressure gauge.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "3.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Practice Question:** What is the maximum allowed pressure during pump operation?",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "### Part 3: Shutdown",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "Factual heading is not independently verified",
+              "support": "unresolved"
+            },
+            {
+              "text": "1.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Turn the motor off.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "2.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Close the inlet valve.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "3.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Record the final pressure.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "4.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Short Answer Key:**",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "1.",
+              "source_ids": [
+                "SOURCE_4845da6be5d4a35ae4d88946"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "What is the purpose of inspecting the inlet for debris?",
+              "source_ids": [
+                "SOURCE_4845da6be5d4a35ae4d88946"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Answer:",
+              "source_ids": [
+                "SOURCE_4845da6be5d4a35ae4d88946"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "to ensure the inlet is clear of debris and the pressure gauge is at zero.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "2.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "What is the maximum allowed pressure during pump operation?",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Answer: 90 kPa.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "3.",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Why should the casing not be opened during shutdown?",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Answer:",
+              "source_ids": [
+                "SOURCE_cb90cd107db10eed94163c7b"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "to avoid pressurization and potential safety risks.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "d2ffdbcf69b5fccced235c6d6b9fc0f985a1c92816de24ccd330a1f7f8bf40f8",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "answer_coverage": {
+          "version": 1,
+          "method": "substantive cited output spans; semantic completeness unverified",
+          "required": 3,
+          "linked": 3,
+          "missing": [],
+          "map": [
+            {
+              "section_id": "1a6a2d9e14b54105c5778dd2",
+              "portions": [
+                {
+                  "start": 16,
+                  "end": 150,
+                  "source_ids": [
+                    "SOURCE_571810fba39aed5452f29816"
+                  ]
+                },
+                {
+                  "start": 685,
+                  "end": 827,
+                  "source_ids": [
+                    "SOURCE_571810fba39aed5452f29816"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "4a4b47f0e37d3a25e19ad243",
+              "portions": [
+                {
+                  "start": 167,
+                  "end": 247,
+                  "source_ids": [
+                    "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+                  ]
+                },
+                {
+                  "start": 249,
+                  "end": 324,
+                  "source_ids": [
+                    "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+                  ]
+                },
+                {
+                  "start": 874,
+                  "end": 962,
+                  "source_ids": [
+                    "SOURCE_48b1e8a7e3aa4e4f6297dbbb"
+                  ]
+                }
+              ]
+            },
+            {
+              "section_id": "95cc6cf4888a0286d9c9be83",
+              "portions": [
+                {
+                  "start": 340,
+                  "end": 427,
+                  "source_ids": [
+                    "SOURCE_cb90cd107db10eed94163c7b"
+                  ]
+                },
+                {
+                  "start": 429,
+                  "end": 535,
+                  "source_ids": [
+                    "SOURCE_cb90cd107db10eed94163c7b"
+                  ]
+                },
+                {
+                  "start": 1008,
+                  "end": 1103,
+                  "source_ids": [
+                    "SOURCE_cb90cd107db10eed94163c7b"
+                  ]
+                }
+              ]
+            }
+          ],
+          "semantic_complete": null
+        },
+        "generation_ms": 5245.1,
+        "estimated_input_tokens": 773,
+        "model_token_usage": [
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 947,
+            "eval_count": 242,
+            "prompt_eval_duration": 247005000,
+            "eval_duration": 3008524000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "generation": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "history_compression": 0.02,
+          "model_queue": 0.01,
+          "model_inference": 3378.88,
+          "answer_generation": 3379.66
+        },
+        "total_ms": 5245.27,
+        "time_to_first_token_ms": 3720.06,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    }
+  ]
+}

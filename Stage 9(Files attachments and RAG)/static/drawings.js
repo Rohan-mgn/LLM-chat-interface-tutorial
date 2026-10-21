@@ -164,7 +164,8 @@
         button("Find matches on this page",async()=>{
             status.textContent="Matching supported scales and rotations; a budget limit produces Partial coverage…";
             const result=await api(base+"/count",{pages:[+page.value],template_id:templates.value});
-            findings=result.detections;blind.checked=false;status.textContent=`${result.label}: ${result.count} matches. ${result.limitations.join(" ")}`;detail.textContent=JSON.stringify(result.scope,null,2);paint();
+            const displayLabel=result.display_label || (result.label==="Exact"?"Locally reviewed":result.label);
+            findings=result.detections;blind.checked=false;status.textContent=`${displayLabel}: ${result.count} matches. ${result.limitations.join(" ")}`;detail.textContent=JSON.stringify(result.scope,null,2);paint();
         });
         button("Add manual symbol",()=>{
             if(!selected)throw new Error("Select the symbol's bounding box on the original page.");

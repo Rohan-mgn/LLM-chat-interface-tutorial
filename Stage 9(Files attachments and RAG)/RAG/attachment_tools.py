@@ -142,7 +142,7 @@ class AttachmentTools:
             tools += [
                 self._tool("inspect_table","Read actual table names, column names, row counts and bounded examples.",
                            FileArgument,tables,self._inspect_table),
-                self._tool("calculate_table","Aggregate table values, compare exact groups (difference, percent change, ratio), or rank groups. Never evaluate formulas.",
+                self._tool("calculate_table","Aggregate table values, compare exact groups (difference, percent change, percentage points with explicit units, ratio), or rank groups. Never evaluate formulas.",
                            CalculateArgument,tables,self._calculate)]
         if code:
             tools.append(self._tool("inspect_code","Inspect source structure without executing uploaded code.",
@@ -253,6 +253,8 @@ class AttachmentTools:
             result={"tables":[{"name":t["name"],"columns":t["headers"],"rows":len(t["rows"]),
                 "examples":[{"cells":r.get("cells"),"formulas":r.get("formulas",{})} for r in t["rows"][:3]],
                 "examples_complete":len(t["rows"])<=3} for t in tables_from_blocks(blocks).values()]}
+            from .table_intent import catalog
+            result['value_catalog']=catalog(tables_from_blocks(blocks),self.objective)
             return result,[],[],[]
         return await run_in_threadpool(inspect)
 

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "owner_convention": "Implementation owner denotes automated implementation work, never a human reviewer identity. External acceptance owners are not enrolled or invented.",
+  "defects": [
+    {
+      "id": "D01",
+      "severity": "High",
+      "affected_behavior": "Supported author/date questions became quotation dumps",
+      "root_cause": "Whole-answer rejection and field matching lost PDF whitespace and explicit relationship labels",
+      "changed_files": "RAG/evidence_contract.py; RAG/claim_gate.py; main.py",
+      "focused_evidence": "check_completion_closeout.ReleaseBoundaries; final live book",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D02",
+      "severity": "Critical",
+      "affected_behavior": "Optional semantic approval could release a changed equipment identifier",
+      "root_cause": "Identifier check did not independently constrain model-approved paraphrases",
+      "changed_files": "RAG/claim_gate.py",
+      "focused_evidence": "test_semantic_approval_cannot_change_identifier",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D03",
+      "severity": "High",
+      "affected_behavior": "Valid exact extraction containing a literal source marker was withheld",
+      "root_cause": "Citation validator interpreted literal application-produced JSON as generated citations",
+      "changed_files": "RAG/grounding.py",
+      "focused_evidence": "test_exact_tool_data_is_literal_but_provenance_is_still_checked; forged fence/append controls",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D04",
+      "severity": "High",
+      "affected_behavior": "Unsupported clauses suppressed independently supported information",
+      "root_cause": "Whole-draft fallback and narrow recovery omitted requested definitions",
+      "changed_files": "RAG/claim_gate.py; RAG/evidence_contract.py",
+      "focused_evidence": "check_completion_boundaries; check_completion_quality; comparison recovery test",
+      "status": "Partial: safe supported recovery implemented; broad paraphrase usefulness Not Qualified",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D05",
+      "severity": "High",
+      "affected_behavior": "Full-document summaries lost requested sections or teaching format",
+      "root_cause": "Lexical rejection and source selection do not establish semantic completeness or analogy support",
+      "changed_files": "RAG/answering.py; RAG/evidence_contract.py; RAG/claim_gate.py",
+      "focused_evidence": "check_answering; complete-context development and performance probes",
+      "status": "Partial: cited section map preserved; audience/analogy completeness Not Qualified",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D06",
+      "severity": "High",
+      "affected_behavior": "Wrong planner/tool scope despite valid JSON",
+      "root_cause": "Schema validity does not establish executor operation/selection correctness",
+      "changed_files": "RAG/planner.py; RAG/table_intent.py; RAG/document_agent.py",
+      "focused_evidence": "planner live qualification; check_completion_quality",
+      "status": "Experimental planner Not Qualified; production routing retained",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D07",
+      "severity": "High",
+      "affected_behavior": "Correct arithmetic answered the wrong table question",
+      "root_cause": "Maximum substituted for total; invalid group selectors, filters and period ordering",
+      "changed_files": "RAG/table_intent.py; RAG/table_schema.py; RAG/table_tools.py; RAG/attachment_tools.py",
+      "focused_evidence": "check_table_comparisons; check_completion_boundaries; separate table argument/answer audit",
+      "status": "Implemented in existing completion changes; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D08",
+      "severity": "Critical",
+      "affected_behavior": "Expired validation could still publish and persist a document answer",
+      "root_cause": "Original operation deadline was not rechecked after final verification",
+      "changed_files": "main.py",
+      "focused_evidence": "test_expired_verification_releases_and_saves_no_answer",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D09",
+      "severity": "Critical",
+      "affected_behavior": "A superseded adjudication could continue contributing to acceptance",
+      "root_cause": "Correction eligibility filtered primary decisions but not adjudicator originals",
+      "changed_files": "review/store.py",
+      "focused_evidence": "test_adjudication_correction_supersedes_without_erasing_original",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D10",
+      "severity": "High",
+      "affected_behavior": "Malformed expiry or submission time could bypass temporal checks",
+      "root_cause": "Nonfinite and boolean values and pre-issuance timestamps lacked strict validation",
+      "changed_files": "review/store.py",
+      "focused_evidence": "test_nonfinite_expiry_cannot_create_assignment; test_submission_timestamp_must_follow_issue_and_not_be_boolean",
+      "status": "Implemented; final verification running",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D11",
+      "severity": "Critical",
+      "affected_behavior": "One local self-declared drawing review displayed Exact",
+      "root_cause": "Legacy local review semantics were not distinguished from independent two-expert acceptance",
+      "changed_files": "RAG/drawing_symbols.py; RAG/drawings.py; RAG/drawing_routes.py; RAG/drawing_chat.py; static/drawings.js",
+      "focused_evidence": "check_drawing_annotations; browser drawings",
+      "status": "Display fixed; legacy label retained for API compatibility, old clients must adopt display_label",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D12",
+      "severity": "High",
+      "affected_behavior": "Related source sentences may replace a useful narrow abstention",
+      "root_cause": "Extractive relevance and source support do not prove that a requested value exists",
+      "changed_files": "RAG/evidence_contract.py; RAG/claim_gate.py",
+      "focused_evidence": "retrieval historical live evaluation",
+      "status": "Open: automated answer-quality qualification Not Qualified",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    },
+    {
+      "id": "D13",
+      "severity": "High",
+      "affected_behavior": "Real-drawing capability and independent release cannot be established",
+      "root_cause": "No independent original-sheet truth, eligible professional reviewers or release-owner sign-off",
+      "changed_files": "review/protocol-v1.json; review/store.py; review/reviewer.html; review/README.md",
+      "focused_evidence": "Synthetic review/drawing security and browser tests only",
+      "status": "General human and real P&ID human acceptance Pending; real measurements unavailable",
+      "owner": "Implementation work; independent acceptance requires genuine owner/reviewers"
+    }
+  ],
+  "candidate_manifest": "completion-session-final-manifest.json"
+}

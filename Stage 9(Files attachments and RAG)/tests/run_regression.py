@@ -15,6 +15,12 @@ sys.path.insert(0,str(STAGE))
 
 def hashes():
     paths=[*sorted((STAGE/"RAG").glob("*.py")),STAGE/"main.py",STAGE/"run.py",STAGE/"tree_store.py"]
+    paths += [p for folder in ('review','static') for p in (STAGE/folder).rglob('*') if p.is_file() and p.suffix in ('.py','.js','.html','.css','.json')]
+    paths += [p for p in (STAGE/'tests').rglob('*') if p.is_file() and not {'results','.artifacts','__pycache__'} & set(p.relative_to(STAGE/'tests').parts) and p.suffix in ('.py','.js','.json','.txt','.md')]
+    paths += [p for p in (STAGE/'review').rglob('*.md')]
+    paths += list(STAGE.glob('requirements*.txt'))
+    if (STAGE/'review_cli.py').exists():paths.append(STAGE/'review_cli.py')
+    paths += [STAGE/'Stage_9_Revised_Completion_and_Human_Acceptance_Plan.md']
     return {str(p.relative_to(STAGE)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
@@ -23,6 +29,8 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--pattern",action="append",help="Explicit affected suite glob; omit for the full regression.")
     args=parser.parse_args()
+    if args.output.exists() or args.output.with_suffix('.progress.json').exists():
+        parser.error("Result paths already exist; use a new immutable run path.")
     before=hashes();started=time.perf_counter()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     progress_path=args.output.with_suffix('.progress.json')

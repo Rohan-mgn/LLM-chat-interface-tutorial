@@ -1,0 +1,1620 @@
+{
+  "kind": "table interpretation probe",
+  "fixture": "built-in development",
+  "fixture_sha256": "0adf9c5182b6b989921ca67f8ce572e1e45eb3b7338bb608724c56899eb39d9f",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "rows": [
+    {
+      "case": {
+        "id": "period-percentage",
+        "document": "Period,Amount\nQ1,100\nQ2,125\n",
+        "question": "How did Amount change from Q1 to Q2 as a percentage?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "25.000000"
+        }
+      },
+      "seconds": 2.809,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 100\n\nPeriod: Q2\n\n- sum Amount: 125\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(current\\)\\.\n\nAmount increased by 25\\.000000%, from 100 to 125\\.\n\n- percent change: 25\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 100\n\nPeriod: Q2\n\n- sum Amount: 125\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(curren",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "delta",
+          "content": "t\\)\\.\n\nAmount increased by 25\\.000000%, from 100 to 125\\.\n\n- percent change: 25\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their ca",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "delta",
+          "content": "uses.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "739ab048-45c8-460c-b1dd-1ad059a44bda"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "321df651eec5428fba2d265c90ca2029"
+          ],
+          "file_id": "321df651eec5428fba2d265c90ca2029",
+          "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Period": "Q1"
+                },
+                "current": {
+                  "Period": "Q2"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 3,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Period"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Amount",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 2,
+            "cells_examined": 4,
+            "columns_examined": [
+              "Amount",
+              "Period"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Period": "Q1"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "100",
+                    "exact_fraction": {
+                      "numerator": "100",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_fc4674772517248b637d53ca"
+                  ],
+                  "truncated": false,
+                  "sha256": "a7bac350e27e79bf1b82d4cbba9da7c2176d2602025e4755a769e1bd797c071c"
+                }
+              },
+              {
+                "group": {
+                  "Period": "Q2"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "125",
+                    "exact_fraction": {
+                      "numerator": "125",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_f059f326559206b880ad95aa"
+                  ],
+                  "truncated": false,
+                  "sha256": "3f7a7b6df4708253a1f45723453a5f6e41be802da891278f5363a19366ae91c3"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "25.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "25",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "100",
+                "current": "125",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "How did Amount change from Q1 to Q2 as a percentage?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "How did Amount change from Q1 to Q2 as a percentage?",
+          "files": [
+            {
+              "id": "321df651eec5428fba2d265c90ca2029",
+              "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "321df651eec5428fba2d265c90ca2029",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Period"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Amount",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Period": "Q1"
+                    },
+                    "current": {
+                      "Period": "Q2"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "c435f75271cbf1601f9d8f2c8ff5ba8a166da64427e550991ee85220e8ea43ae",
+          "files": [
+            {
+              "file_id": "321df651eec5428fba2d265c90ca2029",
+              "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+              "generation": 8,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1192.6,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 47.58,
+          "answer_generation": 0.05,
+          "answer_verification": 2.4
+        },
+        "total_ms": 1192.68,
+        "time_to_first_token_ms": 443.65,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "department-ranking",
+        "document": "Department,Spend\nEngineering,80\nSupport,50\nEngineering,20\n",
+        "question": "Which department spent more money, and why?",
+        "expected": {
+          "rank_group": {
+            "Department": "Engineering"
+          },
+          "value": "100"
+        }
+      },
+      "seconds": 2.177,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nDepartment: Engineering\n\n- sum Spend: 100\n\nDepartment: Support\n\n- sum Spend: 50\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Department': 'Engineering'\\} = 100\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nDepartment: Engineering\n\n- sum Spend: 100\n\nDepartment: Support\n\n- sum Spend: 50\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Department': 'Engineer",
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        },
+        {
+          "type": "delta",
+          "content": "ing'\\} = 100\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "5b3ba362-4070-44af-ad22-d31e3ba2d9a3"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "21ba455dce9943bd96727a40778e3013"
+          ],
+          "file_id": "21ba455dce9943bd96727a40778e3013",
+          "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Department"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Spend",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "blocks_examined": 4,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Department"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Spend",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [],
+              "ranking": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              }
+            },
+            "rows_examined": 3,
+            "cells_examined": 6,
+            "columns_examined": [
+              "Department",
+              "Spend"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 3,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Department": "Engineering"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Spend",
+                    "result": "100",
+                    "exact_fraction": {
+                      "numerator": "100",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_975877f595d7088f7de00b6f",
+                    "BLOCK_dbc1be64ac0a9331ff29b92a"
+                  ],
+                  "truncated": false,
+                  "sha256": "4af18c4230a95adf108ef95cd9d4df40e05e0d3522c0f8d043d79938a026a700"
+                }
+              },
+              {
+                "group": {
+                  "Department": "Support"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Spend",
+                    "result": "50",
+                    "exact_fraction": {
+                      "numerator": "50",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_f19055e083ef99bb03cdf456"
+                  ],
+                  "truncated": false,
+                  "sha256": "329d3562c9e4a350bea73f2ca894a230cb72d02079d068185acdd9caeabe5b98"
+                }
+              }
+            ],
+            "ranking": {
+              "arguments": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              },
+              "status": "ok",
+              "entries": [
+                {
+                  "rank": 1,
+                  "group": {
+                    "Department": "Engineering"
+                  },
+                  "value": "100"
+                }
+              ],
+              "groups_examined": 2,
+              "ties": "competition rank; all boundary ties included"
+            }
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "Which department spent more money, and why?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Which department spent more money, and why?",
+          "files": [
+            {
+              "id": "21ba455dce9943bd96727a40778e3013",
+              "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "21ba455dce9943bd96727a40778e3013",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Department"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Spend",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [],
+                "ranking": {
+                  "aggregate": 0,
+                  "direction": "descending",
+                  "limit": 1
+                }
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "2e6bd25939d5d86e69fed9310e0976c95d88a2778c660062bdb9c91f6cb24aa5",
+          "files": [
+            {
+              "file_id": "21ba455dce9943bd96727a40778e3013",
+              "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+              "generation": 10,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 241.1,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 7.94,
+          "answer_generation": 0.04,
+          "answer_verification": 1.59
+        },
+        "total_ms": 241.13,
+        "time_to_first_token_ms": 233.23,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "zero-baseline",
+        "document": "Period,Amount\nQ1,0\nQ2,40\n",
+        "question": "What is the percentage increase in Amount from Q1 to Q2?",
+        "expected": {
+          "metric": "percent_change",
+          "value": null,
+          "status": "undefined_zero_baseline"
+        }
+      },
+      "seconds": 2.102,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 0\n\nPeriod: Q2\n\n- sum Amount: 40\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(current\\)\\.\n\n- percent change: undefined \\(zero baseline\\)\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 0\n\nPeriod: Q2\n\n- sum Amount: 40\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(current\\)",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "delta",
+          "content": "\\.\n\n- percent change: undefined \\(zero baseline\\)\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to ",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "delta",
+          "content": "inspect the operation and source details.",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "f0788fee-ccf2-4b27-91ee-4acee6c91cbe"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "4111a158d9674712894c39a645ec617f"
+          ],
+          "file_id": "4111a158d9674712894c39a645ec617f",
+          "fingerprint": "5aeaf9d996d2b7fe3e141486b5180e018ada4414d0f339661ffd48d0d00eec30",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Period": "Q1"
+                },
+                "current": {
+                  "Period": "Q2"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 3,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Period"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Amount",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 2,
+            "cells_examined": 4,
+            "columns_examined": [
+              "Amount",
+              "Period"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Period": "Q1"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "0",
+                    "exact_fraction": {
+                      "numerator": "0",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_e6a2cb8d6912f602b85640ee"
+                  ],
+                  "truncated": false,
+                  "sha256": "b6c0339e39400126846d547e578a8409be452c8bcf5412350889576626780a76"
+                }
+              },
+              {
+                "group": {
+                  "Period": "Q2"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "40",
+                    "exact_fraction": {
+                      "numerator": "40",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_e3b02f0047628310039751db"
+                  ],
+                  "truncated": false,
+                  "sha256": "bbe78494ba81b0c103085e124fe26d5a9b2ecf99bb5283392c1c30264081fcaf"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": null,
+                    "status": "undefined_zero_baseline"
+                  }
+                },
+                "status": "ok",
+                "baseline": "0",
+                "current": "40",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage increase in Amount from Q1 to Q2?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage increase in Amount from Q1 to Q2?",
+          "files": [
+            {
+              "id": "4111a158d9674712894c39a645ec617f",
+              "fingerprint": "5aeaf9d996d2b7fe3e141486b5180e018ada4414d0f339661ffd48d0d00eec30",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "4111a158d9674712894c39a645ec617f",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Period"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Amount",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Period": "Q1"
+                    },
+                    "current": {
+                      "Period": "Q2"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "d7f7deae77c1f02f8a54dbde3f47325475b634f622e84a1d8d84618cbce9a71e",
+          "files": [
+            {
+              "file_id": "4111a158d9674712894c39a645ec617f",
+              "fingerprint": "5aeaf9d996d2b7fe3e141486b5180e018ada4414d0f339661ffd48d0d00eec30",
+              "generation": 8,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 809.7,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 8.21,
+          "answer_generation": 0.05,
+          "answer_verification": 2.08
+        },
+        "total_ms": 809.73,
+        "time_to_first_token_ms": 380.49,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "filtered-comparison",
+        "document": "Period,Region,Amount\nQ1,East,50\nQ2,East,75\nQ1,West,1000\nQ2,West,1\n",
+        "question": "For East only, what is the percentage change in Amount from Q1 to Q2?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "50.000000"
+        }
+      },
+      "seconds": 2.643,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 50\n\nPeriod: Q2\n\n- sum Amount: 75\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 4 rows.\n\nApplied filters (all must match): Region eq East.\n\nResults describe this filtered subset. Check that these filters match your request.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(current\\)\\.\n\nAmount increased by 50\\.000000%, from 50 to 75\\.\n\n- percent change: 50\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 50\n\nPeriod: Q2\n\n- sum Amount: 75\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 4 rows.\n\nApplied filters (all must match): Region eq East.\n\nResults describe this filtered su",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "delta",
+          "content": "bset. Check that these filters match your request.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q2'\\} \\(current\\)\\.\n\nAmount increased by 50\\.000000%, from 50 to 75\\.\n\n- percent change: 50\\.000000%\n\nPercentage change uses (current - ",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "delta",
+          "content": "baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "ec6c04ff-a78a-4cfa-9991-28208c10383a"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "5a5b0706f36a4436b66c8ec5d6fa6ce7"
+          ],
+          "file_id": "5a5b0706f36a4436b66c8ec5d6fa6ce7",
+          "fingerprint": "5d5d6d4d8a2ec05f4d8af7002e104734c4b6103a52738d62e4ea2c987f46cd99",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [
+              {
+                "column": "Region",
+                "op": "eq",
+                "value": "East"
+              }
+            ],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Period": "Q1"
+                },
+                "current": {
+                  "Period": "Q2"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 5,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Period"
+              ],
+              "filters": [
+                {
+                  "column": "Region",
+                  "op": "eq",
+                  "value": "East"
+                }
+              ],
+              "aggregates": [
+                {
+                  "column": "Amount",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 4,
+            "cells_examined": 12,
+            "columns_examined": [
+              "Amount",
+              "Period",
+              "Region"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Period": "Q1"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "50",
+                    "exact_fraction": {
+                      "numerator": "50",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_d03220e9989d92087dec0fa5"
+                  ],
+                  "truncated": false,
+                  "sha256": "b47ddab3b2504bda8d3a15acb34a84aebc72710ca2019a34cd3ef28d3fe06a8b"
+                }
+              },
+              {
+                "group": {
+                  "Period": "Q2"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "75",
+                    "exact_fraction": {
+                      "numerator": "75",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_e8239ba527ec778bd65713bf"
+                  ],
+                  "truncated": false,
+                  "sha256": "2075aabce4aa9a219f5ab9d3f1600731ebfd307381beb4b02bdc5bb5548da196"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q2"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "50.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "50",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "50",
+                "current": "75",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "For East only, what is the percentage change in Amount from Q1 to Q2?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "For East only, what is the percentage change in Amount from Q1 to Q2?",
+          "files": [
+            {
+              "id": "5a5b0706f36a4436b66c8ec5d6fa6ce7",
+              "fingerprint": "5d5d6d4d8a2ec05f4d8af7002e104734c4b6103a52738d62e4ea2c987f46cd99",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "5a5b0706f36a4436b66c8ec5d6fa6ce7",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Period"
+                ],
+                "filters": [
+                  {
+                    "column": "Region",
+                    "op": "eq",
+                    "value": "East"
+                  }
+                ],
+                "aggregates": [
+                  {
+                    "column": "Amount",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Period": "Q1"
+                    },
+                    "current": {
+                      "Period": "Q2"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "a8b875821bea78d1eea86459e80adef9a53e43804435862680d76b4150daecbf",
+          "files": [
+            {
+              "file_id": "5a5b0706f36a4436b66c8ec5d6fa6ce7",
+              "fingerprint": "5d5d6d4d8a2ec05f4d8af7002e104734c4b6103a52738d62e4ea2c987f46cd99",
+              "generation": 12,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1400.7,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 8.98,
+          "answer_generation": 0.04,
+          "answer_verification": 1.46
+        },
+        "total_ms": 1400.71,
+        "time_to_first_token_ms": 436.37,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "missing-period",
+        "document": "Period,Amount\nQ1,100\nQ2,125\n",
+        "question": "What is the percentage change in Amount from Q1 to Q4?",
+        "expected": {
+          "comparison_status": "missing_group"
+        }
+      },
+      "seconds": 2.626,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 100\n\nPeriod: Q2\n\n- sum Amount: 125\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q4'\\} \\(current\\)\\.\n\nComparison unavailable: missing\\_group.\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPeriod: Q1\n\n- sum Amount: 100\n\nPeriod: Q2\n\n- sum Amount: 125\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Amount: \\{'Period': 'Q1'\\} \\(baseline\\) to \\{'Period': 'Q4'\\} \\(curren",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "delta",
+          "content": "t\\)\\.\n\nComparison unavailable: missing\\_group.\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to ins",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "delta",
+          "content": "pect the operation and source details.",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "3bb9655f-3e44-44b7-a419-3b0f07ff3948"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "a8b1946549e9400987c7b9d7e79e5b3b"
+          ],
+          "file_id": "a8b1946549e9400987c7b9d7e79e5b3b",
+          "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Period": "Q1"
+                },
+                "current": {
+                  "Period": "Q4"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 3,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Period"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Amount",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q4"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 2,
+            "cells_examined": 4,
+            "columns_examined": [
+              "Amount",
+              "Period"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Period": "Q1"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "100",
+                    "exact_fraction": {
+                      "numerator": "100",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_b35877cf9b5e10c23307fd88"
+                  ],
+                  "truncated": false,
+                  "sha256": "7f7125034516d0e56e06cd59d9e024a44ab7bf5b4de24a9f426e3674d8bff8a0"
+                }
+              },
+              {
+                "group": {
+                  "Period": "Q2"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Amount",
+                    "result": "125",
+                    "exact_fraction": {
+                      "numerator": "125",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_a9105a42e7569dd308d63af9"
+                  ],
+                  "truncated": false,
+                  "sha256": "57b0e90a41fd6bb48ecbebe96b04df69493792395b314682381b7a99f8e104ec"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Q1"
+                  },
+                  "current": {
+                    "Period": "Q4"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {},
+                "status": "missing_group"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage change in Amount from Q1 to Q4?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage change in Amount from Q1 to Q4?",
+          "files": [
+            {
+              "id": "a8b1946549e9400987c7b9d7e79e5b3b",
+              "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "a8b1946549e9400987c7b9d7e79e5b3b",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Period"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Amount",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Period": "Q1"
+                    },
+                    "current": {
+                      "Period": "Q4"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "969b0aa363a3c6e321ea32a0b24e938fa794e103792dba8a5ac842b66bbe0a34",
+          "files": [
+            {
+              "file_id": "a8b1946549e9400987c7b9d7e79e5b3b",
+              "fingerprint": "28c52de5eb44fc73b8f685df32f38e638146763aba3148a5c796221844a35ff4",
+              "generation": 8,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1240.9,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 7.03,
+          "answer_generation": 0.03,
+          "answer_verification": 1.44
+        },
+        "total_ms": 1240.92,
+        "time_to_first_token_ms": 319.46,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "candidate": false,
+  "limitations": "Single observation per case; may overlap regression work. Grader checks deterministic results, not semantic correctness of every argument, explanations or general assistant quality. Ingestion is mocked and untimed. Not held-out acceptance or controlled latency benchmarking.",
+  "passed": 5,
+  "total": 5
+}

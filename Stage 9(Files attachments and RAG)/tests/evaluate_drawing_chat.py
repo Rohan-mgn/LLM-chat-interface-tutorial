@@ -77,7 +77,9 @@ def main():
                 'trace':json.loads(row[0]) if row else {}})
             save();print(case['question'],passed,round(report['rows'][-1]['seconds'],2),flush=True)
     timings=sorted(r['seconds'] for r in report['rows'])
-    report.update(complete=True,passed=sum(r['passed'] for r in report['rows']),total=len(report['rows']),p50_seconds=statistics.median(timings),p95_seconds=timings[-1])
+    report.update(complete=True,passed=sum(r['passed'] for r in report['rows']),total=len(report['rows']),p50_seconds=statistics.median(timings),
+        p95_seconds=timings[int(.95*(len(timings)-1))] if len(timings)>=20 else None,
+        percentile_limit='No p95 for fewer than 20 observations; these small development cohorts are not latency qualification.')
     save()
 
 if __name__=='__main__':main()

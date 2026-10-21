@@ -1,0 +1,40 @@
+{
+  "kind": "Synthetic local input-boundary probes",
+  "checks": [
+    {
+      "name": "oversized envelope bytes",
+      "status": "passed"
+    },
+    {
+      "name": "deep nesting",
+      "status": "passed"
+    },
+    {
+      "name": "archive/zip-bomb header rejected without decompression",
+      "status": "passed"
+    },
+    {
+      "name": "asset over 16 MiB",
+      "status": "passed"
+    },
+    {
+      "name": "HTML/script asset rejected",
+      "status": "passed"
+    },
+    {
+      "name": "symlink import and export",
+      "status": "skipped",
+      "reason": "OSError"
+    },
+    {
+      "name": "parent traversal",
+      "status": "passed"
+    }
+  ],
+  "sources": {
+    "review\\security.py": "8b865e6f7afc255919820fb04f0a1dce214393ce39af24012a2dbed9d557e8f2",
+    "review\\store.py": "79b10788fc83fe504674c7bdf3e948d1d5ab2ea874f9ff9e3e9c9862e980d9ef"
+  },
+  "remote_sessions": "Not Implemented",
+  "human_acceptance": "Pending"
+}

@@ -10,7 +10,7 @@ class Comparison(BaseModel):
     aggregate: int = Field(ge=0, le=7, description="Zero-based index in aggregates")
     baseline: dict[Label, Label] = Field(min_length=1, max_length=3)
     current: dict[Label, Label] = Field(min_length=1, max_length=3)
-    metrics: list[Literal["difference", "percent_change", "ratio"]] = Field(min_length=1, max_length=3)
+    metrics: list[Literal["difference", "percent_change", "ratio", "percentage_point_change"]] = Field(min_length=1, max_length=3)
 
 
 class Ranking(BaseModel):

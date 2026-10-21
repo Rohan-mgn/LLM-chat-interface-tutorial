@@ -1,4 +1,4 @@
-"""Inexpensive evidence checks and one optional advisory review after streaming."""
+"""Evidence checks before release, including literal deterministic tool output."""
 import asyncio
 import json
 import os
@@ -15,6 +15,12 @@ def normalize(text):
 def deterministic(docs,cid,text,result):
     findings=[]
     sources={s["id"]:s for s in result.get("sources",[])}
+    # Exact extraction is serialized as fenced JSON by render_tools. Citation-
+    # shaped strings inside that data are not answer citations (the UI likewise
+    # excludes code nodes). Only the unchanged application-rendered tool answer
+    # gets this exemption; a model-created fence cannot hide a forged citation.
+    if result.get("tools") and not sources and text == result.get("direct"):
+        text = re.sub(r"(?ms)^(~{3,})json\n.*?^\1[ \t]*(?=\n|$)", "", text)
     for sid in set(re.findall(r"\[(SOURCE_[^\]]+)\]",text)):
         source=sources.get(sid)
         if not source:
@@ -62,6 +68,11 @@ async def review(provider,docs,job,text,result):
     complex_answer=debug.get("potential_conflict",False) or debug.get("mode")=="DEEP" or route in ("COMPARE_DOCUMENTS","SUMMARIZE_DOCUMENT","SUMMARIZE_SECTION") or (
         len(text)>1800 and len(result.get("sources",[]))>=3)
     enabled=mode=="always" or (mode=="auto" and complex_answer)
+    existing=debug.get('claim_review')
+    if existing and existing.get('before_release'):
+        if existing.get('advisory_unsupported'):
+            warnings.append('Advisory model review flagged potentially unsupported claims. Only content passing the pre-release evidence gate is included above.')
+        return "".join("\n\n> "+warning for warning in warnings)
     report={"mode":mode,"ran":False,"latency_ms":0,"status":"disabled" if mode=="off" else "not_applicable"}
     debug["claim_review"]=report
     if enabled and result.get("sources") and "direct" not in result:

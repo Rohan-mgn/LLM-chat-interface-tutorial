@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent
 # to the application, then restart this launcher to pick up the changed list.
 RUNTIME_FILES = (
     "RAG/__init__.py",
-    "RAG/claim_gate.py", "RAG/research.py",
+    "RAG/claim_gate.py", "RAG/research.py", "RAG/evidence_contract.py", "RAG/table_intent.py",
     "RAG/drawings.py",
     "RAG/drawing_annotations.py",
     "RAG/drawing_revisions.py",

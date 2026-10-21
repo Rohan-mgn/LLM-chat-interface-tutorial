@@ -1,0 +1,104 @@
+[
+  {
+    "case": "authorship",
+    "question": "Who wrote the book?",
+    "source": "Authors: Michael Munn and David Pitman",
+    "draft": "Michael Munn and David Pitman wrote the book. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]",
+    "answer": "I couldn't verify the drafted answer. The available source evidence is:\n\n> Authors: Michael Munn and David Pitman [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]\n\nThese excerpts do not establish that every part of the question has been answered.",
+    "trace": {
+      "claim_gate": {
+        "version": "pre-release-v1",
+        "before_release": true,
+        "claims": [],
+        "rejected": [
+          {
+            "text": "Michael Munn and David Pitman wrote the book.",
+            "source_ids": [
+              "SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "support": "unresolved",
+            "reason": "insufficient lexical support"
+          }
+        ],
+        "fallback": true,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "d17bb58454fe76f73818deac85b70b8230c78fd2dd9acba69b4c5c947110666e",
+        "limitation": "Non-extractive narrative is explicitly an interpretation, not a verified fact."
+      }
+    }
+  },
+  {
+    "case": "partial",
+    "question": "What does the pump do?",
+    "source": "The pump moves water.",
+    "draft": "The pump moves water. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]\n\nIt cures cancer. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]",
+    "answer": "I couldn't verify the drafted answer. The available source evidence is:\n\n> The pump moves water. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]\n\nThese excerpts do not establish that every part of the question has been answered.",
+    "trace": {
+      "claim_gate": {
+        "version": "pre-release-v1",
+        "before_release": true,
+        "claims": [
+          {
+            "text": "The pump moves water.",
+            "source_ids": [
+              "SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "support": "explicit",
+            "evidence": [
+              {
+                "id": "SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint": "fixture",
+                "location": {}
+              }
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "text": "It cures cancer.",
+            "source_ids": [
+              "SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "support": "unresolved",
+            "reason": "insufficient lexical support"
+          }
+        ],
+        "fallback": true,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "d1fc12b1962185b8be5e21d8a62a525b91efb0fb2e91104a92b2214ce5f79ce5",
+        "limitation": "Non-extractive narrative is explicitly an interpretation, not a verified fact."
+      }
+    }
+  },
+  {
+    "case": "negation",
+    "question": "Does the pump move oil?",
+    "source": "The pump does not move oil.",
+    "draft": "The pump moves oil. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]",
+    "answer": "I couldn't verify the drafted answer. The available source evidence is:\n\n> The pump does not move oil. [SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa]\n\nThese excerpts do not establish that every part of the question has been answered.",
+    "trace": {
+      "claim_gate": {
+        "version": "pre-release-v1",
+        "before_release": true,
+        "claims": [],
+        "rejected": [
+          {
+            "text": "The pump moves oil.",
+            "source_ids": [
+              "SOURCE_aaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "support": "unresolved",
+            "reason": "negation requires independent interpretation"
+          }
+        ],
+        "fallback": true,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "8f74e26692adf4a3c11cebb2d89c682b39da43c4b21ed0ea8abf3bf450af1d3e",
+        "limitation": "Non-extractive narrative is explicitly an interpretation, not a verified fact."
+      }
+    }
+  }
+]

@@ -73,10 +73,12 @@ def main():
     parser.add_argument("--browser", type=Path, default=Path(
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"))
     parser.add_argument("--keep-artifacts", action="store_true")
+    parser.add_argument("--temp-fixtures", action="store_true", help="Use OS temporary fixture storage; retain unchanged assertions and deadlines")
     parser.add_argument("--responses", action="store_true", help="Run Lesson 15?16 response UI checks")
     parser.add_argument("--composer-buttons", action="store_true", help="Check Indent and Unindent buttons")
     parser.add_argument("--files", action="store_true")
     parser.add_argument("--drawings", action="store_true")
+    parser.add_argument("--reviewer", action="store_true", help="Test the offline review UI in an isolated test-only origin")
     parser.add_argument("--application", type=Path, default=STAGE, help="Qualify an isolated implementation copy")
     options = parser.parse_args()
     if not options.browser.is_file():
@@ -85,12 +87,19 @@ def main():
     lessons = load(ROOT / "tests/check_lessons.py", "lesson_helpers")
     sys.path.insert(0,str(options.application.resolve()))
     module = load(options.application / "main.py", "stage9_browser_app")
-    test_root = (STAGE / "tests" / ".artifacts").resolve()
+    if options.temp_fixtures:
+        import tempfile
+        test_root=Path(tempfile.mkdtemp(prefix='stage9-browser-tests-')).resolve()
+    else:
+        test_root = (STAGE / "tests" / ".artifacts").resolve()
     run_dir = test_root / ("stage9-browser-" + uuid.uuid4().hex)
     artifacts = run_dir / "artifacts"
     artifacts.mkdir(parents=True)
     module.DATA_DIR = run_dir / "database"
     module.DATABASE = module.DATA_DIR / "chat.db"
+    if options.reviewer:
+        from fastapi.staticfiles import StaticFiles
+        module.app.mount('/__offline_review',StaticFiles(directory=options.application/'review'),name='offline-review-test-only')
     model_calls = []
     release_stream = Event()
     browser_finished = Event()
@@ -162,7 +171,7 @@ def main():
 
     @module.app.get("/__stage9_checks.js")
     def browser_script():
-        return FileResponse(TESTS / ("drawing_checks.js" if options.drawings else "file_checks.js" if options.files else "composer_buttons.js" if options.composer_buttons else "response_checks.js" if options.responses else "browser_checks.js"), media_type="text/javascript")
+        return FileResponse(TESTS / ("reviewer_checks.js" if options.reviewer else "drawing_checks.js" if options.drawings else "file_checks.js" if options.files else "composer_buttons.js" if options.composer_buttons else "response_checks.js" if options.responses else "browser_checks.js"), media_type="text/javascript")
 
     @module.app.get("/__stage9_drawing.pdf")
     def drawing_fixture():
@@ -276,7 +285,7 @@ def main():
                     check_browser(base_url, name, path, size)
                     assert len(module.load_conversations()) == 0
                     failures.clear()
-        print("PASS: " + ("Drawing review" if options.drawings else "Indent/Unindent buttons" if options.composer_buttons else "Lessons 15-16 response UI" if options.responses else "Lessons 13-14 browser/API/SQLite regression") + " on desktop and mobile.")
+        print("PASS: " + ("Offline review UI" if options.reviewer else "Drawing review" if options.drawings else "Indent/Unindent buttons" if options.composer_buttons else "Lessons 15-16 response UI" if options.responses else "Lessons 13-14 browser/API/SQLite regression") + " on desktop and mobile.")
     finally:
         release_stream.set()
         if options.keep_artifacts:

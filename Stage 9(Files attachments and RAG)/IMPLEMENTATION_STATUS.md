@@ -1,5 +1,30 @@
 # Stage 9 implementation status
 
+## Current completion verification
+
+Latest continuation: see
+[the answer-quality follow-up](STAGE9_QUALITY_FOLLOWUP_REPORT.md) for the
+158-file candidate, narrowed abstention/recovery behavior, and its separate
+verification and acceptance status. The earlier completion report below remains
+evidence for its own preceding snapshot.
+
+The authoritative specification is
+`Stage_9_Revised_Completion_and_Human_Acceptance_Plan.md`. The current completion
+results and separate acceptance decisions are recorded in
+[STAGE9_COMPLETION_REPORT.md](STAGE9_COMPLETION_REPORT.md).
+
+The current database exists and was inspected read-only: **SQLite,
+PRE_ACTIVATION, zero live files**. Its hash, deployment settings, model digests,
+and frozen limits are recorded in the completion manifests. No live migration
+was activated. The absence and LanceDB cutover statements below are historical
+session records, not descriptions of the current deployment.
+
+Both independent human acceptance tracks and release-owner approval remain
+**Pending**. Development scores, synthetic review fixtures, and a local drawing
+attestation do not satisfy these gates.
+
+## Historical checkpoints
+
 This is an implementation checkpoint, not a completion claim. Changes are confined to Stage 9.
 
 Evidence/drawing implementation is in progress. The original **253-test baseline**

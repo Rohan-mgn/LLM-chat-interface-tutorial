@@ -1,0 +1,468 @@
+{
+  "kind": "Implementation-authored post-hoc audit of exposed table outputs",
+  "limitations": "Exact argument and selected answer-statement checks, not full semantic entailment, independent human scores, or fresh holdout qualification.",
+  "input_sha256": {
+    "table-development.json": "a8f449fc11bbec2d493315d702f26476abc8d1a79fd4be45e1026daaefea3039",
+    "table-historical-regression.json": "f9feb5097f9d8bd16a1ca48ed96cb2221bc1cb46a181f0bacf10f3f40655a0b1"
+  },
+  "rows": [
+    {
+      "id": "period-percentage",
+      "cohort": "table-development",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Period"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Amount",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Period": "Q1"
+            },
+            "current": {
+              "Period": "Q2"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Amount: 100": true,
+        "sum Amount: 125": true,
+        "25.000000%": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "department-ranking",
+      "cohort": "table-development",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Department"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Spend",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [],
+        "ranking": {
+          "aggregate": 0,
+          "direction": "descending",
+          "limit": 1
+        }
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Spend: 100": true,
+        "sum Spend: 50": true,
+        "'Engineering'} = 100": true,
+        "not their causes": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "zero-baseline",
+      "cohort": "table-development",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Period"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Amount",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Period": "Q1"
+            },
+            "current": {
+              "Period": "Q2"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Amount: 0": true,
+        "sum Amount: 40": true,
+        "undefined (zero baseline)": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "filtered-comparison",
+      "cohort": "table-development",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Period"
+        ],
+        "filters": [
+          {
+            "column": "Region",
+            "op": "eq",
+            "value": "East"
+          }
+        ],
+        "aggregates": [
+          {
+            "column": "Amount",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Period": "Q1"
+            },
+            "current": {
+              "Period": "Q2"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Amount: 50": true,
+        "sum Amount: 75": true,
+        "50.000000%": true,
+        "Region eq East": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "missing-period",
+      "cohort": "table-development",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Period"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Amount",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Period": "Q1"
+            },
+            "current": {
+              "Period": "Q4"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "Comparison unavailable: missing_group": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "monthly-decline",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Month"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Sales",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Month": "March"
+            },
+            "current": {
+              "Month": "April"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Sales: 80": true,
+        "sum Sales: 60": true,
+        "-25.000000%": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "tied-teams",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Team"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Cost",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [],
+        "ranking": {
+          "aggregate": 0,
+          "direction": "descending",
+          "limit": 1
+        }
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "Rank 1: {'Team': 'North'} = 30": true,
+        "Rank 1: {'Team': 'South'} = 30": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "mean-comparison",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Phase"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Score",
+            "op": "average"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Phase": "Before"
+            },
+            "current": {
+              "Phase": "After"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "average Score: 1.5": true,
+        "average Score: 3": true,
+        "100.000000%": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "subset-renamed-fields",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Month"
+        ],
+        "filters": [
+          {
+            "column": "Zone",
+            "op": "eq",
+            "value": "South"
+          }
+        ],
+        "aggregates": [
+          {
+            "column": "Units",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Month": "May"
+            },
+            "current": {
+              "Month": "June"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Units: 20": true,
+        "sum Units: 40": true,
+        "100.000000%": true,
+        "Zone eq South": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "negative-baseline",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Period"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Balance",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Period": "Start"
+            },
+            "current": {
+              "Period": "End"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "sum Balance: -40": true,
+        "sum Balance: -20": true,
+        "-50.000000%": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "incomplete-numeric-group",
+      "cohort": "table-historical-regression",
+      "expected_arguments": {
+        "table": "CSV",
+        "group_by": [
+          "Month"
+        ],
+        "filters": [],
+        "aggregates": [
+          {
+            "column": "Revenue",
+            "op": "sum"
+          }
+        ],
+        "comparisons": [
+          {
+            "aggregate": 0,
+            "baseline": {
+              "Month": "July"
+            },
+            "current": {
+              "Month": "August"
+            },
+            "metrics": [
+              "percent_change"
+            ]
+          }
+        ],
+        "ranking": null
+      },
+      "arguments_match": true,
+      "existing_arithmetic_or_safe_unavailable_grader": true,
+      "answer_statement_checks": {
+        "1 non-numeric": true,
+        "Comparison unavailable: incomplete_numeric_values": true,
+        "explicit baseline and current selection": true
+      },
+      "answer_statement_checks_pass": true,
+      "released_equals_persisted": true
+    }
+  ],
+  "total": 11,
+  "arguments_correct": 11,
+  "arithmetic_or_safe_unavailable_correct": 11,
+  "selected_answer_statements_correct": 11,
+  "released_equals_persisted": 11
+}

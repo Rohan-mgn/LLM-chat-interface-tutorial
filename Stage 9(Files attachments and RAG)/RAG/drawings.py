@@ -13,7 +13,7 @@ import time
 from uuid import uuid4
 from .drawing_extract import VERSION, identifier
 from .drawing_geometry import valid_box, tiles, contains, iou
-from .drawing_symbols import builtin_templates, count_label, deduplicate, match_vectors
+from .drawing_symbols import builtin_templates, count_label, count_presentation, deduplicate, match_vectors
 from .drawing_validation import coordinates, evaluate
 from .evidence_release import gate_for, SourceInvalidated
 
@@ -238,6 +238,7 @@ class Drawings:
             'limitations':['Automatic matches are not an independently verified total.',*template.get('limitations',[])]}
         if self.file(cid,fid)['sha256']!=file['sha256'] or self.revision(cid,fid)!=analysis_revision:raise SourceInvalidated()
         result['analysis_revision']=analysis_revision;result['id']='COUNT_'+uuid4().hex
+        result=count_presentation(result)
         payload=json.dumps(result)
         self.mutate(cid,fid,file['sha256'],lambda db:db.execute('INSERT INTO drawing_count_runs VALUES(?,?,?,?)',(result['id'],fid,file['sha256'],payload)),analysis_revision,advance=False)
         return result

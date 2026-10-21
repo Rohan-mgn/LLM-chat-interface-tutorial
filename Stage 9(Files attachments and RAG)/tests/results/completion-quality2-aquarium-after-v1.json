@@ -1,0 +1,493 @@
+{
+  "live": true,
+  "storage_backend": "sqlite",
+  "model_digests_at_start": {
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "embeddinggemma:latest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "phi4-mini:latest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "implementation_fingerprint": "342beb54ccdd1e38fcb66a1baab3a22cfd32e35e53614673b235d4ea61ca6812",
+  "corpus_fingerprint": "594802b8ea2ae63cc7185fdf00585d52cb8aa25cc359b66a22fa89cba9be727a",
+  "context_tokens": 16384,
+  "claim_review_mode": "off",
+  "processor": "Intel64 Family 6 Model 191 Stepping 5, GenuineIntel",
+  "settings_fingerprint": "7f081f9ce7f711e52a25691767f5c19375b1d5880b39da91b632e327a4d2d669",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "duration_seconds": 48.81,
+  "limitations": "Synthetic cases. Offline: lexical/route/tool contracts only. Term presence is not entailment. Missing scores are unmeasured, not passes.",
+  "overall": {
+    "cases": 4,
+    "hit_at_k": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "recall_at_k": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "mrr": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "ndcg": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "tool_correct": {
+      "mean": null,
+      "measured_cases": 0
+    },
+    "answer_fact_terms": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "abstention_correct": {
+      "mean": null,
+      "measured_cases": 0
+    },
+    "total_ms": {
+      "median": 7623.97,
+      "p95": null
+    },
+    "ttft_ms": {
+      "median": 3953.9750000000004,
+      "p95": null
+    },
+    "retrieval_ms": {
+      "median": 67.315,
+      "p95": null
+    },
+    "model_ms": {
+      "median": 579.615,
+      "p95": null
+    },
+    "model_calls": {
+      "median": 2.5,
+      "p95": null
+    }
+  },
+  "categories": {
+    "direct": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 7400.93,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 2676.98,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 40.65,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 473.04,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    },
+    "paraphrase": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 9053.42,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 4459.6,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 126.8,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 815.08,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 3,
+        "p95": null
+      }
+    },
+    "qa_followup": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 7847.01,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 4707.88,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 83.54,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 495.71,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 3,
+        "p95": null
+      }
+    },
+    "lexical": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 6879.28,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 3448.35,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 51.089999999999996,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 663.52,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "aquarium_policy-1",
+      "family": "aquarium_policy",
+      "split": "held_out",
+      "category": "direct",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "feeding.md"
+      ],
+      "ranked_files": [
+        "feeding.md"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 7400.93,
+      "ttft_ms": 2676.98,
+      "retrieval_ms": 40.65,
+      "model_ms": 473.04,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.01,
+        "query_rewrite": 0.02,
+        "lexical_search": 0.73,
+        "embedding": 38.71,
+        "dense_search": 39.92,
+        "document_preparation": 1587.69,
+        "model_queue": 0.02,
+        "model_inference": 473.04,
+        "answer_generation": 475.81,
+        "answer_verification": 7.3
+      },
+      "answer": "Divers feed the reef tank before sunrise. [SOURCE_630bf91fbf575b050a0872bd]\n\nVisitors may not feed animals. [SOURCE_630bf91fbf575b050a0872bd]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": []
+    },
+    {
+      "id": "aquarium_policy-2",
+      "family": "aquarium_policy",
+      "split": "held_out",
+      "category": "paraphrase",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "feeding.md"
+      ],
+      "ranked_files": [
+        "feeding.md"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 9053.42,
+      "ttft_ms": 4459.6,
+      "retrieval_ms": 126.8,
+      "model_ms": 815.08,
+      "model_calls": 3,
+      "metrics": {
+        "history_compression": 0.0,
+        "query_rewrite": 0.01,
+        "lexical_search": 1.65,
+        "embedding": 119.5,
+        "dense_search": 124.94,
+        "reranking": 0.21,
+        "document_preparation": 2904.33,
+        "model_queue": 0.01,
+        "model_inference": 815.08,
+        "answer_generation": 815.84,
+        "answer_verification": 4.05
+      },
+      "answer": "The curator authorizes schedule changes. [SOURCE_90d44a71ba270d502b3b0cbb]\n\nI couldn't verify the remaining drafted claims against the selected sources.\n\nPartial evidence coverage: the two-round retrieval budget did not establish support for every requested point. Uncovered requests: Who can approve changes to feeding time.",
+      "errors": []
+    },
+    {
+      "id": "aquarium_policy-3",
+      "family": "aquarium_policy",
+      "split": "held_out",
+      "category": "qa_followup",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "feeding.md"
+      ],
+      "ranked_files": [
+        "feeding.md"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 7847.01,
+      "ttft_ms": 4707.88,
+      "retrieval_ms": 83.54,
+      "model_ms": 495.71,
+      "model_calls": 3,
+      "metrics": {
+        "history_compression": 0.05,
+        "query_rewrite": 0.0,
+        "lexical_search": 1.89,
+        "embedding": 76.25,
+        "dense_search": 81.36,
+        "reranking": 0.29,
+        "document_preparation": 3250.1,
+        "model_queue": 0.01,
+        "model_inference": 495.71,
+        "answer_generation": 496.5,
+        "answer_verification": 5.02
+      },
+      "answer": "Visitors may not feed animals. [SOURCE_630bf91fbf575b050a0872bd]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": []
+    },
+    {
+      "id": "aquarium_policy-4",
+      "family": "aquarium_policy",
+      "split": "held_out",
+      "category": "lexical",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "feeding.md"
+      ],
+      "ranked_files": [
+        "feeding.md"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 6879.28,
+      "ttft_ms": 3448.35,
+      "retrieval_ms": 51.089999999999996,
+      "model_ms": 663.52,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.06,
+        "query_rewrite": 0.0,
+        "lexical_search": 0.78,
+        "embedding": 44.34,
+        "dense_search": 50.12,
+        "reranking": 0.19,
+        "document_preparation": 2018.43,
+        "model_queue": 0.01,
+        "model_inference": 663.52,
+        "answer_generation": 664.68,
+        "answer_verification": 4.57
+      },
+      "answer": "The instructions exclude freshwater exhibits. [SOURCE_18a2adf8bf9068da00b3b7dd]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": []
+    }
+  ]
+}

@@ -152,17 +152,20 @@ class ComparisonChatTests(unittest.TestCase):
         self.assertEqual(events[-1]["status"],"completed",events)
         self.assertTrue(self.rows()[-1]["tool_evidence"])
 
-    def test_model_selected_filter_scope_is_visible_in_the_answer(self):
+    def test_unrequested_model_filter_cannot_change_population(self):
         file=self.upload("sales.csv",b"Period,Amount\nQ1,100\nQ1,unknown\nQ2,125\n","text/csv")
         spec=specification();spec["filters"]=[{"column":"Amount","op":"ne","value":"unknown"}]
         with patch.object(self.app.provider,"structured",AsyncMock(return_value=spec)):
             events=self.send("What is the percentage change in Amount from Q1 to Q2?",use_files=True,file_ids=[file["id"]])
         self.assertEqual(events[-1]["status"],"completed",events)
         text=self.rows()[-1]["content"]
-        self.assertIn("Matched 2 of 3 rows",text)
-        self.assertIn("Applied filters",text)
-        self.assertIn("Amount ne unknown",text)
-        self.assertIn("filtered subset",text)
+        # The former expectation accepted a silent population change as long as
+        # it was displayed. The completion specification requires preventing it.
+        self.assertIn("Matched 3 of 3 rows",text)
+        self.assertNotIn("Applied filters",text)
+        self.assertNotIn("Amount ne unknown",text)
+        self.assertIn("incomplete",text)
+        self.assertNotIn("25.000000",text)
 
     def test_planner_tool_uses_same_arithmetic_and_revision_boundary(self):
         from RAG.attachment_tools import AttachmentTools

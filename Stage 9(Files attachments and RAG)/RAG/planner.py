@@ -6,6 +6,7 @@ router. It never generates the final user-visible answer or executes raw SQL.
 import asyncio
 from dataclasses import dataclass, field
 import json
+import re
 from typing import Callable
 from .context_budget import check, estimate, input_limit
 from .request_state import phase
@@ -123,6 +124,10 @@ class Planner:
 
     async def decide(self,task):
         self.validate_scope()
+        deterministic=self.direct_decision(task)
+        if deterministic is not None:
+            self.validate_scope()
+            return deterministic
         messages=self.messages(task)
         with phase("planning"):
             if self.method=="structured":
@@ -151,6 +156,29 @@ class Planner:
                     await client.close()
         self.validate_scope()
         return validate_decision(data,self.tools)
+
+    def direct_decision(self,task):
+        """First-action shortcuts use actual registered schemas and scope checks."""
+        if task.results or task.unresolved or task.repairs:return None
+        readable=[a for a in task.attachments if a.get('state') in ('ready','partial','parsed')]
+        if len(readable)!=1:return None
+        file=readable[0];alias=file.get('alias');question=task.objective.strip()
+        decision=None
+        match=re.fullmatch(r'(?:show|read|get|extract)\s+(page|slide|section)\s+([\w .-]{1,100})[?.!]*',question,re.I)
+        if match and 'read_document' in self.tools:
+            decision={'action':'tool','name':'read_document','arguments':{'file':alias,'view':match[1].lower(),'locator':match[2].rstrip('?.!')}}
+        elif 'inspect_table' in self.tools and file.get('format') in ('csv','xlsx') and re.search(r'\b(sum|total|average|percent|percentage|rank|highest|lowest)\b',question,re.I):
+            decision={'action':'tool','name':'inspect_table','arguments':{'file':alias}}
+        elif re.search(r'\b(entire|whole|all sections|every section)\b',question,re.I) and re.search(r'\b(summarize|summarise|explain|teach|study guide)\b',question,re.I):
+            tokens=file.get('tokens')
+            if type(tokens) is int and tokens>0:
+                if tokens<=min(5000,input_limit()-2000):
+                    decision={'action':'tool','name':'read_document','arguments':{'file':alias,'view':'full','locator':''}}
+                else:decision={'action':'tool','name':'process_document','arguments':{'files':[alias]}}
+        if decision and decision['name'] in self.tools:
+            try:return validate_decision(decision,self.tools)
+            except InvalidDecision:return None
+        return None
 
     async def run(self,task,deadline=None):
         limit=min(deadline or float("inf"),asyncio.get_running_loop().time()+900)

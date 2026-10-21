@@ -155,6 +155,14 @@ def analyze(blocks,spec):
         context.prec=1000
         return _analyze(blocks,spec)
 
+
+def percentage_factor(table, column):
+    raw=[str(r['cells'].get(column,'')).strip() for r in table['rows'] if r['cells'].get(column) not in (None,'')]
+    if re.search(r'\bpercent(?:age)?\b.*\bfraction\b',column,re.I):return 100
+    if re.search(r'%|\bpercent(?:age)?\b',column,re.I) and not re.search(r'fraction',column,re.I):return 1
+    if raw and all(re.fullmatch(r'[+-]?\d+(?:\.\d+)?\s*%',v) for v in raw):return 1
+    raise ValueError('Percentage-point change requires an explicitly percentage-valued column with known representation.')
+
 def _analyze(blocks, spec):
     if not isinstance(spec,dict) or set(spec)-{"table","group_by","filters","aggregates","comparisons","ranking"}:
         raise ValueError("Invalid table operation.")
@@ -192,6 +200,7 @@ def _analyze(blocks, spec):
         elif a.get("op")!="count":
             raise ValueError("An aggregate column is required.")
     validate_derived(spec, groups, aggregates)
+    point_factors={c['aggregate']:percentage_factor(table,aggregates[c['aggregate']]['column']) for c in spec.get('comparisons',[]) if 'percentage_point_change' in c['metrics']}
     selected = []
     formula_examples=[];formula_count=0
     missing = excluded = 0
@@ -233,7 +242,7 @@ def _analyze(blocks, spec):
         output={"group":dict(zip(groups,keys)),"matched_rows":len(rows),"values":[],
             "source_rows":{"count":len(rows),"ids":row_ids[:200],"truncated":len(rows)>200,
                 "sha256":hashlib.sha256(json.dumps(row_ids,ensure_ascii=False).encode()).hexdigest()}}
-        for a in aggregates:
+        for aggregate_index,a in enumerate(aggregates):
             op,c=a["op"],a.get("column")
             raw=[r["cells"].get(c) for r in rows] if c else [1]*len(rows)
             valid=[]; value_missing=value_excluded=0
@@ -246,7 +255,7 @@ def _analyze(blocks, spec):
                     valid.append(1)
                 else:
                     try:
-                        numeric=number(value)
+                        numeric=number(str(value).strip().removesuffix('%').strip() if aggregate_index in point_factors else value)
                         if numeric is not None:valid.append(numeric)
                         else:excluded+=1;value_excluded+=1
                     except ValueError:
@@ -270,7 +279,7 @@ def _analyze(blocks, spec):
             "matched_rows":len(selected),"missing_values":missing,"excluded_values":excluded,
             "coverage":"complete","results":results}
     if spec.get("comparisons"):
-        report["comparisons"]=compare_groups(results,spec["comparisons"])
+        report["comparisons"]=compare_groups(results,spec["comparisons"],point_factors)
     if spec.get("ranking"):
         report["ranking"]=rank_groups(results,spec["ranking"])
     return report
@@ -295,7 +304,7 @@ def validate_derived(spec, groups, aggregates):
         if item["baseline"]==item["current"]:
             raise ValueError("Choose distinct baseline and current groups.")
         metrics=item["metrics"]
-        if not isinstance(metrics,list) or not 1<=len(metrics)<=3 or any(type(m) is not str or m not in ("difference","percent_change","ratio") for m in metrics) or len(set(metrics))!=len(metrics):
+        if not isinstance(metrics,list) or not 1<=len(metrics)<=3 or any(type(m) is not str or m not in ("difference","percent_change","ratio","percentage_point_change") for m in metrics) or len(set(metrics))!=len(metrics):
             raise ValueError("Unsupported comparison metrics.")
     ranking=spec.get("ranking")
     if ranking is not None:
@@ -329,7 +338,7 @@ def exact_value(group, index):
     return Fraction(int(exact["numerator"]),int(exact["denominator"]))
 
 
-def compare_groups(results, comparisons):
+def compare_groups(results, comparisons, point_factors=None):
     output=[]
     for spec in comparisons:
         item={"arguments":spec,"metrics":{},"status":"ok"}
@@ -345,7 +354,13 @@ def compare_groups(results, comparisons):
             item.update(baseline=baseline["values"][spec["aggregate"]]["result"],current=current["values"][spec["aggregate"]]["result"],
                 formula="difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline")
             for metric in spec["metrics"]:
-                if metric=="difference" and baseline["values"][spec["aggregate"]]["operation"]!="average":
+                if metric=='percentage_point_change':
+                    factor=(point_factors or {}).get(spec['aggregate'])
+                    if factor not in (1,100):raise ValueError('Missing verified percentage representation.')
+                    item['metrics'][metric]=ratio_value((after-before)*factor,1)
+                    item['metrics'][metric]['unit']='percentage points'
+                    item['percentage_representation']='fraction' if factor==100 else 'percent_units'
+                elif metric=="difference" and baseline["values"][spec["aggregate"]]["operation"]!="average":
                     item["metrics"][metric]={"value":str(Decimal((after-before).numerator)/Decimal((after-before).denominator)),"status":"ok","rounded":False}
                 else:
                     item["metrics"][metric]=ratio_value(after-before,1) if metric=="difference" else ratio_value((after-before)*100 if metric=="percent_change" else after,before)

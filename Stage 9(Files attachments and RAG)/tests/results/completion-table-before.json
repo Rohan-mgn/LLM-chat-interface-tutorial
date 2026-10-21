@@ -1,0 +1,629 @@
+{
+  "kind": "table interpretation probe",
+  "fixture": "built-in development",
+  "fixture_sha256": "0adf9c5182b6b989921ca67f8ce572e1e45eb3b7338bb608724c56899eb39d9f",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "rows": [
+    {
+      "case": {
+        "id": "period-percentage",
+        "document": "Period,Amount\nQ1,100\nQ2,125\n",
+        "question": "How did Amount change from Q1 to Q2 as a percentage?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "25.000000"
+        }
+      },
+      "seconds": 15.431,
+      "answer": "",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "860c0a61-ac5b-4349-a50a-28f7eac46db0"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "860c0a61-ac5b-4349-a50a-28f7eac46db0"
+        },
+        {
+          "type": "error",
+          "message": "Specify the baseline and current groups and the calculation; a comparison could not be validated.",
+          "generation_id": "860c0a61-ac5b-4349-a50a-28f7eac46db0"
+        },
+        {
+          "type": "done",
+          "status": "error",
+          "generation_id": "860c0a61-ac5b-4349-a50a-28f7eac46db0"
+        }
+      ],
+      "evidence": [],
+      "interpretations": [
+        {
+          "schema_sha256": "470481894def0816aa86cdb2a80a6eed64945b74f6793fcdbc14e168c7a4a60a",
+          "prompt_sha256": "87b613f6f1f7364e718416b6beb0b9aa348f7daf42872e1a8ff355bcf85d0a7b",
+          "result": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "seconds": 14.502
+        }
+      ],
+      "details": {},
+      "passed": false
+    },
+    {
+      "case": {
+        "id": "department-ranking",
+        "document": "Department,Spend\nEngineering,80\nSupport,50\nEngineering,20\n",
+        "question": "Which department spent more money, and why?",
+        "expected": {
+          "rank_group": {
+            "Department": "Engineering"
+          },
+          "value": "100"
+        }
+      },
+      "seconds": 4.139,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nDepartment: Engineering\n\n- max Spend: 80\n\nDepartment: Support\n\n- max Spend: 50\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Department': 'Engineering'\\} = 80\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nDepartment: Engineering\n\n- max Spend: 80\n\nDepartment: Support\n\n- max Spend: 50\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Department': 'Engineeri",
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        },
+        {
+          "type": "delta",
+          "content": "ng'\\} = 80\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "820b9bb1-3ddb-4efd-91e8-5cd114617beb"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "2113f791f3a244f3923f3885379e32fc"
+          ],
+          "file_id": "2113f791f3a244f3923f3885379e32fc",
+          "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Department"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Spend",
+                "op": "max"
+              }
+            ],
+            "comparisons": [],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "blocks_examined": 4,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Department"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Spend",
+                  "op": "max"
+                }
+              ],
+              "comparisons": [],
+              "ranking": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              }
+            },
+            "rows_examined": 3,
+            "cells_examined": 6,
+            "columns_examined": [
+              "Department",
+              "Spend"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 3,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Department": "Engineering"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "max",
+                    "column": "Spend",
+                    "result": "80",
+                    "exact_fraction": {
+                      "numerator": "80",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_a000032772f9f00aab1e56aa",
+                    "BLOCK_b9e88fb93f7b64b9af6037e5"
+                  ],
+                  "truncated": false,
+                  "sha256": "53b9d875bce708627170688591cc7e3363742991ad545301737da0f84ae66575"
+                }
+              },
+              {
+                "group": {
+                  "Department": "Support"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "max",
+                    "column": "Spend",
+                    "result": "50",
+                    "exact_fraction": {
+                      "numerator": "50",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_494badd6aa1f441627792b0a"
+                  ],
+                  "truncated": false,
+                  "sha256": "faf0e9c8550a539e7a6dee25122f6daf31667fd320760c9c2ebccc19563ceb7a"
+                }
+              }
+            ],
+            "ranking": {
+              "arguments": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              },
+              "status": "ok",
+              "entries": [
+                {
+                  "rank": 1,
+                  "group": {
+                    "Department": "Engineering"
+                  },
+                  "value": "80"
+                }
+              ],
+              "groups_examined": 2,
+              "ties": "competition rank; all boundary ties included"
+            }
+          }
+        }
+      ],
+      "interpretations": [
+        {
+          "schema_sha256": "470481894def0816aa86cdb2a80a6eed64945b74f6793fcdbc14e168c7a4a60a",
+          "prompt_sha256": "e0ce212d7432805252b117d45950650de3c0bc83b33c56522f984bed3f6c4382",
+          "result": {
+            "table": "CSV",
+            "group_by": [
+              "Department"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Spend",
+                "op": "max"
+              }
+            ],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "seconds": 1.467
+        }
+      ],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "Which department spent more money, and why?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Which department spent more money, and why?",
+          "files": [
+            {
+              "id": "2113f791f3a244f3923f3885379e32fc",
+              "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "2113f791f3a244f3923f3885379e32fc",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Department"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Spend",
+                    "op": "max"
+                  }
+                ],
+                "comparisons": [],
+                "ranking": {
+                  "aggregate": 0,
+                  "direction": "descending",
+                  "limit": 1
+                }
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "0894e926a746fa797146e0c8bdf03e69fab738ce1021fb46cb8d2717f60e2d05",
+          "files": [
+            {
+              "file_id": "2113f791f3a244f3923f3885379e32fc",
+              "fingerprint": "9b27e697e915a4e68875717fc52ff0daa12da592858dc6a67111d6f15bdd4f69",
+              "generation": 10,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 2657.5,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 216,
+            "eval_count": 71,
+            "prompt_eval_duration": 216260000,
+            "eval_duration": 1116421000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "generation": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 1441.65,
+          "answer_generation": 0.05
+        },
+        "total_ms": 2657.52,
+        "time_to_first_token_ms": 1863.98,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": false
+    },
+    {
+      "case": {
+        "id": "zero-baseline",
+        "document": "Period,Amount\nQ1,0\nQ2,40\n",
+        "question": "What is the percentage increase in Amount from Q1 to Q2?",
+        "expected": {
+          "metric": "percent_change",
+          "value": null,
+          "status": "undefined_zero_baseline"
+        }
+      },
+      "seconds": 2.31,
+      "answer": "",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "ee45a444-493f-49b0-aca4-b4cf82da79e7"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "ee45a444-493f-49b0-aca4-b4cf82da79e7"
+        },
+        {
+          "type": "error",
+          "message": "Specify the baseline and current groups and the calculation; a comparison could not be validated.",
+          "generation_id": "ee45a444-493f-49b0-aca4-b4cf82da79e7"
+        },
+        {
+          "type": "done",
+          "status": "error",
+          "generation_id": "ee45a444-493f-49b0-aca4-b4cf82da79e7"
+        }
+      ],
+      "evidence": [],
+      "interpretations": [
+        {
+          "schema_sha256": "470481894def0816aa86cdb2a80a6eed64945b74f6793fcdbc14e168c7a4a60a",
+          "prompt_sha256": "33023f77c9046606ccd63210811256813ba7e7cf6bcd2506d376ca03b235b127",
+          "result": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "seconds": 1.462
+        }
+      ],
+      "details": {},
+      "passed": false
+    },
+    {
+      "case": {
+        "id": "filtered-comparison",
+        "document": "Period,Region,Amount\nQ1,East,50\nQ2,East,75\nQ1,West,1000\nQ2,West,1\n",
+        "question": "For East only, what is the percentage change in Amount from Q1 to Q2?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "50.000000"
+        }
+      },
+      "seconds": 3.417,
+      "answer": "",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "68ac28db-edb1-40ae-83ed-b4f2ecde1bee"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "68ac28db-edb1-40ae-83ed-b4f2ecde1bee"
+        },
+        {
+          "type": "error",
+          "message": "Specify the baseline and current groups and the calculation; a comparison could not be validated.",
+          "generation_id": "68ac28db-edb1-40ae-83ed-b4f2ecde1bee"
+        },
+        {
+          "type": "done",
+          "status": "error",
+          "generation_id": "68ac28db-edb1-40ae-83ed-b4f2ecde1bee"
+        }
+      ],
+      "evidence": [],
+      "interpretations": [
+        {
+          "schema_sha256": "9912d10048b4258a2a15cf01d89c2d874163cb80203e325a26d949a246dd363a",
+          "prompt_sha256": "35767ebcb3b8b1ebc2ef638bdd09952ed2e47df94c16294f46e73d5b98fe5f8a",
+          "result": {
+            "route": "NORMAL_CHAT",
+            "section": "East",
+            "page": 1,
+            "line_start": 1,
+            "line_end": 1,
+            "case_sensitive": false
+          },
+          "seconds": 0.945
+        },
+        {
+          "schema_sha256": "470481894def0816aa86cdb2a80a6eed64945b74f6793fcdbc14e168c7a4a60a",
+          "prompt_sha256": "d363703c05365a1739eb995a0771ac72d721d6cb21eecaaaf3adb50465179289",
+          "result": {
+            "table": "CSV",
+            "group_by": [
+              "Region",
+              "Period"
+            ],
+            "filters": [
+              {
+                "column": "Region",
+                "op": "eq",
+                "value": "East"
+              }
+            ],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              },
+              {
+                "column": "Amount",
+                "op": "max"
+              }
+            ],
+            "ranking": {
+              "aggregate": 1,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "seconds": 1.686
+        }
+      ],
+      "details": {},
+      "passed": false
+    },
+    {
+      "case": {
+        "id": "missing-period",
+        "document": "Period,Amount\nQ1,100\nQ2,125\n",
+        "question": "What is the percentage change in Amount from Q1 to Q4?",
+        "expected": {
+          "comparison_status": "missing_group"
+        }
+      },
+      "seconds": 2.31,
+      "answer": "",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "84b15578-0b5e-4be6-96e1-d6aafcd7971d"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "84b15578-0b5e-4be6-96e1-d6aafcd7971d"
+        },
+        {
+          "type": "error",
+          "message": "Specify the baseline and current groups and the calculation; a comparison could not be validated.",
+          "generation_id": "84b15578-0b5e-4be6-96e1-d6aafcd7971d"
+        },
+        {
+          "type": "done",
+          "status": "error",
+          "generation_id": "84b15578-0b5e-4be6-96e1-d6aafcd7971d"
+        }
+      ],
+      "evidence": [],
+      "interpretations": [
+        {
+          "schema_sha256": "470481894def0816aa86cdb2a80a6eed64945b74f6793fcdbc14e168c7a4a60a",
+          "prompt_sha256": "737441ab78750414dd26fbc01bd19f6baa0dd008e0f3fe62bec2b5905bd4a78d",
+          "result": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Amount",
+                "op": "sum"
+              }
+            ],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "seconds": 1.428
+        }
+      ],
+      "details": {},
+      "passed": false
+    }
+  ],
+  "complete": true,
+  "candidate": false,
+  "limitations": "Single observation per case; may overlap regression work. Grader checks deterministic results, not semantic correctness of every argument, explanations or general assistant quality. Ingestion is mocked and untimed. Not held-out acceptance or controlled latency benchmarking.",
+  "passed": 0,
+  "total": 5
+}

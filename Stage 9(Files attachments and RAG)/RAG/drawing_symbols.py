@@ -6,6 +6,24 @@ from .drawing_geometry import iou, contains, tiles
 from .drawing_extract import identifier
 
 
+def count_presentation(result):
+    """Add truthful assurance without rewriting legacy count records/labels.
+
+    Local self-declared review is not the independently enrolled, reconciled
+    two-expert attestation held in the separate offline evaluation ledger.
+    That ledger never silently promotes results in the conversation database.
+    """
+    local=result.get('label')=='Exact'
+    limitations=list(result.get('limitations',[]))
+    if local:
+        notice='This count is locally attested by a self-declared reviewer. Independent expert acceptance remains Pending.'
+        if notice not in limitations:limitations.append(notice)
+    return {**result,'assurance_version':1,
+        'display_label':'Locally reviewed' if local else result.get('label','Unverified'),
+        'independently_verified':False,'independent_acceptance':'Pending',
+        'limitations':limitations}
+
+
 def builtin_templates():
     # Explicit illustrative profiles, not a claim of universal engineering notation.
     return {

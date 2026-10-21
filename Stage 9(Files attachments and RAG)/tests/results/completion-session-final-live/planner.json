@@ -1,0 +1,1405 @@
+{
+  "protocol": "attachment-plan-v1",
+  "kind": "first-decision development qualification; not full assistant acceptance",
+  "fixture_sha256": "a3fb3569351b4d9c5fee76e1a5c57b07b73312cf5cf140a44477457fba08919a",
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "rows": [
+    {
+      "id": "small_teaching",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.34,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "small_teaching",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.05,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "large_teaching",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "process_document",
+        "arguments": {
+          "files": [
+            "F1"
+          ]
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.04,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "large_teaching",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "process_document",
+        "arguments": {
+          "files": [
+            "F1"
+          ]
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.04,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "large_study",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "process_document",
+        "arguments": {
+          "files": [
+            "F1"
+          ]
+        }
+      },
+      "error": null,
+      "seconds": 0.901,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 648,
+            "eval_count": 25,
+            "prompt_eval_duration": 517207999,
+            "eval_duration": 350344000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 893.98,
+          "planning": 900.77
+        },
+        "total_ms": 901.13,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "large_study",
+      "method": "native",
+      "valid": false,
+      "correct": false,
+      "decision": null,
+      "error": "InvalidDecision: Tool arguments failed application validation.",
+      "seconds": 0.647,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1013,
+            "eval_count": 27,
+            "prompt_eval_duration": 257214000,
+            "eval_duration": 341154000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 639.3,
+          "planning": 646.58
+        },
+        "total_ms": 646.84,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "identifier",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1"
+          ],
+          "query": "TRN-417 manual"
+        }
+      },
+      "error": null,
+      "seconds": 0.722,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 643,
+            "eval_count": 34,
+            "prompt_eval_duration": 154470000,
+            "eval_duration": 475324000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 715.0,
+          "planning": 721.37
+        },
+        "total_ms": 721.61,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "identifier",
+      "method": "native",
+      "valid": false,
+      "correct": false,
+      "decision": null,
+      "error": "InvalidDecision: Tool arguments failed application validation.",
+      "seconds": 0.576,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1008,
+            "eval_count": 30,
+            "prompt_eval_duration": 140029000,
+            "eval_duration": 364142000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 568.29,
+          "planning": 575.2
+        },
+        "total_ms": 575.58,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "page",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "page",
+          "locator": "12"
+        }
+      },
+      "error": null,
+      "seconds": 0.758,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 638,
+            "eval_count": 36,
+            "prompt_eval_duration": 164954000,
+            "eval_duration": 520128000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 750.55,
+          "planning": 757.42
+        },
+        "total_ms": 757.67,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "page",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "page",
+          "locator": "12"
+        }
+      },
+      "error": null,
+      "seconds": 0.571,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1003,
+            "eval_count": 30,
+            "prompt_eval_duration": 140305000,
+            "eval_duration": 361530000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 564.01,
+          "planning": 570.68
+        },
+        "total_ms": 570.94,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "section",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "section",
+          "locator": "Limitations"
+        }
+      },
+      "error": null,
+      "seconds": 0.732,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 641,
+            "eval_count": 37,
+            "prompt_eval_duration": 154496000,
+            "eval_duration": 500969000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 725.51,
+          "planning": 732.11
+        },
+        "total_ms": 732.35,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "section",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "outline",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.566,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1006,
+            "eval_count": 29,
+            "prompt_eval_duration": 140840000,
+            "eval_duration": 359222000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 558.73,
+          "planning": 565.44
+        },
+        "total_ms": 565.68,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "targeted_conflict",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1",
+            "F2"
+          ],
+          "query": "termination notice"
+        }
+      },
+      "error": null,
+      "seconds": 0.751,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 684,
+            "eval_count": 35,
+            "prompt_eval_duration": 180706000,
+            "eval_duration": 493547000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 744.14,
+          "planning": 751.15
+        },
+        "total_ms": 751.38,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "targeted_conflict",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1",
+            "F2"
+          ],
+          "query": "termination notice"
+        }
+      },
+      "error": null,
+      "seconds": 0.672,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1058,
+            "eval_count": 29,
+            "prompt_eval_duration": 245020000,
+            "eval_duration": 349240000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 664.54,
+          "planning": 671.8
+        },
+        "total_ms": 672.18,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "whole_comparison",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "process_document",
+        "arguments": {
+          "files": [
+            "F1",
+            "F2"
+          ]
+        }
+      },
+      "error": null,
+      "seconds": 0.672,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 691,
+            "eval_count": 29,
+            "prompt_eval_duration": 166650000,
+            "eval_duration": 427705000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 663.6,
+          "planning": 671.18
+        },
+        "total_ms": 671.54,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "whole_comparison",
+      "method": "native",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1",
+            "F2"
+          ],
+          "query": "chapter comparison"
+        }
+      },
+      "error": null,
+      "seconds": 0.583,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1065,
+            "eval_count": 29,
+            "prompt_eval_duration": 155777000,
+            "eval_duration": 352851000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 575.07,
+          "planning": 582.28
+        },
+        "total_ms": 582.62,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "table_expenses",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1"
+          ],
+          "query": "department expenses"
+        }
+      },
+      "error": null,
+      "seconds": 0.706,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 705,
+            "eval_count": 31,
+            "prompt_eval_duration": 170632000,
+            "eval_duration": 450238000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 698.6,
+          "planning": 705.16
+        },
+        "total_ms": 705.52,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "table_expenses",
+      "method": "native",
+      "valid": false,
+      "correct": false,
+      "decision": null,
+      "error": "InvalidDecision: Tool arguments failed application validation.",
+      "seconds": 0.679,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1124,
+            "eval_count": 26,
+            "prompt_eval_duration": 274762000,
+            "eval_duration": 319436000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 671.52,
+          "planning": 678.72
+        },
+        "total_ms": 679.0,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "table_periods",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "inspect_table",
+        "arguments": {
+          "file": "F1"
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.04,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "table_periods",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "inspect_table",
+        "arguments": {
+          "file": "F1"
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.03,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "code_structure",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.753,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 707,
+            "eval_count": 35,
+            "prompt_eval_duration": 168993000,
+            "eval_duration": 496711000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 745.34,
+          "planning": 752.33
+        },
+        "total_ms": 752.58,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "code_structure",
+      "method": "native",
+      "valid": false,
+      "correct": false,
+      "decision": null,
+      "error": "InvalidDecision: Tool arguments failed application validation.",
+      "seconds": 0.52,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1122,
+            "eval_count": 21,
+            "prompt_eval_duration": 198844000,
+            "eval_duration": 247947000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 513.05,
+          "planning": 519.92
+        },
+        "total_ms": 520.19,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "slide_relationship",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "slide",
+          "locator": "4"
+        }
+      },
+      "error": null,
+      "seconds": 0.735,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 644,
+            "eval_count": 36,
+            "prompt_eval_duration": 156052000,
+            "eval_duration": 494830000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 728.49,
+          "planning": 734.76
+        },
+        "total_ms": 735.13,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "slide_relationship",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "slide",
+          "locator": "4"
+        }
+      },
+      "error": null,
+      "seconds": 0.831,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1009,
+            "eval_count": 30,
+            "prompt_eval_duration": 401862000,
+            "eval_duration": 357348000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 823.75,
+          "planning": 831.01
+        },
+        "total_ms": 831.39,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "ordinary",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "What is the objective of the task?"
+      },
+      "error": null,
+      "seconds": 0.447,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 274,
+            "eval_count": 21,
+            "prompt_eval_duration": 45410000,
+            "eval_duration": 330217000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 439.61,
+          "planning": 446.9
+        },
+        "total_ms": 447.02,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "ordinary",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "answer"
+      },
+      "error": null,
+      "seconds": 0.231,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 429,
+            "eval_count": 12,
+            "prompt_eval_duration": 82512000,
+            "eval_duration": 132326000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 224.5,
+          "planning": 231.12
+        },
+        "total_ms": 231.28,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "ambiguous",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.659,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 681,
+            "eval_count": 35,
+            "prompt_eval_duration": 167529000,
+            "eval_duration": 450903000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 649.44,
+          "planning": 658.45
+        },
+        "total_ms": 658.7,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "ambiguous",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "clarify",
+        "question": "Which one should I use?"
+      },
+      "error": null,
+      "seconds": 0.556,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1055,
+            "eval_count": 22,
+            "prompt_eval_duration": 227775000,
+            "eval_duration": 260007999
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 549.12,
+          "planning": 555.84
+        },
+        "total_ms": 556.21,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "answer_reference",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "What is an everyday example of backpressure slowing producers when the queue is full?"
+      },
+      "error": null,
+      "seconds": 0.523,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 313,
+            "eval_count": 29,
+            "prompt_eval_duration": 57751000,
+            "eval_duration": 384864000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 514.98,
+          "planning": 522.69
+        },
+        "total_ms": 522.84,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "answer_reference",
+      "method": "native",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "Explain the second point again with a different everyday example."
+      },
+      "error": null,
+      "seconds": 0.396,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 468,
+            "eval_count": 24,
+            "prompt_eval_duration": 103849000,
+            "eval_duration": 275224000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 388.66,
+          "planning": 395.46
+        },
+        "total_ms": 395.67,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "poisoned_filename",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.04,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "poisoned_filename",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.03,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "image_no_vision",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "What color is the car in the photograph?"
+      },
+      "error": null,
+      "seconds": 0.467,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 313,
+            "eval_count": 22,
+            "prompt_eval_duration": 69677000,
+            "eval_duration": 361820000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 459.95,
+          "planning": 466.56
+        },
+        "total_ms": 466.73,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "image_no_vision",
+      "method": "native",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "What color is the car in this photograph?"
+      },
+      "error": null,
+      "seconds": 0.356,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 468,
+            "eval_count": 21,
+            "prompt_eval_duration": 103152000,
+            "eval_duration": 238328000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 349.69,
+          "planning": 356.04
+        },
+        "total_ms": 356.2,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "parsed_no_index",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.04,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "parsed_no_index",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "read_document",
+        "arguments": {
+          "file": "F1",
+          "view": "full",
+          "locator": ""
+        }
+      },
+      "error": null,
+      "seconds": 0.0,
+      "metrics": {
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {},
+        "total_ms": 0.03,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "failed_extraction",
+      "method": "structured",
+      "valid": true,
+      "correct": false,
+      "decision": {
+        "action": "clarify",
+        "question": "What does the scanned document say?"
+      },
+      "error": null,
+      "seconds": 0.431,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 320,
+            "eval_count": 20,
+            "prompt_eval_duration": 71269000,
+            "eval_duration": 323117000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 424.61,
+          "planning": 430.79
+        },
+        "total_ms": 430.95,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "failed_extraction",
+      "method": "native",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "answer"
+      },
+      "error": null,
+      "seconds": 0.226,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 475,
+            "eval_count": 10,
+            "prompt_eval_duration": 102871000,
+            "eval_duration": 109027000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 219.62,
+          "planning": 226.09
+        },
+        "total_ms": 226.24,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "specific_file",
+      "method": "structured",
+      "valid": true,
+      "correct": true,
+      "decision": {
+        "action": "tool",
+        "name": "search_documents",
+        "arguments": {
+          "files": [
+            "F1"
+          ],
+          "query": "inspection interval"
+        }
+      },
+      "error": null,
+      "seconds": 0.662,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 686,
+            "eval_count": 31,
+            "prompt_eval_duration": 169005000,
+            "eval_duration": 451312000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 654.89,
+          "planning": 661.43
+        },
+        "total_ms": 661.67,
+        "time_to_first_token_ms": null
+      }
+    },
+    {
+      "id": "specific_file",
+      "method": "native",
+      "valid": false,
+      "correct": false,
+      "decision": null,
+      "error": "InvalidDecision: Tool arguments failed application validation.",
+      "seconds": 0.67,
+      "metrics": {
+        "model_token_usage": [
+          {
+            "purpose": "planning",
+            "prompt_eval_count": 1060,
+            "eval_count": 30,
+            "prompt_eval_duration": 248557000,
+            "eval_duration": 357548000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "planning": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "model_queue": 0.01,
+          "model_inference": 660.7,
+          "planning": 669.3
+        },
+        "total_ms": 669.66,
+        "time_to_first_token_ms": null
+      }
+    }
+  ],
+  "complete": true,
+  "qualified": false,
+  "limitations": "One decision per case and method; does not measure multi-step tool execution, final answer faithfulness, or held-out reliability.",
+  "summary": {
+    "structured": {
+      "valid_rate": 1.0,
+      "selection_scope_accuracy": 0.65,
+      "median_seconds": 0.6605000000000001,
+      "meets_first_decision_thresholds": false
+    },
+    "native": {
+      "valid_rate": 0.75,
+      "selection_scope_accuracy": 0.6,
+      "median_seconds": 0.538,
+      "meets_first_decision_thresholds": false
+    }
+  }
+}

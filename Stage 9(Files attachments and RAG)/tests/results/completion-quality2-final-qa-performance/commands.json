@@ -1,0 +1,37 @@
+{
+  "commands": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "command": [
+        "D:\\Projects\\LLM-chat-interface-tutorial\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tests\\results\\completion-quality2-benchmark-qa.py",
+        "--application",
+        "tests/.artifacts/completion-quality2-baseline",
+        "--manifest",
+        "tests/.artifacts/completion-quality2-baseline/snapshot.json",
+        "--output",
+        "tests\\results\\completion-quality2-final-qa-performance\\baseline.json"
+      ]
+    },
+    {
+      "name": "candidate",
+      "exit_code": 0,
+      "command": [
+        "D:\\Projects\\LLM-chat-interface-tutorial\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tests\\results\\completion-quality2-benchmark-qa.py",
+        "--application",
+        ".",
+        "--manifest",
+        "tests\\results\\completion-quality2-candidate-manifest.json",
+        "--output",
+        "tests\\results\\completion-quality2-final-qa-performance\\candidate.json"
+      ]
+    }
+  ],
+  "database_before": "4d32af68a9b4fbc55f7b2ace17b5fbe5c95e7cf8ddd5c67c0361399ed28d5a72",
+  "complete": true,
+  "database_unchanged": true
+}

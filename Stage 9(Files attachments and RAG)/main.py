@@ -7,7 +7,8 @@ import sqlite3
 import time
 from RAG.request_state import RequestState, current, phase
 from RAG.grounding import review
-from RAG.claim_gate import release_answer
+from RAG.claim_gate import release_answer, review_draft
+from RAG.evidence_contract import direct_fact
 from RAG.evidence_release import (OutputQueue, SourceInvalidated, release_gate,
     validate_job, queue_delta, watch_sources, discard_pending, SEND_TIMEOUT)
 from threading import Lock
@@ -449,7 +450,9 @@ async def produce_reply(job, messages):
     try:
         client = provider.client(timeout=120)
         job["system_prompt"]=SYSTEM_PROMPT
+        preparation_started=time.perf_counter()
         messages, retrieval = await document_agent.prepare(job, messages)
+        request_state.add_time("document_preparation",time.perf_counter()-preparation_started)
         validate_job(documents,job)
         if retrieval and job.get("evidence_revision"):
             retrieval["debug"]["evidence_revision"]=job["evidence_revision"].public()
@@ -458,8 +461,15 @@ async def produce_reply(job, messages):
         citation_filter = CitationFilter([s["id"] for s in retrieval["sources"]]) if retrieval and "direct" not in retrieval else None
         answer_started=time.perf_counter()
         draft=[]
+        fact=direct_fact(messages[-1]['content'],{s['id']:s for s in retrieval['sources']},
+            retrieval['debug'].get('task_state',{}).get('authorized_files')) if retrieval and 'direct' not in retrieval else None
         async with asyncio.timeout_at(job.get("document_deadline")):
-            if retrieval and "direct" in retrieval:
+            if fact:
+                async def factual_response():
+                    yield {'message':{'content':fact['text']+' ['+fact['source_ids'][0]+']'}}
+                stream=factual_response()
+                retrieval['debug']['answer_strategy']='deterministic_explicit_relationship'
+            elif retrieval and "direct" in retrieval:
                 async def deterministic_response():
                     for offset in range(0,len(retrieval["direct"]),256):
                         yield {"message":{"content":retrieval["direct"][offset:offset+256]}}
@@ -499,14 +509,21 @@ async def produce_reply(job, messages):
             await client.close()
             client=None
         if retrieval:
+            verification_started=time.perf_counter()
             validate_job(documents,job)
             retrieval["debug"].update(request_state.retrieval)
             verified="".join(draft)
             if retrieval.get("sources") and "direct" not in retrieval:
                 job["queue"].put_nowait({"type":"status","message":"Checking evidence before releasing the answer..."})
+                verified=await review_draft(provider,documents,job,verified,retrieval,messages[-1]['content'])
                 verified=await run_in_threadpool(release_answer,documents,job["conversation_id"],verified,retrieval,messages[-1]['content'])
             notice=await review(provider,documents,job,verified,retrieval)
             validate_job(documents,job)
+            if job.get("document_deadline") and asyncio.get_running_loop().time() >= job["document_deadline"]:
+                raise TimeoutError("The document verification exceeded the existing operation deadline.")
+            if retrieval['debug'].get('deterministic_grounding',{}).get('findings'):
+                raise ValueError('The final citation or source check failed. The answer was withheld; retry with the current source.')
+            request_state.add_time("answer_verification",time.perf_counter()-verification_started)
             # Preserve streamed delivery and its mutation gate after verification.
             for segment in [verified[:32],*[verified[offset:offset+256] for offset in range(32,len(verified),256)]]:
                 if not segment:continue
@@ -518,7 +535,7 @@ async def produce_reply(job, messages):
         text="".join(job["emitted"])
         if not text.strip():
             raise ValueError("Empty response")
-        if retrieval and retrieval["sources"] and not any("["+s["id"]+"]" in text for s in retrieval["sources"]):
+        if retrieval and retrieval["sources"] and not retrieval["debug"].get("claim_gate",{}).get("abstained") and not any("["+s["id"]+"]" in text for s in retrieval["sources"]):
             error_message="The model did not cite a retrieved passage. Open Files to verify the answer."
         final_status = "completed"
     except asyncio.CancelledError:
