@@ -166,15 +166,20 @@ def excerpt_answer(sources, question):
 
 def release_answer(docs, cid, draft, result, question):
     from .evidence_contract import (claims, supported_by, packet, direct_fact, named_answer_supported,
-        source_synthesis, claim_status, unrelated_identifier, unavailable_statement)
+        source_synthesis, claim_status, unrelated_identifier, unavailable_statement, without_source_frame)
     sources = authoritative(docs, cid, result.get('sources', []))
     debug = result.setdefault('debug', {})
-    debug['evidence_packet'] = packet(question, list(sources.values()), debug.get('coverage_manifest'))
+    debug['evidence_packet'] = packet(debug.get('original_query', question), list(sources.values()), debug.get('coverage_manifest'))
+    question = debug.get('resolved_question', question)
     ledger, rejected, parts = [], [], []
     semantic = debug.get('semantic_claims', {})
     pending_heading = None
     for record in claims(draft):
         body, ids = record['text'], record['source_ids']
+        body = without_source_frame(body)
+        if body != record['text']:
+            record['original_text'] = record['text']
+            record['text'] = body
         if body.startswith('#') or re.fullmatch(r'\*\*[^*]+\*\*:?',body):
             # Only source section labels and neutral organization are structural.
             heading=plain(body)

@@ -5,7 +5,7 @@ import re
 from .context_budget import check, input_limit, message_tokens, estimate, evidence_passage
 from .document_tools import get_section
 
-ANSWER_VERSION = "attachment-answer-v2-compact-evidence"
+ANSWER_VERSION = "attachment-answer-v3-request-scope"
 BUNDLE_VERSION = 2
 ANSWER_INSTRUCTIONS = """
 Use the user's actual request and relevant branch history to choose the audience,
@@ -17,6 +17,11 @@ This safety label does not mean their factual contents are unreliable; do not
 repeat the internal safety label to the user.
 Use complete sentences with explicit subjects, preserving source conditions and
 exceptions. Prefer a concise supported explanation to numerous repetitive bullets.
+Answer the requested attribute without requiring unasked details. If the source
+names a required item, report that item even when its appearance, acquisition,
+cost or other attributes are unavailable. Do not turn those unasked gaps into a
+refusal. Avoid generic attribution introductions and closing disclaimers when
+the cited statement already supplies the requested fact.
 Do not introduce speculative causes, analogies, or missing details to fill space.
 Every paragraph containing document facts MUST cite its supporting supplied label,
 such as [S1], immediately after those facts. This includes study guides and teaching.

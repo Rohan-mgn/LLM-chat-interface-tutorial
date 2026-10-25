@@ -1,27 +1,50 @@
 # Stage 9 implementation status
 
-## Current completion verification
+## Current drawing-metadata fix (supersedes the earlier checkpoints)
 
-Latest continuation: see
-[the answer-quality follow-up](STAGE9_QUALITY_FOLLOWUP_REPORT.md) for the
-158-file candidate, narrowed abstention/recovery behavior, and its separate
-verification and acceptance status. The earlier completion report below remains
-evidence for its own preceding snapshot.
+The reported five-field question now completes for page_13.pdf, page_14.pdf and
+page_15.pdf on the Windows Selector event loop. The native worker no longer
+raises the subprocess NotImplementedError misleadingly reported as an Ollama
+failure. PROJECT NO is extracted separately; explicit all-PDF scope is preserved.
 
-The authoritative specification is
-`Stage_9_Revised_Completion_and_Human_Acceptance_Plan.md`. The current completion
-results and separate acceptance decisions are recorded in
-[STAGE9_COMPLETION_REPORT.md](STAGE9_COMPLETION_REPORT.md).
+Final verification: **214 focused tests, 399 full regression
+tests, and six browser suites passed**, with zero failures/errors/skips. All
+159 source hashes match the final candidate. No verification job is left pending.
+The live database contains 3 user-uploaded files. Its hash changed during
+verification because the application recorded a successful retry of this exact
+question. The failed database-stability guard is retained; tests themselves used
+isolated databases, and this workflow made no live database writes. Historical
+zero-file statements below belong to earlier snapshots.
+Models, deployment and frozen limits are unchanged; migration remains inactive.
 
-The current database exists and was inspected read-only: **SQLite,
-PRE_ACTIVATION, zero live files**. Its hash, deployment settings, model digests,
-and frozen limits are recorded in the completion manifests. No live migration
-was activated. The absence and LanceDB cutover statements below are historical
-session records, not descriptions of the current deployment.
+Read [STAGE9_DRAWING_METADATA_FIX.md](STAGE9_DRAWING_METADATA_FIX.md) for the exact
+four-file scope, failed reproduction, full corrected answer, commands and limits.
+General answer quality, teaching and planner promotion remain Not Qualified.
+Both independent human acceptance tracks and release-owner approval remain Pending.
+The earlier quality metrics below have not been remeasured by this targeted fix.
 
-Both independent human acceptance tracks and release-owner approval remain
-**Pending**. Development scores, synthetic review fixtures, and a local drawing
-attestation do not satisfy these gates.
+## Earlier quality4 verification
+
+The final continuation passes **204 focused tests, 389 full
+regression tests and six browser suites**, with zero regression failures/errors/skips.
+All final jobs have completed against the unchanged 158-file snapshot.
+See [the current report](STAGE9_FOLLOWUP_RECOVERY_REPORT.md) and
+[handoff](STAGE9_HANDOFF.md) for exact changes, before/after measurements,
+remaining failures and separate workstream decisions.
+
+General automated quality, teaching and experimental planner promotion remain
+**Not Qualified**. Both independent human acceptance tracks and owner approval
+remain **Pending**. No identities, real-drawing truth, scores or approvals were fabricated.
+
+The actual database remains SQLite PRE_ACTIVATION, with zero live files at
+read-only inspection. Database bytes, deployment settings, models, dependencies
+and frozen limits remain unchanged; no live migration was activated.
+
+The authoritative specification remains
+`Stage_9_Revised_Completion_and_Human_Acceptance_Plan.md`. Earlier reports retain
+their snapshot-specific results: [initial completion](STAGE9_COMPLETION_REPORT.md),
+[quality2](STAGE9_QUALITY_FOLLOWUP_REPORT.md), and
+[quality3](STAGE9_QUALITY_CONTINUATION_REPORT.md).
 
 ## Historical checkpoints
 

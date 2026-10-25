@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "regression": true,
+    "regression_snapshot": true,
+    "regression_database": false,
+    "browser": true,
+    "browser_snapshot": true,
+    "browser_database": true,
+    "focused": true,
+    "full": true,
+    "exact_request": true,
+    "final_snapshot": true,
+    "database_sha256": false,
+    "models": true,
+    "settings": true,
+    "effective_frozen_settings": true,
+    "dependencies": true,
+    "storage_activation_unchanged": true,
+    "current_database_matches_read_only_observation": true
+  },
+  "all_passed": false,
+  "engineering_passed": true,
+  "database_guard_status": "Not met: an application retry completed during verification; original failed hash guards are retained.",
+  "database_before": "135689557592c38b78061749b79e322fd256bea97180d18849798d28c0cff1b5",
+  "database_after": "558504f030e258453aafabcfe283a9f9023ecf9647d4d7a4db210d3b55c5262a",
+  "live_observation": "drawing-metadata-live-observation.json",
+  "source_changes": [
+    {
+      "path": "RAG/drawing_chat.py",
+      "before_sha256": "b3cb0cb74ddcf5ad66d5b794c776960f3335a5dd25855f9a46356f2d433f2c8a",
+      "after_sha256": "7362c8ffe1e683912d0e317819083ef99a8660d9e350c2a3ec2d2b73b0988d78"
+    },
+    {
+      "path": "RAG/drawing_extract.py",
+      "before_sha256": "403b6db0b7b1a2d681a8b392e66722e1af11244c504deb70a62f536bfbf7a7da",
+      "after_sha256": "8fdf65ea7d4f15bbf8cebb8eb53ed23a997e5f03486bbf146638da638c751b7c"
+    },
+    {
+      "path": "RAG/drawings.py",
+      "before_sha256": "165f0131611db5bfef8beea302adfc541805faad78a51cadbc1098837530d5ee",
+      "after_sha256": "0b2dc57d4a69c559f6ddecc2994fef138150de03fbda02cb15c022bf1e7ae91d"
+    },
+    {
+      "path": "tests/check_drawing_metadata.py",
+      "before_sha256": null,
+      "after_sha256": "c6fb2012050f55ecefc69a4810b40d3a01df185acba9497a90aa09a02d259d46"
+    }
+  ],
+  "human_acceptance": {
+    "general": "Pending",
+    "real_pid": "Pending",
+    "release_owner": "Pending"
+  },
+  "scope": "Metadata request and native-worker compatibility; no general quality promotion."
+}

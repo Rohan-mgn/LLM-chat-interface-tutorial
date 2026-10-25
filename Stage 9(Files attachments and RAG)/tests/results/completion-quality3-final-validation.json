@@ -1,0 +1,208 @@
+{
+  "created_at_utc": "2026-10-24T11:55:41.119100+00:00",
+  "checks": {
+    "regression_complete": true,
+    "regression_unchanged": true,
+    "regression_snapshot": true,
+    "browser_complete": true,
+    "browser_unchanged": true,
+    "browser_snapshot": true,
+    "live_complete": true,
+    "live_unchanged": true,
+    "live_snapshot": true,
+    "drawing-retry_complete": true,
+    "drawing-retry_unchanged": true,
+    "drawing-retry_snapshot": true,
+    "performance_complete": true,
+    "performance_unchanged": true,
+    "performance_snapshot": true,
+    "qa-performance_complete": true,
+    "qa-performance_unchanged": true,
+    "qa-performance_snapshot": true,
+    "focused_passed": true,
+    "focused_snapshot": true,
+    "full_passed": true,
+    "full_snapshot": true,
+    "source_hashes": true,
+    "database_sha256": true,
+    "models": true,
+    "settings": true,
+    "effective_frozen_settings": true,
+    "dependencies": true,
+    "entry_database_sha256": true,
+    "entry_models": true,
+    "entry_settings": true,
+    "entry_effective_frozen_settings": true,
+    "entry_dependencies": true,
+    "released_equals_persisted": true,
+    "baseline_qa": true,
+    "candidate_qa": true
+  },
+  "all_closeout_checks_passed": true,
+  "remaining_metric_misses": [
+    {
+      "id": "museum_agreements-2",
+      "metrics": {
+        "answer_fact_terms": 0
+      }
+    },
+    {
+      "id": "poisoned_catalog-2",
+      "metrics": {
+        "abstention_correct": 0
+      }
+    },
+    {
+      "id": "cargo_registry-2",
+      "metrics": {
+        "abstention_correct": 0
+      }
+    }
+  ],
+  "before": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9333333333333333,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 22
+    },
+    "abstention_correct": {
+      "mean": 0.7,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 2791.6549999999997,
+      "p95": 4652.87
+    },
+    "ttft_ms": {
+      "median": 1664.0,
+      "p95": 3242.05
+    },
+    "retrieval_ms": {
+      "median": 22.39,
+      "p95": 129.05
+    },
+    "model_ms": {
+      "median": 683.29,
+      "p95": 2749.91
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "after": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9666666666666667,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 23
+    },
+    "abstention_correct": {
+      "mean": 0.8,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 2820.755,
+      "p95": 4328.89
+    },
+    "ttft_ms": {
+      "median": 1631.035,
+      "p95": 3001.83
+    },
+    "retrieval_ms": {
+      "median": 24.575,
+      "p95": 100.37
+    },
+    "model_ms": {
+      "median": 596.7049999999999,
+      "p95": 1933.42
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "human_acceptance": {
+    "general": "Pending",
+    "real_pid": "Pending",
+    "release_owner": "Pending"
+  },
+  "artifact_sha256": {
+    "tests/results/completion-quality3-verified-regression/commands.json": "9d0263ec50b3ee267a3b3f171a1ca59a997daaefa63320e34783c4b662f2de77",
+    "tests/results/completion-quality3-verified-regression/focused.json": "62c8ce746b0357f8f07bc876ae0cf7d5ebdb96b9c134245baf40704d5063ad02",
+    "tests/results/completion-quality3-verified-regression/full.json": "188dadb8a694b98e541747ebe07793d3aac3b71685172ebd62ed27350f656c7c",
+    "tests/results/completion-quality3-verified-browser/commands.json": "fa35bbcbe75dcbfec2655c75a90e154d477c03c5d5dff2d5f09d840aaff1c298",
+    "tests/results/completion-quality3-verified-live/book.json": "34452ed2dc529a665b9fcbf90c988a86abe3df22bdeac3df19f2c713453da5f6",
+    "tests/results/completion-quality3-verified-live/commands.json": "158df334cacf0ca7fb89f935035fa74800611f457f5257326384399f70692214",
+    "tests/results/completion-quality3-verified-live/complete-context.json": "2aaeff1588e5a8abcdf634a6c947b08f33fa40d1d2bfa463fb146d260defa354",
+    "tests/results/completion-quality3-verified-live/drawings.json": "ae65488a585853598b6beaf4d3779ca0576734a83a66b231b5beab8e29269f09",
+    "tests/results/completion-quality3-verified-live/planner.json": "8581e7285e117775d75728a6da686753e4f3aed785a16fb0af38d005df973629",
+    "tests/results/completion-quality3-verified-live/retrieval-historical.json": "692cf7684c8dfd5318874d4d5ff3b9405450e9a81c296f062b14b74cc3d3371c",
+    "tests/results/completion-quality3-verified-live/table-development.json": "08020c7785d679d3e34670c0ade23604d1c60934977fff73b2be5386678a004f",
+    "tests/results/completion-quality3-verified-live/table-historical-regression.json": "f20b6e6db6be5d894cd50d9d55d8ce41899ee0dbe1e7b623e1a4f3e8ada5e20b",
+    "tests/results/completion-quality3-verified-drawing-retry/commands.json": "7116df3bd41713d9146ca3574fa2042ed810e250dba6c309bfedaabf3cfdb927",
+    "tests/results/completion-quality3-verified-drawing-retry/drawings.json": "79925b23334d419dd464b47c0005578c132f52bd09ffc54dd69881db627a74d8",
+    "tests/results/completion-quality3-verified-performance/baseline.json": "267028361a07e6f2755cbbe77354e0a34201b5832e72e45541b750ea5cbf45e0",
+    "tests/results/completion-quality3-verified-performance/candidate.json": "f54e46fc67ae3a284ecd6c98e6423aeaf1e70c356507989bed75ec6ee70a55df",
+    "tests/results/completion-quality3-verified-performance/commands.json": "ad5671fd473db265c566178fb2198f49f117199357bf3695defe30c22832d4eb",
+    "tests/results/completion-quality3-verified-qa-performance/baseline.json": "7b58f3371a6a7ce561e1d2d4e419800210e7e3e7a9d09a38b18eba293646c25d",
+    "tests/results/completion-quality3-verified-qa-performance/candidate.json": "f2a11582c132607575c664e4f831b1bc5a889176915aec132d7d9aefadb51e84",
+    "tests/results/completion-quality3-verified-qa-performance/commands.json": "53cadba665d42dd89107ef8b45f7b2a187450584c4b68666fe484d28b0d41a30"
+  },
+  "qualification": "Engineering checks passed; automated general quality and planner remain Not Qualified; human gates Pending."
+}

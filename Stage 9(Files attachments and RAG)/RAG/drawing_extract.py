@@ -5,7 +5,7 @@ import json
 import re
 from .drawing_geometry import geometry, box, contains
 
-VERSION='drawing-native-v3'
+VERSION='drawing-native-v4'
 MAX_PRIMITIVES=150000
 
 
@@ -94,9 +94,9 @@ def title_fields(page):
     for word in words:
         label=word_label(word)
         if label in ('rev','revision'):anchors.append(('revision',word))
-        if label=='drawing':
+        if label in ('drawing','project'):
             near=[w for w in words if 0<=w['bbox'][0]-word['bbox'][2]<30 and abs(w['bbox'][1]-word['bbox'][1])<3]
-            if any(word_label(w) in ('no','number') for w in near):anchors.append(('drawing_number',word))
+            if any(word_label(w) in ('no','number') for w in near):anchors.append((label+'_number',word))
         if label in ('scale','project') and word['text'].endswith(':'):anchors.append((label+'_title',word))
     drawing_labels=[a for key,a in anchors if key=='drawing_number']
     for key,anchor in anchors:
@@ -110,6 +110,7 @@ def title_fields(page):
         candidates=[w for w in words if left<=w['bbox'][0] and w['bbox'][2]<=right+1 and y1<w['bbox'][1]<bottom and w['bbox'][3]<=y1+h*7]
         if key=='revision':candidates=[w for w in candidates if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]{0,9}',w['text'])]
         if key=='drawing_number':candidates=[w for w in candidates if len(w['text'])>=5 and any(c.isdigit() for c in w['text']) and re.fullmatch(r'[\w./-]+',w['text'])]
+        if key=='project_number':candidates=[w for w in candidates if re.fullmatch(r'[\w./-]+',w['text']) and any(c.isdigit() for c in w['text'])]
         supported=len(candidates)==1 and len(vertical)>=2
         fields.append({'id':identifier('FIELD',[key,anchor['id']]),'key':key,'value':candidates[0]['text'] if supported else None,
             'bbox':candidates[0]['bbox'] if supported else anchor['bbox'],'label_bbox':anchor['bbox'],
@@ -130,7 +131,8 @@ def title_fields(page):
         if label=='drawing' and not any(word_label(w)=='title' for w in nearby):continue
         cell=ruled_cell(page,word['bbox'])
         if cell is None:continue
-        values=[w for w in words if contains(cell,w['bbox'],.5) and w['id']!=word['id'] and not(label=='drawing' and word_label(w)=='title')]
+        label_ids={word['id'],*[w['id'] for w in nearby if w['text']==':' or (label=='drawing' and word_label(w)=='title')]}
+        values=[w for w in words if contains(cell,w['bbox'],.5) and w['id'] not in label_ids]
         if not values:continue
         values.sort(key=lambda w:(round(w['bbox'][1]/4),w['bbox'][0]))
         key=label+'_title'

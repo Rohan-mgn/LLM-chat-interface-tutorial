@@ -14,6 +14,24 @@ def normalized(text):
     return ' '.join(text.split()).strip(' .,:;').casefold()
 
 
+def without_source_frame(text):
+    """Remove generic attribution only; the remaining claim still needs support.
+
+    Named sources, causal clauses, qualifications and arbitrary suffixes are
+    never stripped. This does not grant support or redirect explicit citations.
+    """
+    value = re.sub(r'^According to the (?:(?:provided|supplied) )?(?:document|source)'
+                   r'(?: excerpt| text)?,\s*', '', text, flags=re.I)
+    quoted = re.fullmatch(r'(?:However, )?(?:it is (?:mentioned|stated)|the '
+                          r'(?:excerpt|document|source) (?:mentions|states)) that '
+                          r'["\u201c]([^"\u201d]+)["\u201d]\.?' , value, re.I)
+    if quoted:
+        value = quoted[1]
+    negative = re.fullmatch(r'(No .+ (?:listed|recorded|provided|specified)) in the '
+                            r'(?:(?:provided|supplied) )?(?:excerpt|text)\.?', value, re.I)
+    return negative[1]+'.' if negative else value
+
+
 def sentences(text):
     # Keep conditions and conjunctions attached. Never cut a sentence at a comma.
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])|\n(?=\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s))', text) if s.strip()]
@@ -219,12 +237,21 @@ def unavailable_statement(text):
 
 
 def explicit_question_subject(question, statement):
-    """Narrow copular relationship; unrelated topic overlap cannot repair a refusal."""
+    """Exact requested subject; unrelated topic overlap cannot repair a refusal.
+
+    A scoped 'what about X' follow-up may recover a complete requirement about X.
+    The returned sentence is unchanged, including all conditions and negation.
+    """
     match = re.fullmatch(r'\s*What (?:is|are) (?:the )?([^?;\n]+)\??\s*', question, re.I)
+    followup = False
+    if not match:
+        match = re.fullmatch(r'\s*(?:What|How) about (?:the )?([A-Za-z][A-Za-z -]{1,60})[?.]?\s*', question, re.I)
+        followup = bool(match)
     if not match:
         return False
     subject = normalized(match[1])
-    relation = re.match(r'^(?:The )?(.+?) (?:is|are) ', statement, re.I)
+    predicates = r'is|are|requires?|do not require|does not require' if followup else r'is|are'
+    relation = re.match(r'^(?:The )?(.+?) (?:'+predicates+r') ', statement, re.I)
     return bool(relation and normalized(relation[1]) == subject)
 
 
@@ -246,6 +273,12 @@ def source_synthesis(question,sources,manifest=None,maximum=10,require_relations
             # instructions; sentence extraction must not depend on that list.
             overlap=wanted & set(terms(sentence))
             if overlap or manifest:candidates.append({'text':sentence,'source_ids':[sid],'status':'supported','method':'extractive_recovery','overlap':overlap})
+    # Once this narrow follow-up names an exact available subject, other
+    # sentences sharing only a generic word (e.g. "clauses") are not useful fill.
+    if re.match(r'\s*(?:What|How) about\b', question, re.I):
+        exact_subject = [c for c in candidates if explicit_question_subject(question, c['text'])]
+        if exact_subject:
+            candidates = exact_subject
     chosen=[];seen=set();covered=set();used=0
     # For conceptual comparisons, reserve the actual definitions of requested
     # subjects before a generic paragraph mentioning all their names. This is

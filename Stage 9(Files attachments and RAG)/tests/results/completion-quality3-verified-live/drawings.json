@@ -1,0 +1,814 @@
+{
+  "complete": true,
+  "fixture_sha256": "0628537c6a01bd36b9688b866bf98c432a2bf32a69bf26f9e2372a93b00ef589",
+  "application": "D:\\Projects\\LLM-chat-interface-tutorial\\Stage 9(Files attachments and RAG)",
+  "main_sha256": "538a7cac61372daa5c46040921141dde5bb320d88f8ca127390baa0797fdad62",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "limitations": "Seven development probes with fixed string checks, not independently human-reviewed answer quality or symbol ground truth. Latency is one observation per case.",
+  "rows": [
+    {
+      "question": "In page_14.pdf, what is the drawing number?",
+      "expected": [
+        "GP3201-G41-PA081-000008"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 3.5017840000000433,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "7d45525d-f540-45de-a413-c78321376a1b"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "7d45525d-f540-45de-a413-c78321376a1b"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "7d45525d-f540-45de-a413-c78321376a1b"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "7d45525d-f540-45de-a413-c78321376a1b"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "7d45525d-f540-45de-a413-c78321376a1b"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_METADATA",
+        "original_query": "In page_14.pdf, what is the drawing number?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "metadata"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "31baeae4467a3c469f53a862aa0a7a7aa84f70a245ac4e3c134b93997543259f",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1550.0,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 696.77,
+          "answer_generation": 0.96,
+          "answer_verification": 1.56
+        },
+        "total_ms": 1550.07,
+        "time_to_first_token_ms": 1115.16,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What is the REV. value?",
+      "expected": [
+        "04"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 2.096163400000023,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 3,
+          "assistant_message_id": 4,
+          "generation_id": "102abc30-dca9-47ba-b3bb-05a03763192e"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "102abc30-dca9-47ba-b3bb-05a03763192e"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "102abc30-dca9-47ba-b3bb-05a03763192e"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "102abc30-dca9-47ba-b3bb-05a03763192e"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "102abc30-dca9-47ba-b3bb-05a03763192e"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_METADATA",
+        "original_query": "What is the REV. value?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "metadata"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "8e3dbc3e6cefb5378f7a3b9ee7ed87892e62b936d2dea471dede854d75666b7f",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1461.0,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 676.9,
+          "answer_generation": 0.92,
+          "answer_verification": 1.08
+        },
+        "total_ms": 1461.02,
+        "time_to_first_token_ms": 1101.69,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What does 04 mean?",
+      "expected": [
+        "revision"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 1.359845899999982,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 5,
+          "assistant_message_id": 6,
+          "generation_id": "8683d0b1-afed-421e-b234-f8d1a7337173"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "8683d0b1-afed-421e-b234-f8d1a7337173"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "8683d0b1-afed-421e-b234-f8d1a7337173"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "8683d0b1-afed-421e-b234-f8d1a7337173"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "8683d0b1-afed-421e-b234-f8d1a7337173"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_METADATA",
+        "original_query": "What does 04 mean?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "metadata"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "8baeeb0fdaeba3b80c5dd64c17afd11c23b12bb00ba84d3f345cdcd8d930bb89",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 798.8,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 573.96,
+          "answer_generation": 1.59,
+          "answer_verification": 1.1
+        },
+        "total_ms": 798.79,
+        "time_to_first_token_ms": 795.54,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What is the revision of page_15.pdf?",
+      "expected": [
+        "02"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_15.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 1.4957758999998987,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 7,
+          "assistant_message_id": 8,
+          "generation_id": "2a097493-2590-47c0-bf1c-c4c4cb9733ae"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "2a097493-2590-47c0-bf1c-c4c4cb9733ae"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "2a097493-2590-47c0-bf1c-c4c4cb9733ae"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_15.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "2a097493-2590-47c0-bf1c-c4c4cb9733ae"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "2a097493-2590-47c0-bf1c-c4c4cb9733ae"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_METADATA",
+        "original_query": "What is the revision of page_15.pdf?",
+        "drawing_unavailable": [
+          {
+            "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "3e557859ea3c4a898ce19426ba1765e3": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07"
+          },
+          "page": 1,
+          "kind": "metadata"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "e8f3517322c038e891bb843225422810815aeb83dc98f08a9724b1ce84a3a550",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 789.8,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 542.13,
+          "answer_generation": 0.89,
+          "answer_verification": 1.76
+        },
+        "total_ms": 789.83,
+        "time_to_first_token_ms": 787.47,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What is the project title in page_14.pdf?",
+      "expected": [
+        "VINYLS PROGRAM",
+        "CHLOR ALKALI"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 1.5321227999997973,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 9,
+          "assistant_message_id": 10,
+          "generation_id": "1cbf7290-69ca-4de7-be22-867bb2df34e3"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "1cbf7290-69ca-4de7-be22-867bb2df34e3"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "1cbf7290-69ca-4de7-be22-867bb2df34e3"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "1cbf7290-69ca-4de7-be22-867bb2df34e3"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "1cbf7290-69ca-4de7-be22-867bb2df34e3"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_METADATA",
+        "original_query": "What is the project title in page_14.pdf?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "metadata"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "0d4f5d890ceaf5f8a2c3756f7cbe1881230c2c7c7ebbeb2351ee9d5159d0c488",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 974.7,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 477.79,
+          "answer_generation": 1.81,
+          "answer_verification": 1.5
+        },
+        "total_ms": 974.72,
+        "time_to_first_token_ms": 778.94,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "How many check valves are in page_14.pdf?",
+      "expected": [
+        "Unverified"
+      ],
+      "passed": true,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": true,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 1.6550645000002078,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 11,
+          "assistant_message_id": 12,
+          "generation_id": "4d413b85-b2ae-495c-bfd2-018498e53271"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "4d413b85-b2ae-495c-bfd2-018498e53271"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "4d413b85-b2ae-495c-bfd2-018498e53271"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "4d413b85-b2ae-495c-bfd2-018498e53271"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "4d413b85-b2ae-495c-bfd2-018498e53271"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_SYMBOLS",
+        "original_query": "How many check valves are in page_14.pdf?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "symbols"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "b0dd767cf15380f6f7ca12b9aeda6820df0403bcbcd69a4b31d8e5559a289721",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 941.6,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 658.91,
+          "answer_generation": 0.94,
+          "answer_verification": 1.14
+        },
+        "total_ms": 941.65,
+        "time_to_first_token_ms": 936.21,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What is the height of the tank in page_14.pdf?",
+      "expected": [
+        "not to scale"
+      ],
+      "passed": false,
+      "answer": "**Unverified:** native drawing analysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+      "content_match": false,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 1.6380183000001125,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 13,
+          "assistant_message_id": 14,
+          "generation_id": "0ff3bba8-d6de-4bea-8a03-47ed6924eb73"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "0ff3bba8-d6de-4bea-8a03-47ed6924eb73"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** native drawing a",
+          "generation_id": "0ff3bba8-d6de-4bea-8a03-47ed6924eb73"
+        },
+        {
+          "type": "delta",
+          "content": "nalysis is unavailable for page\\_14.pdf. The requested count, dimension or connection could not be verified; no engineering result has been established.",
+          "generation_id": "0ff3bba8-d6de-4bea-8a03-47ed6924eb73"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "0ff3bba8-d6de-4bea-8a03-47ed6924eb73"
+        }
+      ],
+      "sources": [],
+      "tools": [],
+      "trace": {
+        "route": "DRAWING_DIMENSION",
+        "original_query": "What is the height of the tank in page_14.pdf?",
+        "drawing_unavailable": [
+          {
+            "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+            "page": 1,
+            "reason": "PermissionError"
+          }
+        ],
+        "drawing_context": {
+          "files": {
+            "4cacfb304d764e2c9ef2f263d4979dfd": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585"
+          },
+          "page": 1,
+          "kind": "dimension"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "debca59acfe1f4fb6f6d0e7722c0e7bf2fa41622738f02b9a666f74b789b2309",
+          "files": [
+            {
+              "file_id": "4cacfb304d764e2c9ef2f263d4979dfd",
+              "fingerprint": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+              "generation": 24,
+              "parser": "structured-v2"
+            },
+            {
+              "file_id": "3e557859ea3c4a898ce19426ba1765e3",
+              "fingerprint": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+              "generation": 15,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 931.0,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 649.82,
+          "answer_generation": 1.65,
+          "answer_verification": 1.11
+        },
+        "total_ms": 931.02,
+        "time_to_first_token_ms": 926.97,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    }
+  ],
+  "artifacts": "D:\\Projects\\LLM-chat-interface-tutorial\\Stage 9(Files attachments and RAG)\\tests\\.artifacts\\drawing-qa-ab3a37529b3e4cf0a914f66d242b1cc3",
+  "ingestion": [
+    {
+      "name": "page_14.pdf",
+      "sha256": "e4c64cd5c3b8ac6bf6cddc7fc81147e3f5ffc4c9dba1cfc11fb913eb8d6c7585",
+      "state": "ready",
+      "seconds": 6.935512500000186
+    },
+    {
+      "name": "page_15.pdf",
+      "sha256": "e3c1a700e21a2d3aaa23b70699ee7ecbd04067c27612285b9b85f4505294ac07",
+      "state": "ready",
+      "seconds": 4.353335900000275
+    }
+  ],
+  "passed": 1,
+  "total": 7,
+  "p50_seconds": 1.6380183000001125,
+  "p95_seconds": null,
+  "percentile_limit": "No p95 for fewer than 20 observations; these small development cohorts are not latency qualification."
+}

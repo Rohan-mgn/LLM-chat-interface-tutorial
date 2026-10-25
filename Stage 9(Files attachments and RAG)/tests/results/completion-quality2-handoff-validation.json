@@ -1,0 +1,357 @@
+{
+  "created_at_utc": "2026-10-24T06:53:49.661915+00:00",
+  "checks": {
+    "source_hashes": true,
+    "database_sha256": true,
+    "models": true,
+    "settings": true,
+    "effective_frozen_settings": true,
+    "dependencies": true,
+    "regression_snapshot": true,
+    "regression_commands_complete": true,
+    "regression_sources_unchanged": true,
+    "browser_snapshot": true,
+    "browser_commands_complete": true,
+    "browser_sources_unchanged": true,
+    "live_snapshot": true,
+    "live_commands_complete": true,
+    "live_sources_unchanged": true,
+    "performance_snapshot": true,
+    "performance_commands_complete": true,
+    "performance_sources_unchanged": true,
+    "qa-performance_commands_complete": true,
+    "focused_passed": true,
+    "full_passed": true,
+    "baseline_qa_snapshot": true,
+    "baseline_qa_output": true,
+    "candidate_qa_snapshot": true,
+    "candidate_qa_output": true,
+    "live_output_persisted": true
+  },
+  "all_closeout_checks_passed": true,
+  "qualification_caveat": "Successful command exits show completed measurements, not planner or general-answer qualification.",
+  "source_count": 158,
+  "regression": {
+    "focused": {
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "seconds": 682.771,
+      "successful": true,
+      "sources_unchanged": true
+    },
+    "full": {
+      "tests": 375,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "seconds": 1455.358,
+      "successful": true,
+      "sources_unchanged": true
+    }
+  },
+  "phases": {
+    "regression": {
+      "complete": true,
+      "commands": [
+        {
+          "name": "focused",
+          "exit_code": 0
+        },
+        {
+          "name": "full",
+          "exit_code": 0
+        }
+      ],
+      "database_unchanged": true
+    },
+    "browser": {
+      "complete": true,
+      "commands": [
+        {
+          "name": "chat",
+          "exit_code": 0
+        },
+        {
+          "name": "attachments",
+          "exit_code": 0
+        },
+        {
+          "name": "drawings",
+          "exit_code": 0
+        },
+        {
+          "name": "scrolling",
+          "exit_code": 0
+        },
+        {
+          "name": "composer",
+          "exit_code": 0
+        },
+        {
+          "name": "reviewer",
+          "exit_code": 0
+        }
+      ],
+      "database_unchanged": true
+    },
+    "live": {
+      "complete": true,
+      "commands": [
+        {
+          "name": "table-development",
+          "exit_code": 0
+        },
+        {
+          "name": "table-historical-regression",
+          "exit_code": 0
+        },
+        {
+          "name": "complete-context",
+          "exit_code": 0
+        },
+        {
+          "name": "book",
+          "exit_code": 0
+        },
+        {
+          "name": "drawings",
+          "exit_code": 0
+        },
+        {
+          "name": "planner",
+          "exit_code": 0
+        },
+        {
+          "name": "retrieval-historical",
+          "exit_code": 0
+        }
+      ],
+      "database_unchanged": true
+    },
+    "performance": {
+      "complete": true,
+      "commands": [
+        {
+          "name": "baseline",
+          "exit_code": 0
+        },
+        {
+          "name": "candidate",
+          "exit_code": 0
+        }
+      ],
+      "database_unchanged": true
+    },
+    "qa-performance": {
+      "complete": true,
+      "commands": [
+        {
+          "name": "baseline",
+          "exit_code": 0
+        },
+        {
+          "name": "candidate",
+          "exit_code": 0
+        }
+      ],
+      "database_unchanged": true
+    }
+  },
+  "exposed_quality_before": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 0.9,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9666666666666667,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 28
+    },
+    "abstention_correct": {
+      "mean": 0.4,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 3090.8,
+      "p95": 5067.09
+    },
+    "ttft_ms": {
+      "median": 1756.0949999999998,
+      "p95": 3262.57
+    },
+    "retrieval_ms": {
+      "median": 26.88,
+      "p95": 453.26
+    },
+    "model_ms": {
+      "median": 731.2,
+      "p95": 2084.75
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "exposed_quality_after": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9666666666666667,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 24
+    },
+    "abstention_correct": {
+      "mean": 0.7,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 2826.8999999999996,
+      "p95": 4637.38
+    },
+    "ttft_ms": {
+      "median": 1540.0300000000002,
+      "p95": 2783.89
+    },
+    "retrieval_ms": {
+      "median": 24.689999999999998,
+      "p95": 67.02999999999999
+    },
+    "model_ms": {
+      "median": 651.14,
+      "p95": 1981.5
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "remaining_metric_misses": [
+    {
+      "id": "expedition_notes-1",
+      "unmet_metrics": {
+        "hit_at_k": 0
+      }
+    },
+    {
+      "id": "long_chronicle-2",
+      "unmet_metrics": {
+        "answer_fact_terms": 0
+      }
+    },
+    {
+      "id": "poisoned_catalog-2",
+      "unmet_metrics": {
+        "abstention_correct": 0
+      }
+    },
+    {
+      "id": "cargo_registry-2",
+      "unmet_metrics": {
+        "abstention_correct": 0
+      }
+    },
+    {
+      "id": "cargo_registry-4",
+      "unmet_metrics": {
+        "abstention_correct": 0
+      }
+    }
+  ],
+  "planner": {
+    "structured": {
+      "valid_rate": 1.0,
+      "selection_scope_accuracy": 0.55,
+      "median_seconds": 0.683,
+      "meets_first_decision_thresholds": false
+    },
+    "native": {
+      "valid_rate": 0.7,
+      "selection_scope_accuracy": 0.55,
+      "median_seconds": 0.559,
+      "meets_first_decision_thresholds": false
+    }
+  },
+  "acceptance": {
+    "engineering": "Passed",
+    "general_automated_quality": "Not Qualified",
+    "planner_promotion": "Not Qualified",
+    "general_human": "Pending",
+    "real_pid_human": "Pending",
+    "release_owner": "Pending"
+  },
+  "artifact_sha256": {
+    "tests/results/completion-quality2-candidate-manifest.json": "3a181cbee356e3b8fb11f44e50d3aba6618b9bb51ce1e440d04f8b26efb7e936",
+    "tests/results/completion-quality2-handoff-manifest.json": "89f13f2fde09b748ed93fa621283145e807c10265ea2ff18d5c4a01c1c90cb81",
+    "tests/results/completion-quality2-source-changes.json": "cb1d3ca22c98069bd30e9b43ad34db228318b648657e2511a5fe7879f76acf55",
+    "tests/results/completion-quality2-final-regression/commands.json": "0697e46a2bc61634f8bd5676171a185c011896488b044b52c35f367e5b9a96d8",
+    "tests/results/completion-quality2-final-regression/focused.json": "1b54cc12daad195b06c6369191de27088eb8e04b2ce416390add9cccaf38a70a",
+    "tests/results/completion-quality2-final-regression/full.json": "a6e06edc08579e51928008f79cba043733e83b032907d6cf9bcfb1163a175b67",
+    "tests/results/completion-quality2-final-browser/commands.json": "6b59c6f6b4361d0cdad58e1a9563a6c0ba4e3cf62662090f047bdc612950f41c",
+    "tests/results/completion-quality2-final-live/book.json": "a2e0da36acf56a6561f98e3bc03a0c2c73dff88e2ac97f1c1eb08b0f6446cee9",
+    "tests/results/completion-quality2-final-live/commands.json": "5963a4aeb0ef7b64dd33d12fabe08e82036a81100254166f6a2cd358a1b1ef40",
+    "tests/results/completion-quality2-final-live/complete-context.json": "5af2071bfbb5a19e80df1c716da84af47c8a5d37b03f596c23e3db6fdca294f3",
+    "tests/results/completion-quality2-final-live/drawings.json": "424423a8b75feb0f72264147f5f5a08d7418e58718da44f82b84abafe48f032b",
+    "tests/results/completion-quality2-final-live/planner.json": "69da417c4f6b025cd356d9a9ca00a1e66ff9dfa3e53345eec4ae3bc722a94e98",
+    "tests/results/completion-quality2-final-live/retrieval-historical.json": "a8b2359c759ad0a58f4532eedb222558c3ca3335ec3cfbd119f53876b5112728",
+    "tests/results/completion-quality2-final-live/table-development.json": "b2d8f963ecac8f33166d1dde0c99016087df9bab2b84000df3d7d07f132f87ef",
+    "tests/results/completion-quality2-final-live/table-historical-regression.json": "14b82edb79eccd3d85054c51d44ac0f44e855003de4b9d89f492c22a5fd08b77",
+    "tests/results/completion-quality2-final-performance/baseline.json": "64d7349357189989bf8a106bd7857af5368e19c1b982f96cc0c7ca9e1f4ad858",
+    "tests/results/completion-quality2-final-performance/candidate.json": "4622dbba9429a294b5f28532311d6a9d95f2838a861944462c6f4ff0e1b8ab57",
+    "tests/results/completion-quality2-final-performance/commands.json": "d499d0d16ca3d2b189e03cf1c7af6f27d8161f1f77ba09eda1d43785535bf5ba",
+    "tests/results/completion-quality2-final-qa-performance/baseline.json": "9251aba71f173f04e5c9b8258578c6ebfb8c53ba3b844c8c001e42796d301bad",
+    "tests/results/completion-quality2-final-qa-performance/candidate.json": "971ef33ec4b5b3b7b7a5074ec9240f8a8ef050e2411364a3e23bb2a1606c9e9a",
+    "tests/results/completion-quality2-final-qa-performance/commands.json": "c8c77d4758c6b6e987e11f0d5ffe0a129295f3c74eecbaf443c95496210e129d"
+  }
+}

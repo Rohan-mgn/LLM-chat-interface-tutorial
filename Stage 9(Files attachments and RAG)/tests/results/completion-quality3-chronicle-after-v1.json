@@ -1,0 +1,532 @@
+{
+  "live": true,
+  "storage_backend": "sqlite",
+  "model_digests_at_start": {
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "embeddinggemma:latest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "phi4-mini:latest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "implementation_fingerprint": "2659be46f2395e83475156c9262d5fe62cd7e41ca18bf3301ecda58d134e7d29",
+  "corpus_fingerprint": "594802b8ea2ae63cc7185fdf00585d52cb8aa25cc359b66a22fa89cba9be727a",
+  "context_tokens": 16384,
+  "claim_review_mode": "off",
+  "processor": "Intel64 Family 6 Model 191 Stepping 5, GenuineIntel",
+  "settings_fingerprint": "7f081f9ce7f711e52a25691767f5c19375b1d5880b39da91b632e327a4d2d669",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "duration_seconds": 48.31,
+  "limitations": "Synthetic cases. Offline: lexical/route/tool contracts only. Term presence is not entailment. Missing scores are unmeasured, not passes.",
+  "overall": {
+    "cases": 4,
+    "hit_at_k": {
+      "mean": 1.0,
+      "measured_cases": 2
+    },
+    "recall_at_k": {
+      "mean": 1.0,
+      "measured_cases": 2
+    },
+    "mrr": {
+      "mean": 1.0,
+      "measured_cases": 2
+    },
+    "ndcg": {
+      "mean": 1.0,
+      "measured_cases": 2
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 1
+    },
+    "answer_fact_terms": {
+      "mean": 0.6666666666666666,
+      "measured_cases": 3
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 1
+    },
+    "abstention_correct": {
+      "mean": 1.0,
+      "measured_cases": 1
+    },
+    "total_ms": {
+      "median": 7174.139999999999,
+      "p95": null
+    },
+    "ttft_ms": {
+      "median": 3547.98,
+      "p95": null
+    },
+    "retrieval_ms": {
+      "median": 52.685,
+      "p95": null
+    },
+    "model_ms": {
+      "median": 763.32,
+      "p95": null
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": null
+    }
+  },
+  "categories": {
+    "long_document": {
+      "cases": 2,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 2
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 2
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 2
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 2
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 2
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 0.5,
+        "measured_cases": 2
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 7256.424999999999,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 3547.98,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 52.685,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 740.9200000000001,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2.0,
+        "p95": null
+      }
+    },
+    "absent_similar": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "recall_at_k": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "mrr": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "ndcg": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "citation_validity": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "abstention_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "total_ms": {
+        "median": 7632.25,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 4253.87,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 80.22,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 1038.82,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    },
+    "exact_count": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "recall_at_k": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "mrr": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "ndcg": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 3728.44,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 851.58,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 0,
+        "p95": null
+      },
+      "model_ms": {
+        "median": null,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 0,
+        "p95": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "long_chronicle-1",
+      "family": "long_chronicle",
+      "split": "held_out",
+      "category": "long_document",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "chronicle.txt"
+      ],
+      "ranked_files": [
+        "chronicle.txt"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 7796.82,
+      "ttft_ms": 3396.29,
+      "retrieval_ms": 62.410000000000004,
+      "model_ms": 718.52,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.01,
+        "query_rewrite": 0.01,
+        "lexical_search": 4.57,
+        "embedding": 54.35,
+        "dense_search": 57.84,
+        "document_preparation": 1874.45,
+        "model_queue": 0.01,
+        "model_inference": 718.52,
+        "answer_generation": 720.02,
+        "answer_verification": 6.19
+      },
+      "answer": "The closing archive location is vault IRIS-604. [SOURCE_b562fc3a65dbfa0a504f1085]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [
+          {
+            "text": "The closing archive location is vault IRIS-604.",
+            "source_ids": [
+              "SOURCE_b562fc3a65dbfa0a504f1085"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          }
+        ],
+        "rejected": [
+          {
+            "text": "**Closing Archive Location**",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "According to the extracted data, the closing archive location is **vault IRIS-604**.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": false,
+        "recovery_limited_by_abstention": false,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "f224841b487684f2f1aa661d728b94b3a63f150ac00355712ec8db8bc6ade894",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "long_chronicle-2",
+      "family": "long_chronicle",
+      "split": "held_out",
+      "category": "long_document",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "chronicle.txt"
+      ],
+      "ranked_files": [
+        "chronicle.txt"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 0,
+      "citation_validity": null,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 6716.03,
+      "ttft_ms": 3699.67,
+      "retrieval_ms": 42.96,
+      "model_ms": 763.32,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.0,
+        "query_rewrite": 0.01,
+        "lexical_search": 1.12,
+        "embedding": 37.71,
+        "dense_search": 40.67,
+        "reranking": 1.17,
+        "document_preparation": 2246.65,
+        "model_queue": 0.01,
+        "model_inference": 763.32,
+        "answer_generation": 764.16,
+        "answer_verification": 4.7
+      },
+      "answer": "I couldn't find evidence for the requested detail in the supplied passages.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [],
+        "rejected": [
+          {
+            "text": "the copper token required to access the archive is not explicitly stated.",
+            "source_ids": [],
+            "status": "unavailable",
+            "original_text": "According to the document excerpt, the copper token required to access the archive is not explicitly stated.",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "However, it is mentioned that \"Access requires a copper token.\"",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": true,
+        "recovery_limited_by_abstention": true,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "f13e63c6fbfd4ce049b01b895000506c727551d0ee7ab82ae1ef5a2adcc01124",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "long_chronicle-3",
+      "family": "long_chronicle",
+      "split": "held_out",
+      "category": "absent_similar",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [],
+      "ranked_files": [
+        "chronicle.txt"
+      ],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg": null,
+      "tool_correct": null,
+      "answer_fact_terms": null,
+      "citation_validity": null,
+      "abstention_correct": 1,
+      "evidence_abstained": false,
+      "total_ms": 7632.25,
+      "ttft_ms": 4253.87,
+      "retrieval_ms": 80.22,
+      "model_ms": 1038.82,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.01,
+        "query_rewrite": 0.0,
+        "lexical_search": 2.63,
+        "embedding": 72.66,
+        "dense_search": 75.97,
+        "reranking": 1.62,
+        "document_preparation": 1572.01,
+        "model_queue": 0.03,
+        "model_inference": 1038.82,
+        "answer_generation": 1039.92,
+        "answer_verification": 10.31
+      },
+      "answer": "I couldn't find evidence for the requested detail in the supplied passages.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [],
+        "rejected": [
+          {
+            "text": "I don't have information on an archive token replacement fee.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "The provided document excerpt only mentions the closing archive location as vault IRIS-604 and the requirement for a copper token for access, but it does not mention a replacement fee.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": true,
+        "recovery_limited_by_abstention": true,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "f13e63c6fbfd4ce049b01b895000506c727551d0ee7ab82ae1ef5a2adcc01124",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "long_chronicle-4",
+      "family": "long_chronicle",
+      "split": "held_out",
+      "category": "exact_count",
+      "status": "completed",
+      "route": "COUNT",
+      "route_correct": 1,
+      "expected_files": [
+        "chronicle.txt"
+      ],
+      "ranked_files": [],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg": null,
+      "tool_correct": 1,
+      "answer_fact_terms": 1,
+      "citation_validity": null,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 3728.44,
+      "ttft_ms": 851.58,
+      "retrieval_ms": 0,
+      "model_ms": null,
+      "model_calls": 0,
+      "metrics": {
+        "document_preparation": 13.6,
+        "answer_generation": 0.03,
+        "answer_verification": 1.86
+      },
+      "answer": "### chronicle\\.txt\n\nOperation: count\\_word\n\nCount: **1**\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "errors": [],
+      "claim_validation": null,
+      "acquisition": null,
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    }
+  ]
+}

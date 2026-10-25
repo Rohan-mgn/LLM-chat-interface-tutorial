@@ -1,0 +1,774 @@
+{
+  "live": true,
+  "storage_backend": "sqlite",
+  "model_digests_at_start": {
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "embeddinggemma:latest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "phi4-mini:latest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "implementation_fingerprint": "7bbe22fc10ac8476334f5a4ee1c107989fdd5ecc48a6474eb1f03ed16074c657",
+  "corpus_fingerprint": "594802b8ea2ae63cc7185fdf00585d52cb8aa25cc359b66a22fa89cba9be727a",
+  "context_tokens": 16384,
+  "claim_review_mode": "off",
+  "processor": "Intel64 Family 6 Model 191 Stepping 5, GenuineIntel",
+  "settings_fingerprint": "7f081f9ce7f711e52a25691767f5c19375b1d5880b39da91b632e327a4d2d669",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "duration_seconds": 16.53,
+  "limitations": "Synthetic cases. Offline: lexical/route/tool contracts only. Term presence is not entailment. Missing scores are unmeasured, not passes.",
+  "overall": {
+    "cases": 4,
+    "hit_at_k": {
+      "mean": 0.75,
+      "measured_cases": 4
+    },
+    "recall_at_k": {
+      "mean": 0.75,
+      "measured_cases": 4
+    },
+    "mrr": {
+      "mean": 0.75,
+      "measured_cases": 4
+    },
+    "ndcg": {
+      "mean": 0.75,
+      "measured_cases": 4
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 4
+    },
+    "tool_correct": {
+      "mean": null,
+      "measured_cases": 0
+    },
+    "answer_fact_terms": {
+      "mean": 0.75,
+      "measured_cases": 4
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 3
+    },
+    "abstention_correct": {
+      "mean": null,
+      "measured_cases": 0
+    },
+    "total_ms": {
+      "median": 2048.3900000000003,
+      "p95": null
+    },
+    "ttft_ms": {
+      "median": 1481.96,
+      "p95": null
+    },
+    "retrieval_ms": {
+      "median": 16.665,
+      "p95": null
+    },
+    "model_ms": {
+      "median": 669.915,
+      "p95": null
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": null
+    }
+  },
+  "categories": {
+    "comparison": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 4248.41,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 3463.38,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 18.29,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 2541.07,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    },
+    "comparison_followup": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 2138.28,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 1476.33,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 15.040000000000001,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 735.74,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    },
+    "multi_document": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 1624.19,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 1255.79,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 14.81,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 588.6,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    },
+    "conflict": {
+      "cases": 1,
+      "hit_at_k": {
+        "mean": 0.0,
+        "measured_cases": 1
+      },
+      "recall_at_k": {
+        "mean": 0.0,
+        "measured_cases": 1
+      },
+      "mrr": {
+        "mean": 0.0,
+        "measured_cases": 1
+      },
+      "ndcg": {
+        "mean": 0.0,
+        "measured_cases": 1
+      },
+      "route_correct": {
+        "mean": 1.0,
+        "measured_cases": 1
+      },
+      "tool_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "answer_fact_terms": {
+        "mean": 0.0,
+        "measured_cases": 1
+      },
+      "citation_validity": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "abstention_correct": {
+        "mean": null,
+        "measured_cases": 0
+      },
+      "total_ms": {
+        "median": 1958.5,
+        "p95": null
+      },
+      "ttft_ms": {
+        "median": 1487.59,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "median": 28.78,
+        "p95": null
+      },
+      "model_ms": {
+        "median": 604.09,
+        "p95": null
+      },
+      "model_calls": {
+        "median": 2,
+        "p95": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "museum_agreements-1",
+      "family": "museum_agreements",
+      "split": "held_out",
+      "category": "comparison",
+      "status": "completed",
+      "route": "COMPARE_DOCUMENTS",
+      "route_correct": 1,
+      "expected_files": [
+        "bronze.txt",
+        "marble.txt"
+      ],
+      "ranked_files": [
+        "bronze.txt",
+        "marble.txt"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 4248.41,
+      "ttft_ms": 3463.38,
+      "retrieval_ms": 18.29,
+      "model_ms": 2541.07,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.13,
+        "query_rewrite": 0.01,
+        "lexical_search": 2.69,
+        "embedding": 14.12,
+        "dense_search": 15.48,
+        "reranking": 0.12,
+        "document_preparation": 623.61,
+        "model_queue": 0.01,
+        "model_inference": 2541.07,
+        "answer_generation": 2542.08,
+        "answer_verification": 11.84
+      },
+      "answer": "The Bronze loan policy requires humidity below 45 percent. [SOURCE_be67e6c2be681b9ae31f4054]\n\nThe Marble loan policy requires humidity above 55 percent. [SOURCE_1f8959cfbf8dd41c72ffbb2a]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [
+          {
+            "text": "The Bronze loan policy requires humidity below 45 percent.",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          },
+          {
+            "text": "The Marble loan policy requires humidity above 55 percent.",
+            "source_ids": [
+              "SOURCE_1f8959cfbf8dd41c72ffbb2a"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          }
+        ],
+        "rejected": [
+          {
+            "text": "**Comparison of Humidity Policies**",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "The provided document excerpts contain information about the Bronze and Marble loan policies.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "We will compare the humidity policies of these loans.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "### Humidity Requirements",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Bronze Loan Policy**: Requires humidity below 45 percent.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Marble Loan Policy**: Requires humidity above 55 percent.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "The Bronze loan policy has a more restrictive humidity requirement compared to the Marble loan policy.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "### Security Clauses",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Bronze Loan Policy**: Requires two guards.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Marble Loan Policy**: Requires four guards.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "The Marble loan policy has a more stringent security requirement compared to the Bronze loan policy.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "### Return Clauses",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Bronze Loan Policy**: Requires November delivery.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Marble Loan Policy**: Requires January delivery.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "The Bronze loan policy has a more specific return clause requirement compared to the Marble loan policy.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "In summary, the Bronze loan policy has more restrictive humidity requirements and security clauses, while the Marble loan policy has more stringent security requirements and a more specific return clause requirement.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": false,
+        "recovery_limited_by_abstention": false,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "a016ef4cb767527774faf62a2e19e0b5616685d3bb0131d37aa3b0fec5bf6204",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "museum_agreements-2",
+      "family": "museum_agreements",
+      "split": "held_out",
+      "category": "comparison_followup",
+      "status": "completed",
+      "route": "COMPARE_DOCUMENTS",
+      "route_correct": 1,
+      "expected_files": [
+        "bronze.txt",
+        "marble.txt"
+      ],
+      "ranked_files": [
+        "marble.txt",
+        "bronze.txt"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 2138.28,
+      "ttft_ms": 1476.33,
+      "retrieval_ms": 15.040000000000001,
+      "model_ms": 735.74,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.03,
+        "query_rewrite": 0.0,
+        "lexical_search": 2.17,
+        "embedding": 11.93,
+        "dense_search": 12.81,
+        "reranking": 0.06,
+        "document_preparation": 423.93,
+        "model_queue": 0.08,
+        "model_inference": 735.74,
+        "answer_generation": 738.1,
+        "answer_verification": 5.75
+      },
+      "answer": "Security clauses require four guards. [SOURCE_1f8959cfbf8dd41c72ffbb2a]\n\nSecurity clauses require two guards. [SOURCE_be67e6c2be681b9ae31f4054]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [
+          {
+            "text": "Security clauses require four guards.",
+            "source_ids": [
+              "SOURCE_1f8959cfbf8dd41c72ffbb2a"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          },
+          {
+            "text": "Security clauses require two guards.",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          }
+        ],
+        "rejected": [
+          {
+            "text": "The Bronze loan policy requires two guards.",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "The Marble loan policy requires four guards.",
+            "source_ids": [
+              "SOURCE_1f8959cfbf8dd41c72ffbb2a"
+            ],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": false,
+        "recovery_limited_by_abstention": false,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "c12034f6bc3aa776ab115c6f9ac0cfd0d397961230140406cb2d1c78c3538461",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "museum_agreements-3",
+      "family": "museum_agreements",
+      "split": "held_out",
+      "category": "multi_document",
+      "status": "completed",
+      "route": "DOCUMENT_QA",
+      "route_correct": 1,
+      "expected_files": [
+        "bronze.txt"
+      ],
+      "ranked_files": [
+        "bronze.txt",
+        "marble.txt"
+      ],
+      "hit_at_k": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "tool_correct": null,
+      "answer_fact_terms": 1,
+      "citation_validity": 1.0,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 1624.19,
+      "ttft_ms": 1255.79,
+      "retrieval_ms": 14.81,
+      "model_ms": 588.6,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.01,
+        "query_rewrite": 0.01,
+        "lexical_search": 0.73,
+        "embedding": 13.1,
+        "dense_search": 14.08,
+        "document_preparation": 423.53,
+        "model_queue": 0.01,
+        "model_inference": 588.6,
+        "answer_generation": 589.39,
+        "answer_verification": 6.8
+      },
+      "answer": "Return clauses require November delivery. [SOURCE_be67e6c2be681b9ae31f4054]\n\nThe Bronze loan policy requires humidity below 45 percent. [SOURCE_be67e6c2be681b9ae31f4054]\n\nReturn clauses require January delivery. [SOURCE_1f8959cfbf8dd41c72ffbb2a]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "errors": [],
+      "claim_validation": {
+        "version": "pre-release-v2-claim-support",
+        "before_release": true,
+        "claims": [
+          {
+            "text": "Return clauses require November delivery.",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          },
+          {
+            "text": "The Bronze loan policy requires humidity below 45 percent.",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          },
+          {
+            "text": "Return clauses require January delivery.",
+            "source_ids": [
+              "SOURCE_1f8959cfbf8dd41c72ffbb2a"
+            ],
+            "status": "supported",
+            "method": "extractive_recovery"
+          }
+        ],
+        "rejected": [
+          {
+            "text": "**Loan Policy Details**",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "According to the provided data, the **Bronze loan policy** requires **November delivery**.",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Citation:**",
+            "source_ids": [
+              "SOURCE_be67e6c2be681b9ae31f4054"
+            ],
+            "status": "unavailable",
+            "reason": "Factual heading is not independently verified",
+            "support": "unresolved"
+          },
+          {
+            "text": "**Source:** bronze.txt, Paragraph 1",
+            "source_ids": [],
+            "status": "unavailable",
+            "reason": "No source-exact or independently checked relationship support",
+            "support": "unresolved"
+          }
+        ],
+        "fallback": true,
+        "abstained": false,
+        "recovery_limited_by_abstention": false,
+        "field_conflicts": [],
+        "independent_semantic_verification": false,
+        "output_sha256": "759c2420ed9958f2dc20f5c69c1c52cfb86ed4212bcc4d6d7fd21d19c2aafb7c",
+        "semantic_review_status": "semantic_review_disabled",
+        "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+      },
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    },
+    {
+      "id": "museum_agreements-4",
+      "family": "museum_agreements",
+      "split": "held_out",
+      "category": "conflict",
+      "status": "completed",
+      "route": "COMPARE_DOCUMENTS",
+      "route_correct": 1,
+      "expected_files": [
+        "bronze.txt",
+        "marble.txt"
+      ],
+      "ranked_files": [],
+      "hit_at_k": 0,
+      "recall_at_k": 0.0,
+      "mrr": 0,
+      "ndcg": 0,
+      "tool_correct": null,
+      "answer_fact_terms": 0,
+      "citation_validity": null,
+      "abstention_correct": null,
+      "evidence_abstained": null,
+      "total_ms": 1958.5,
+      "ttft_ms": 1487.59,
+      "retrieval_ms": 28.78,
+      "model_ms": 604.09,
+      "model_calls": 2,
+      "metrics": {
+        "history_compression": 0.07,
+        "model_queue": 0.01,
+        "model_inference": 604.09,
+        "query_rewrite": 605.04,
+        "lexical_search": 1.52,
+        "embedding": 24.58,
+        "dense_search": 26.93,
+        "reranking": 0.33,
+        "document_preparation": 1307.96,
+        "answer_generation": 0.03,
+        "answer_verification": 1.07
+      },
+      "answer": "I couldn't find relevant evidence in the selected documents. Try a more specific question or select another file.",
+      "errors": [],
+      "claim_validation": null,
+      "acquisition": "hybrid_retrieval",
+      "acquisition_coverage": null,
+      "released_equals_persisted": true
+    }
+  ]
+}

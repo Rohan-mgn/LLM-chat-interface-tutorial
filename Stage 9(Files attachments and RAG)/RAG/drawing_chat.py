@@ -6,10 +6,28 @@ from .operations import previous_reply
 from .claim_gate import escape
 
 
+METADATA_PATTERNS={
+    'project_title':r'\bproject\b(?!\s+(?:no\b|number\b))',
+    'drawing_title':r'\bdrawing\s+title\b',
+    'project_number':r'\bproject\s+(?:no\b|number\b)',
+    'drawing_number':r'\bdrawing\s+(?:no\b|number\b)',
+    'revision':r'\b(?:rev|revision)\b',
+}
+
+
+def metadata_fields(question):
+    return [key for key,pattern in METADATA_PATTERNS.items() if re.search(pattern,question,re.I)]
+
+
+def requests_metadata(question):
+    return bool(re.search(r'\bproject\s+(?:name|title|no|number)\b',question,re.I)
+                or any(key!='project_title' for key in metadata_fields(question)))
+
+
 def intent(question):
     q=question.lower()
     if re.search(r'\b(height|width|diameter|dimensions?|distance between)\b',q):return 'dimension'
-    if re.search(r'\b(rev\.?|revision|drawing number|drawing title|project title)\b',q):return 'metadata'
+    if requests_metadata(q):return 'metadata'
     if re.search(r'\b(symbol|valves?|transmitters?|instrument|p&id|drawing|diagram|figure|vessel|pump|tank|pipeline)\b',q):
         if re.search(r'\b(count|how many|occurrences|appear)\b',q):return 'symbols'
         if re.search(r'\b(height|width|length|diameter|dimension|distance|measure)\b',q):return 'dimension'
@@ -19,10 +37,7 @@ def intent(question):
 
 
 def metadata_answer(data,question):
-    patterns={'drawing_number':r'drawing\s+(?:no\.?|number)',
-              'project_title':r'project(?:\s+title)?','drawing_title':r'drawing\s+title',
-              'revision':r'\b(?:rev\.?|revision)\b'}
-    requested=[key for key,pattern in patterns.items() if re.search(pattern,question,re.I)] or ['revision']
+    requested=metadata_fields(question) or ['revision']
     answers=[];regions=[];results={}
     for field in requested:
         candidates=[f for f in data['fields'] if f['key']==field]
@@ -48,7 +63,7 @@ async def prepare(docs,job,question,files,_kind=None):
         clean=question.casefold()
         for file in files:clean=clean.replace(file['original_filename'].casefold(),'')
         requested=[]
-        if re.search(r'\b(rev|revision|drawing number|drawing title|project title)\b',clean):requested.append('metadata')
+        if requests_metadata(clean):requested.append('metadata')
         if re.search(r'\b(count|how many|occurrences)\b',clean) and re.search(r'\b(symbols?|valves?|transmitters?|instruments?)\b',clean):requested.append('symbols')
         if re.search(r'\b(height|width|length|diameter|dimensions?|distance)\b',clean):requested.append('dimension')
         if re.search(r'\b(connects?|connected|trace|upstream|downstream|discharge|flow path)\b',clean):requested.append('connectivity')
@@ -71,7 +86,8 @@ async def prepare(docs,job,question,files,_kind=None):
     if not kind:return None
     named=[f for f in pdfs if f['original_filename'].casefold() in question.casefold()]
     selected=named
-    if not selected and context:
+    all_selected=bool(re.search(r'\b(all|across|each|these|drawings|pdfs)\b',question,re.I))
+    if not selected and context and not all_selected:
         selected=[f for f in pdfs if f['id'] in context['files']]
         if any(f['sha256']!=context['files'][f['id']] for f in selected):
             raise ValueError('The earlier drawing changed. Identify the current drawing and operation.')

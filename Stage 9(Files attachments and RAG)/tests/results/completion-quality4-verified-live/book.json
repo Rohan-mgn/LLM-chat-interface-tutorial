@@ -1,0 +1,3676 @@
+{
+  "complete": true,
+  "fixture_sha256": "b8267beae56b67ceb4e0f28d3bf0add3aaa4a9153bbe99d419144444ef7f5052",
+  "application": "D:\\Projects\\LLM-chat-interface-tutorial\\Stage 9(Files attachments and RAG)",
+  "main_sha256": "538a7cac61372daa5c46040921141dde5bb320d88f8ca127390baa0797fdad62",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "limitations": "Five additional development probes frozen before either evaluation run. Fixed term and cited-page checks measure acquisition and source resolution, not semantic correctness, blind human clarity, summary completeness, or all unsupported claims. One latency observation per case; no model grading.",
+  "rows": [
+    {
+      "question": "Who are the authors of Explainable AI for Practitioners?",
+      "expected": [
+        "Michael Munn",
+        "David Pitman"
+      ],
+      "passed": true,
+      "answer": "The authors are Michael Munn and David Pitman. [SOURCE_c2e7794a7cfdb1b49c6c9683]",
+      "content_match": true,
+      "required_page_groups_found": 1,
+      "required_page_groups": 1,
+      "cited_pages": [
+        3
+      ],
+      "citation_resolution": [
+        {
+          "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+          "status": 200
+        }
+      ],
+      "seconds": 3.188273499999923,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        },
+        {
+          "type": "status",
+          "message": "Document task: document qa...",
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        },
+        {
+          "type": "status",
+          "message": "Checking evidence before releasing the answer...",
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        },
+        {
+          "type": "delta",
+          "content": "The authors are Michael Munn and",
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        },
+        {
+          "type": "delta",
+          "content": " David Pitman. [SOURCE_c2e7794a7cfdb1b49c6c9683]",
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "156a63f0-2767-4050-9147-48a2244ea5c5"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 3, \"section\": \"Page 3\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_a05c9e46829d9f689d411931\", \"parent_id\": \"PARENT_cb24fcdf7aaf83bac89328ec\", \"block_index\": 2, \"start\": 0, \"end\": 1863, \"logical_group\": \"BLOCK_a05c9e46829d9f689d411931\", \"offset\": 0, \"end_offset\": 525, \"chunk_index\": 1}",
+          "ordinal": 0
+        }
+      ],
+      "tools": [],
+      "trace": {
+        "route": "DOCUMENT_QA",
+        "original_query": "Who are the authors of Explainable AI for Practitioners?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "DOCUMENT_QA",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Who are the authors of Explainable AI for Practitioners?",
+          "files": [
+            {
+              "id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "name": "Explainable-AI-for-Practitioners.pdf"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Who are the authors of Explainable AI for Practitioners?",
+          "authorized_files": [
+            "3dbd42a3bf51424881bb4831ddd12cad"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v3-request-scope",
+        "research": {
+          "version": 1,
+          "paths": [
+            {
+              "round": 1,
+              "query": "Who are the authors of Explainable AI for Practitioners?",
+              "source_ids": [
+                "SOURCE_72bea9912fd2f1a408e4ceb8",
+                "SOURCE_2031fb791cebeb40cda54a0a",
+                "SOURCE_74cbbf69472c30d01adfc9c4",
+                "SOURCE_c2e7794a7cfdb1b49c6c9683"
+              ]
+            }
+          ],
+          "coverage": {
+            "subquestions": [
+              {
+                "question": "Who are the authors of Explainable AI for Practitioners",
+                "source_ids": [
+                  "SOURCE_72bea9912fd2f1a408e4ceb8",
+                  "SOURCE_2031fb791cebeb40cda54a0a",
+                  "SOURCE_c2e7794a7cfdb1b49c6c9683"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          },
+          "stop_reason": "candidate_coverage_sufficient",
+          "round_limit": 2,
+          "supplied_coverage": {
+            "subquestions": [
+              {
+                "question": "Who are the authors of Explainable AI for Practitioners",
+                "source_ids": [
+                  "SOURCE_72bea9912fd2f1a408e4ceb8",
+                  "SOURCE_2031fb791cebeb40cda54a0a",
+                  "SOURCE_c2e7794a7cfdb1b49c6c9683"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          }
+        },
+        "field_conflicts": [],
+        "acquisition": "hybrid_retrieval",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hybrid_retrieval",
+          "documents": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "a7c5d10648deb3dfdb9a5934f6645f8b204683206b3f90a8d90ba3bcaddea9d8",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_2031fb791cebeb40cda54a0a",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "3ffe4315a9baa69c00e85763827eb9931d9ce92ac48b4c1badba79a9a1617d24",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_74cbbf69472c30d01adfc9c4",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "ec4765e4968cb85554b74e37e5ff090385d217424aadfaf24bee45a0aceff151",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "f9baadbd932c9797b8c265ed72a7baad65af2f2df765f32387daf65bdab761ac",
+              "origin": "native"
+            }
+          ]
+        },
+        "rewritten_query": "Who are the authors of Explainable AI for Practitioners?",
+        "rewrite": "not needed",
+        "embedding_config": "structured-v2:tokens350:parent-v2:hybrid-rrf60:embeddinggemma:latest:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1:title:  | text: :task: search result | query: ",
+        "rounds": 1,
+        "sources": [
+          {
+            "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.032266458495966696
+          },
+          {
+            "id": "SOURCE_2031fb791cebeb40cda54a0a",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.031754032258064516
+          },
+          {
+            "id": "SOURCE_74cbbf69472c30d01adfc9c4",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.032018442622950824
+          },
+          {
+            "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.0315136476426799
+          }
+        ],
+        "evidence_revision": {
+          "version": 1,
+          "identity": "504aae4149fb1ec7c1123dce9bb337238830bae3572a32aa78d5876274a4f962",
+          "files": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "answer_strategy": "deterministic_explicit_relationship",
+        "rerank_status": "deterministic lexical/structural ranking",
+        "ranking_features": [
+          {
+            "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+            "lexical_overlap": 1.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.032266458495966696
+          },
+          {
+            "id": "SOURCE_2031fb791cebeb40cda54a0a",
+            "lexical_overlap": 1.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.031754032258064516
+          },
+          {
+            "id": "SOURCE_23cfc019d99f643ba419ab2c",
+            "lexical_overlap": 0.75,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.032018442622950824
+          },
+          {
+            "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+            "lexical_overlap": 0.75,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0315136476426799
+          },
+          {
+            "id": "SOURCE_7ff0ae36cca2d5cda24b5093",
+            "lexical_overlap": 0.75,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03125763125763126
+          },
+          {
+            "id": "SOURCE_439809fbbe246ecd3c20d4ca",
+            "lexical_overlap": 0.75,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.029857397504456328
+          },
+          {
+            "id": "SOURCE_3c90d97b0c04f2a059684b91",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.029236022193768675
+          },
+          {
+            "id": "SOURCE_b58be5bb63bd93892b631293",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.027583600982429624
+          },
+          {
+            "id": "SOURCE_cd1037ccf3888eeb3ed30613",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025978407557354925
+          },
+          {
+            "id": "SOURCE_a5200f67fb33eb7e9ee4b22a",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025859192525859193
+          },
+          {
+            "id": "SOURCE_b3ee814b98b35c5e3816afa1",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02523809523809524
+          },
+          {
+            "id": "SOURCE_80526d0cb6faddb9012905c2",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014705882352941176
+          },
+          {
+            "id": "SOURCE_c37caa11cdb5d62b1e75435a",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_39ef159dccd6743e836af297",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_0cfa63f4c33819951cec475a",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_b45d9ad676764ba480587e57",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0136986301369863
+          },
+          {
+            "id": "SOURCE_b468831212cc41b4d5e263a9",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012987012987012988
+          },
+          {
+            "id": "SOURCE_b657b2961d6ee0234ca737bc",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025793650793650792
+          },
+          {
+            "id": "SOURCE_4a375af7d81353e0fdb963c3",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025278219395866455
+          },
+          {
+            "id": "SOURCE_82cccce1bcb08ba4d0ae56a8",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.024706420619185605
+          },
+          {
+            "id": "SOURCE_ddfb74343cad83b440289b97",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.023255813953488372
+          },
+          {
+            "id": "SOURCE_a3b1480210ca42f55f6f2abd",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_4d3f334f26e690a823c6a96a",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.01282051282051282
+          },
+          {
+            "id": "SOURCE_e43391085fb6e3ae4e32cbe7",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0125
+          },
+          {
+            "id": "SOURCE_053dffda329156644e80b52a",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_67e044ea00905dcb7fba2b0b",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_aa77cd8c79d770f953a373a1",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_df61c0dfae30bf2ddca01299",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_e491d0deef4e1cfc1281b486",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_662e1c8a78cee1b0f5a84448",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_e766952f01e06c6c1ef348eb",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_b48f62093b499300f76d944d",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014925373134328358
+          },
+          {
+            "id": "SOURCE_3a84a7c9ff9d45a8425255aa",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_fad44be137bbb9b26e8f7ff6",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_f44e174527f6f1e224745b46",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_53195ec1361a54b9d15c06a8",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0136986301369863
+          },
+          {
+            "id": "SOURCE_36517837d9131252795718ee",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_ca90aea5962330ca1d56ea48",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012987012987012988
+          },
+          {
+            "id": "SOURCE_5dec3263cfab95115428f8aa",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0125
+          },
+          {
+            "id": "SOURCE_4188cd2e9633c3cef1960b44",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_09cba5206dfa29644d0e9f27",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_376769bddb368db9e221717b",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_64ea3c7fede86674fb2256bf",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_c48244b16690d93b0a1a1646",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          }
+        ],
+        "mode": "STANDARD",
+        "evidence_assessment": {
+          "answerable": true,
+          "reason": "supported candidates",
+          "policy": "evidence-v2"
+        },
+        "reranking_skipped": false,
+        "vector_cache": {
+          "bytes": 985038,
+          "hits": 0,
+          "misses": 1
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Who are the authors of Explainable AI for Practitioners?",
+            "subquestions": [
+              "Who are the authors of Explainable AI for Practitioners"
+            ],
+            "scope": [
+              "3dbd42a3bf51424881bb4831ddd12cad"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 2,
+                "section": "Page 2",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_1c25280e6f46afcf2fb3b387",
+                "parent_id": "PARENT_d36cdd41fd2ed684f3d47cf5",
+                "block_index": 1,
+                "start": 0,
+                "end": 328,
+                "logical_group": "BLOCK_1c25280e6f46afcf2fb3b387",
+                "offset": 0,
+                "end_offset": 328,
+                "chunk_index": 0
+              },
+              "text_sha256": "a7c5d10648deb3dfdb9a5934f6645f8b204683206b3f90a8d90ba3bcaddea9d8"
+            },
+            {
+              "id": "SOURCE_2031fb791cebeb40cda54a0a",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 3,
+                "section": "Page 3",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_a05c9e46829d9f689d411931",
+                "parent_id": "PARENT_cb24fcdf7aaf83bac89328ec",
+                "block_index": 2,
+                "start": 0,
+                "end": 1863,
+                "logical_group": "BLOCK_a05c9e46829d9f689d411931",
+                "offset": 910,
+                "end_offset": 1435,
+                "chunk_index": 3
+              },
+              "text_sha256": "3ffe4315a9baa69c00e85763827eb9931d9ce92ac48b4c1badba79a9a1617d24"
+            },
+            {
+              "id": "SOURCE_74cbbf69472c30d01adfc9c4",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 74,
+                "section": "Page 74",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_74cbbf69472c30d01adfc9c4",
+                "parent_id": "PARENT_b8cf3573b89e1bb60c71ede5",
+                "block_index": 73,
+                "start": 0,
+                "end": 752,
+                "logical_group": "BLOCK_74cbbf69472c30d01adfc9c4"
+              },
+              "text_sha256": "ec4765e4968cb85554b74e37e5ff090385d217424aadfaf24bee45a0aceff151"
+            },
+            {
+              "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 3,
+                "section": "Page 3",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_a05c9e46829d9f689d411931",
+                "parent_id": "PARENT_cb24fcdf7aaf83bac89328ec",
+                "block_index": 2,
+                "start": 0,
+                "end": 1863,
+                "logical_group": "BLOCK_a05c9e46829d9f689d411931",
+                "offset": 0,
+                "end_offset": 525,
+                "chunk_index": 1
+              },
+              "text_sha256": "f9baadbd932c9797b8c265ed72a7baad65af2f2df765f32387daf65bdab761ac"
+            }
+          ],
+          "coverage": null,
+          "prior_answer_is_evidence": false
+        },
+        "answer_coverage_reconciliation": {
+          "version": 1,
+          "method": "explicit_single_fact_relationship",
+          "source_ids": [
+            "SOURCE_c2e7794a7cfdb1b49c6c9683"
+          ],
+          "acquisition_coverage_is_heuristic": true
+        },
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "The authors are Michael Munn and David Pitman.",
+              "source_ids": [
+                "SOURCE_c2e7794a7cfdb1b49c6c9683"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "explicit_relationship",
+              "evidence": [
+                {
+                  "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+                  "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+                  "location": {
+                    "page": 3,
+                    "section": "Page 3",
+                    "type": "page_text",
+                    "origin": "native",
+                    "id": "BLOCK_a05c9e46829d9f689d411931",
+                    "parent_id": "PARENT_cb24fcdf7aaf83bac89328ec",
+                    "block_index": 2,
+                    "start": 0,
+                    "end": 1863,
+                    "logical_group": "BLOCK_a05c9e46829d9f689d411931",
+                    "offset": 0,
+                    "end_offset": 525,
+                    "chunk_index": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "rejected": [],
+          "fallback": false,
+          "abstained": false,
+          "recovery_limited_by_abstention": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "6c4f71cae33c7c11adeec0679ec00f1127fd95a578c366f3253249c1ff8e4000",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "generation_ms": 1403.8,
+        "estimated_input_tokens": 1718,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "metadata": 2,
+          "embedding": 1
+        },
+        "model_call_count": 1,
+        "timings_ms": {
+          "history_compression": 0.01,
+          "query_rewrite": 0.01,
+          "lexical_search": 2.67,
+          "embedding": 35.85,
+          "dense_search": 46.61,
+          "reranking": 2.36,
+          "document_preparation": 829.43,
+          "answer_generation": 29.11,
+          "answer_verification": 11.82
+        },
+        "total_ms": 1404.15,
+        "time_to_first_token_ms": 1187.21,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "What is the first early-release date stated in the book?",
+      "expected": [],
+      "passed": true,
+      "answer": "First Release: 2022-07-20. [SOURCE_36517837d9131252795718ee]",
+      "content_match": true,
+      "required_page_groups_found": 1,
+      "required_page_groups": 1,
+      "cited_pages": [
+        3
+      ],
+      "citation_resolution": [
+        {
+          "id": "SOURCE_36517837d9131252795718ee",
+          "status": 200
+        }
+      ],
+      "seconds": 2.872025199998461,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 3,
+          "assistant_message_id": 4,
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        },
+        {
+          "type": "status",
+          "message": "Document task: document qa...",
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        },
+        {
+          "type": "status",
+          "message": "Checking evidence before releasing the answer...",
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        },
+        {
+          "type": "delta",
+          "content": "First Release: 2022-07-20. [SOUR",
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        },
+        {
+          "type": "delta",
+          "content": "CE_36517837d9131252795718ee]",
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "c6ba6b13-f62f-4da0-a65a-5e222191e766"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SOURCE_36517837d9131252795718ee",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 3, \"section\": \"Page 3\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_a05c9e46829d9f689d411931\", \"parent_id\": \"PARENT_cb24fcdf7aaf83bac89328ec\", \"block_index\": 2, \"start\": 0, \"end\": 1863, \"logical_group\": \"BLOCK_a05c9e46829d9f689d411931\", \"offset\": 455, \"end_offset\": 980, \"chunk_index\": 2}",
+          "ordinal": 0
+        }
+      ],
+      "tools": [],
+      "trace": {
+        "route": "DOCUMENT_QA",
+        "original_query": "What is the first early-release date stated in the book?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "DOCUMENT_QA",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the first early-release date stated in the book?",
+          "files": [
+            {
+              "id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "name": "Explainable-AI-for-Practitioners.pdf"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "What is the first early-release date stated in the book?",
+          "authorized_files": [
+            "3dbd42a3bf51424881bb4831ddd12cad"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v3-request-scope",
+        "research": {
+          "version": 1,
+          "paths": [
+            {
+              "round": 1,
+              "query": "What is the first early-release date stated in the book?",
+              "source_ids": [
+                "SOURCE_8b5d46df5c2f90554c532fc5"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "What is the first early release date stated in the book",
+              "files": [
+                "3dbd42a3bf51424881bb4831ddd12cad"
+              ],
+              "source_ids": [
+                "SOURCE_8b5d46df5c2f90554c532fc5",
+                "SOURCE_36517837d9131252795718ee",
+                "SOURCE_72bea9912fd2f1a408e4ceb8",
+                "SOURCE_aa77cd8c79d770f953a373a1"
+              ]
+            }
+          ],
+          "coverage": {
+            "subquestions": [
+              {
+                "question": "What is the first early-release date stated in the book",
+                "source_ids": [],
+                "status": "unanswered",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": false,
+            "subquestion_budget": 4,
+            "partial": true,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          },
+          "stop_reason": "round_limit",
+          "round_limit": 2,
+          "supplied_coverage": {
+            "subquestions": [
+              {
+                "question": "What is the first early-release date stated in the book",
+                "source_ids": [],
+                "status": "unanswered",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": false,
+            "subquestion_budget": 4,
+            "partial": true,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          }
+        },
+        "field_conflicts": [],
+        "acquisition": "hybrid_retrieval",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hybrid_retrieval",
+          "documents": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "af24723fe9cf7399597db1280a329695b5f7e3e939062d216a662daa9ff394ac",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_36517837d9131252795718ee",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "f1e2b8b02df9c50b9e5cc80ece4b115834e58177ec3a19fd9f224513e7d88603",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "a7c5d10648deb3dfdb9a5934f6645f8b204683206b3f90a8d90ba3bcaddea9d8",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_aa77cd8c79d770f953a373a1",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "0627baf0149665dffa16c615cac91216ee94a2ffc6a84058feb91e621fedd7f2",
+              "origin": "native"
+            }
+          ]
+        },
+        "rewritten_query": "What is the first early-release date stated in the book?",
+        "rewrite": "not needed",
+        "embedding_config": "structured-v2:tokens350:parent-v2:hybrid-rrf60:embeddinggemma:latest:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1:title:  | text: :task: search result | query: ",
+        "rounds": 2,
+        "sources": [
+          {
+            "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "SOURCE_36517837d9131252795718ee",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03149801587301587
+          },
+          {
+            "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03149801587301587
+          },
+          {
+            "id": "SOURCE_aa77cd8c79d770f953a373a1",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03225806451612903
+          }
+        ],
+        "evidence_revision": {
+          "version": 1,
+          "identity": "db1480942f6803378403f5179c69630c915101654316d246236991dbdeec8808",
+          "files": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "answer_strategy": "deterministic_explicit_relationship",
+        "rerank_status": "deterministic lexical/structural ranking",
+        "ranking_features": [
+          {
+            "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03278688524590164
+          },
+          {
+            "id": "SOURCE_aa77cd8c79d770f953a373a1",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03225806451612903
+          },
+          {
+            "id": "SOURCE_36517837d9131252795718ee",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03149801587301587
+          },
+          {
+            "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03149801587301587
+          },
+          {
+            "id": "SOURCE_b657b2961d6ee0234ca737bc",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.029418126757516764
+          },
+          {
+            "id": "SOURCE_0cfa63f4c33819951cec475a",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02813852813852814
+          },
+          {
+            "id": "SOURCE_6b7a71da764f21e207a39fdf",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0266900790166813
+          },
+          {
+            "id": "SOURCE_cff40bd2abee9c96330cd189",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015384615384615385
+          },
+          {
+            "id": "SOURCE_a3b1480210ca42f55f6f2abd",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014705882352941176
+          },
+          {
+            "id": "SOURCE_2031fb791cebeb40cda54a0a",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02967032967032967
+          },
+          {
+            "id": "SOURCE_da1f5699f1645881c3d91bd2",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.027984344422700584
+          },
+          {
+            "id": "SOURCE_3c900998b7a25554f9e84a7f",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02638888888888889
+          },
+          {
+            "id": "SOURCE_52fd827bf660ae11ad044ddd",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02594183740912095
+          },
+          {
+            "id": "SOURCE_6ae68a1659d546f8a3d5a311",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.024877149877149878
+          },
+          {
+            "id": "SOURCE_2e49f4416b658ed49bdf4d36",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_dad25ecdb0dc63470a9e2d9e",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_c2e7794a7cfdb1b49c6c9683",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0136986301369863
+          },
+          {
+            "id": "SOURCE_ca5a7236f9e64fa6709752a8",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013513513513513514
+          },
+          {
+            "id": "SOURCE_c94db77af2b3cd847d9d21cd",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_b1c9746dc447882a69ef87a3",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012987012987012988
+          },
+          {
+            "id": "SOURCE_e0fbc30aae13e6146177924d",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.01282051282051282
+          },
+          {
+            "id": "SOURCE_5d46f9467a79184b54a4a0e1",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_df663aa32b734b39c7e2eaab",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_67e044ea00905dcb7fba2b0b",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_5b7521897bce05c260bf6e19",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_ca90aea5962330ca1d56ea48",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_1006d7d0b171efe7fd2550e4",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011904761904761904
+          },
+          {
+            "id": "SOURCE_be830ca2437f4fd4f3f2ecec",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_3f7771904c7696d78160cb73",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_6d26a714c2970070d2720169",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_b495c89a8606f39b2360fd40",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_cd1037ccf3888eeb3ed30613",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_a819a6f52914256f6fec5081",
+            "lexical_overlap": 0.16666666666666666,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_5dec3263cfab95115428f8aa",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015151515151515152
+          },
+          {
+            "id": "SOURCE_82cccce1bcb08ba4d0ae56a8",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_6f123a8d0306146ba2d3f002",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_74e03aedecc100e7b4eadcee",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_ba3a796a836e21c008a8e041",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_559bc4393eb29e5e67446053",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_30b0e85a58932f2ab5c5bcaa",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.01282051282051282
+          },
+          {
+            "id": "SOURCE_4c6498730840639da3e12fa9",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0125
+          },
+          {
+            "id": "SOURCE_73b8ec514bb2242e00ccc1b6",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_c073f2cd761ca24251e1626d",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_c03ff1d2afc3e71118563dab",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_b855fd760b49049f95b9e1ea",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011904761904761904
+          },
+          {
+            "id": "SOURCE_cc5062103506aa7f259985cc",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_2f07d0810640b13e58233f52",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_5e1e22aac89b4d22389f0b78",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          }
+        ],
+        "mode": "DEEP",
+        "evidence_assessment": {
+          "answerable": true,
+          "reason": "supported candidates",
+          "policy": "evidence-v2"
+        },
+        "reranking_skipped": false,
+        "vector_cache": {
+          "bytes": 985038,
+          "hits": 2,
+          "misses": 1
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "What is the first early-release date stated in the book?",
+            "subquestions": [
+              "What is the first early-release date stated in the book"
+            ],
+            "scope": [
+              "3dbd42a3bf51424881bb4831ddd12cad"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 5,
+                "section": "Page 5",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_9470a5392927c333f48390be",
+                "parent_id": "PARENT_7d26eec17fa3aee76d4d3924",
+                "block_index": 4,
+                "start": 0,
+                "end": 2915,
+                "logical_group": "BLOCK_9470a5392927c333f48390be",
+                "offset": 0,
+                "end_offset": 525,
+                "chunk_index": 6
+              },
+              "text_sha256": "af24723fe9cf7399597db1280a329695b5f7e3e939062d216a662daa9ff394ac"
+            },
+            {
+              "id": "SOURCE_36517837d9131252795718ee",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 3,
+                "section": "Page 3",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_a05c9e46829d9f689d411931",
+                "parent_id": "PARENT_cb24fcdf7aaf83bac89328ec",
+                "block_index": 2,
+                "start": 0,
+                "end": 1863,
+                "logical_group": "BLOCK_a05c9e46829d9f689d411931",
+                "offset": 455,
+                "end_offset": 980,
+                "chunk_index": 2
+              },
+              "text_sha256": "f1e2b8b02df9c50b9e5cc80ece4b115834e58177ec3a19fd9f224513e7d88603"
+            },
+            {
+              "id": "SOURCE_72bea9912fd2f1a408e4ceb8",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 2,
+                "section": "Page 2",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_1c25280e6f46afcf2fb3b387",
+                "parent_id": "PARENT_d36cdd41fd2ed684f3d47cf5",
+                "block_index": 1,
+                "start": 0,
+                "end": 328,
+                "logical_group": "BLOCK_1c25280e6f46afcf2fb3b387",
+                "offset": 0,
+                "end_offset": 328,
+                "chunk_index": 0
+              },
+              "text_sha256": "a7c5d10648deb3dfdb9a5934f6645f8b204683206b3f90a8d90ba3bcaddea9d8"
+            },
+            {
+              "id": "SOURCE_aa77cd8c79d770f953a373a1",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 24,
+                "section": "Page 24",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_e799cae1fedfe5e42a922269",
+                "parent_id": "PARENT_b45674ec4fa13f5a71728e70",
+                "block_index": 23,
+                "start": 0,
+                "end": 2900,
+                "logical_group": "BLOCK_e799cae1fedfe5e42a922269",
+                "offset": 0,
+                "end_offset": 525,
+                "chunk_index": 123
+              },
+              "text_sha256": "0627baf0149665dffa16c615cac91216ee94a2ffc6a84058feb91e621fedd7f2"
+            }
+          ],
+          "coverage": null,
+          "prior_answer_is_evidence": false
+        },
+        "answer_coverage_reconciliation": {
+          "version": 1,
+          "method": "explicit_single_fact_relationship",
+          "source_ids": [
+            "SOURCE_36517837d9131252795718ee"
+          ],
+          "acquisition_coverage_is_heuristic": true
+        },
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "First Release: 2022-07-20.",
+              "source_ids": [
+                "SOURCE_36517837d9131252795718ee"
+              ],
+              "status": "supported",
+              "support": "explicit",
+              "method": "explicit_relationship",
+              "evidence": [
+                {
+                  "id": "SOURCE_36517837d9131252795718ee",
+                  "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+                  "location": {
+                    "page": 3,
+                    "section": "Page 3",
+                    "type": "page_text",
+                    "origin": "native",
+                    "id": "BLOCK_a05c9e46829d9f689d411931",
+                    "parent_id": "PARENT_cb24fcdf7aaf83bac89328ec",
+                    "block_index": 2,
+                    "start": 0,
+                    "end": 1863,
+                    "logical_group": "BLOCK_a05c9e46829d9f689d411931",
+                    "offset": 455,
+                    "end_offset": 980,
+                    "chunk_index": 2
+                  }
+                }
+              ]
+            }
+          ],
+          "rejected": [],
+          "fallback": false,
+          "abstained": false,
+          "recovery_limited_by_abstention": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "d96fa4412b196e918a2f36440ad4847c4be36637e707bcfa1f0b80d4eb848373",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "generation_ms": 1938.4,
+        "estimated_input_tokens": 1582,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "metadata": 3,
+          "embedding": 2
+        },
+        "model_call_count": 2,
+        "timings_ms": {
+          "history_compression": 0.01,
+          "query_rewrite": 0.0,
+          "lexical_search": 5.17,
+          "embedding": 29.33,
+          "dense_search": 50.82,
+          "reranking": 4.37,
+          "document_preparation": 1289.89,
+          "answer_generation": 0.24,
+          "answer_verification": 5.45
+        },
+        "total_ms": 1938.66,
+        "time_to_first_token_ms": 1703.05,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+      "expected": [
+        "intrinsic",
+        "prediction"
+      ],
+      "passed": true,
+      "answer": "However, you may notice that some libraries are set up to provide an explanation with the prediction- this does not necessarily mean the explanation is intrinsic, as it may be that the service first generates the prediction, then the explanation, before returning both together. [SOURCE_6b7a71da764f21e207a39fdf]\n\nMost of the techniques we discuss in this book are post-hoc explanations because they are more portable and can be decoupled from the model itself. [SOURCE_6b7a71da764f21e207a39fdf]\n\nBy contrast, generating intrinsic explanations often requires modifications to the model itself or using an interpretable model. [SOURCE_6b7a71da764f21e207a39fdf]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "content_match": true,
+      "required_page_groups_found": 1,
+      "required_page_groups": 1,
+      "cited_pages": [
+        10
+      ],
+      "citation_resolution": [
+        {
+          "id": "SOURCE_6b7a71da764f21e207a39fdf",
+          "status": 200
+        }
+      ],
+      "seconds": 6.087946800002101,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 5,
+          "assistant_message_id": 6,
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "status",
+          "message": "Document task: document qa...",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "status",
+          "message": "Checking evidence before releasing the answer...",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "delta",
+          "content": "However, you may notice that som",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "delta",
+          "content": "e libraries are set up to provide an explanation with the prediction- this does not necessarily mean the explanation is intrinsic, as it may be that the service first generates the prediction, then the explanation, before returning both together. [SOURCE_6",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "delta",
+          "content": "b7a71da764f21e207a39fdf]\n\nMost of the techniques we discuss in this book are post-hoc explanations because they are more portable and can be decoupled from the model itself. [SOURCE_6b7a71da764f21e207a39fdf]\n\nBy contrast, generating intrinsic explanations ",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "delta",
+          "content": "often requires modifications to the model itself or using an interpretable model. [SOURCE_6b7a71da764f21e207a39fdf]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "9f710aa8-1187-43c5-a11c-43a10883c65c"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SOURCE_6b7a71da764f21e207a39fdf",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 10, \"section\": \"Page 10\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_8d6e9dc4b356c3c7a118dd1f\", \"parent_id\": \"PARENT_34b6e3264205f0e1d3ae6779\", \"block_index\": 9, \"start\": 0, \"end\": 3509, \"logical_group\": \"BLOCK_8d6e9dc4b356c3c7a118dd1f\", \"offset\": 455, \"end_offset\": 1155, \"chunk_index\": 42}",
+          "ordinal": 0
+        }
+      ],
+      "tools": [],
+      "trace": {
+        "route": "DOCUMENT_QA",
+        "original_query": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "DOCUMENT_QA",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+          "files": [
+            {
+              "id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "name": "Explainable-AI-for-Practitioners.pdf"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+          "authorized_files": [
+            "3dbd42a3bf51424881bb4831ddd12cad"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v3-request-scope",
+        "research": {
+          "version": 1,
+          "paths": [
+            {
+              "round": 1,
+              "query": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+              "source_ids": [
+                "SOURCE_6b7a71da764f21e207a39fdf",
+                "SOURCE_b9b727669481bc18ee25603f"
+              ]
+            }
+          ],
+          "coverage": {
+            "subquestions": [
+              {
+                "question": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic",
+                "source_ids": [
+                  "SOURCE_6b7a71da764f21e207a39fdf",
+                  "SOURCE_b9b727669481bc18ee25603f"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          },
+          "stop_reason": "candidate_coverage_sufficient",
+          "round_limit": 2,
+          "supplied_coverage": {
+            "subquestions": [
+              {
+                "question": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic",
+                "source_ids": [
+                  "SOURCE_6b7a71da764f21e207a39fdf",
+                  "SOURCE_b9b727669481bc18ee25603f"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          }
+        },
+        "field_conflicts": [],
+        "acquisition": "hybrid_retrieval",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hybrid_retrieval",
+          "documents": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_6b7a71da764f21e207a39fdf",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "50acf67928df89f59a97bb542e34b10e57fc351c0eaddd08e0aed7a3dc26f79a",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_b9b727669481bc18ee25603f",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "bf9bf661bac42b06dbde18d08c95869aebc88ad10ee5c71db48c9d7fb8256af3",
+              "origin": "native"
+            }
+          ]
+        },
+        "rewritten_query": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+        "rewrite": "not needed",
+        "embedding_config": "structured-v2:tokens350:parent-v2:hybrid-rrf60:embeddinggemma:latest:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1:title:  | text: :task: search result | query: ",
+        "rounds": 1,
+        "sources": [
+          {
+            "id": "SOURCE_6b7a71da764f21e207a39fdf",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "SOURCE_b9b727669481bc18ee25603f",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.029827662395050816
+          }
+        ],
+        "evidence_revision": {
+          "version": 1,
+          "identity": "04ec8d5a8981641f75bf9b1af90093961f9952bff9071ffcfa474a5e86963d67",
+          "files": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "rerank_status": "deterministic lexical/structural ranking",
+        "ranking_features": [
+          {
+            "id": "SOURCE_6b7a71da764f21e207a39fdf",
+            "lexical_overlap": 0.875,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03278688524590164
+          },
+          {
+            "id": "SOURCE_b9b727669481bc18ee25603f",
+            "lexical_overlap": 0.5,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.029827662395050816
+          },
+          {
+            "id": "SOURCE_a8a2f3c3a8695f66a795f179",
+            "lexical_overlap": 0.375,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03149801587301587
+          },
+          {
+            "id": "SOURCE_a3b1480210ca42f55f6f2abd",
+            "lexical_overlap": 0.375,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02728937728937729
+          },
+          {
+            "id": "SOURCE_ad5c2fb01e19adbed4979028",
+            "lexical_overlap": 0.375,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015151515151515152
+          },
+          {
+            "id": "SOURCE_09cba5206dfa29644d0e9f27",
+            "lexical_overlap": 0.375,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014705882352941176
+          },
+          {
+            "id": "SOURCE_39ef159dccd6743e836af297",
+            "lexical_overlap": 0.375,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_52fd827bf660ae11ad044ddd",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025035205758097326
+          },
+          {
+            "id": "SOURCE_3c90d97b0c04f2a059684b91",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.025
+          },
+          {
+            "id": "SOURCE_61322ff1eb38e62dd6e7de08",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.024099883855981417
+          },
+          {
+            "id": "SOURCE_2b3be09468acf75a5d89ad02",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.016129032258064516
+          },
+          {
+            "id": "SOURCE_30b0e85a58932f2ab5c5bcaa",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015873015873015872
+          },
+          {
+            "id": "SOURCE_b063421ecf45296455e76865",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015625
+          },
+          {
+            "id": "SOURCE_b3ee814b98b35c5e3816afa1",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015384615384615385
+          },
+          {
+            "id": "SOURCE_db85d55df2cf14f47ec9ccb6",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015151515151515152
+          },
+          {
+            "id": "SOURCE_0ffc8502bbc48f25df46e3cd",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014925373134328358
+          },
+          {
+            "id": "SOURCE_439809fbbe246ecd3c20d4ca",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014925373134328358
+          },
+          {
+            "id": "SOURCE_a5200f67fb33eb7e9ee4b22a",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014705882352941176
+          },
+          {
+            "id": "SOURCE_5e1e22aac89b4d22389f0b78",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_fa68647fa9aff60af4239020",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_b3dcabccd64005786fa73db0",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_65b368740256fe2ac9861724",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_73b8ec514bb2242e00ccc1b6",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_e39ce139fa7bfa8e34740ee1",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0136986301369863
+          },
+          {
+            "id": "SOURCE_cd1037ccf3888eeb3ed30613",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_b58be5bb63bd93892b631293",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_ca90aea5962330ca1d56ea48",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_49737d1ff092fcb1a90e1621",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_3f7771904c7696d78160cb73",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_666b0c1de40aca3b4d8edad2",
+            "lexical_overlap": 0.25,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_6c0ab2489dd035d91b987d82",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_a73e85c274a4f90e3a505ef5",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_4cdce3e66d2e7b9e79f62f37",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013513513513513514
+          },
+          {
+            "id": "SOURCE_af9d4c737d0500927a48ac90",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013513513513513514
+          },
+          {
+            "id": "SOURCE_2176b28b206c24c567f6b7ca",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_a085bb649521ff502783bd7f",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012987012987012988
+          },
+          {
+            "id": "SOURCE_b28f152254657d94adb2da84",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.01282051282051282
+          },
+          {
+            "id": "SOURCE_be830ca2437f4fd4f3f2ecec",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.01282051282051282
+          },
+          {
+            "id": "SOURCE_c269b56e626c8d2d7019c4e8",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_8b5d46df5c2f90554c532fc5",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_aa77cd8c79d770f953a373a1",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_6f123a8d0306146ba2d3f002",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_2e49f4416b658ed49bdf4d36",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_2f07d0810640b13e58233f52",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_e43391085fb6e3ae4e32cbe7",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_6eac77269d831d745ace8519",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_da1f5699f1645881c3d91bd2",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_defb81fea20b1a554d036ea2",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_cff40bd2abee9c96330cd189",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_d9ebf3bfb8da207ba9dff05e",
+            "lexical_overlap": 0.125,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_5e2bd5af8aa29e5e83d4252f",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_e4d4de702f35b6eb81735f6a",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_68814fd68c37611c170aca41",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          }
+        ],
+        "mode": "STANDARD",
+        "evidence_assessment": {
+          "answerable": true,
+          "reason": "supported candidates",
+          "policy": "evidence-v2"
+        },
+        "reranking_skipped": false,
+        "vector_cache": {
+          "bytes": 985038,
+          "hits": 3,
+          "misses": 1
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic?",
+            "subquestions": [
+              "According to the book, does receiving a prediction and explanation together necessarily mean the explanation is intrinsic"
+            ],
+            "scope": [
+              "3dbd42a3bf51424881bb4831ddd12cad"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_6b7a71da764f21e207a39fdf",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 10,
+                "section": "Page 10",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "parent_id": "PARENT_34b6e3264205f0e1d3ae6779",
+                "block_index": 9,
+                "start": 0,
+                "end": 3509,
+                "logical_group": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "offset": 455,
+                "end_offset": 1155,
+                "chunk_index": 42
+              },
+              "text_sha256": "50acf67928df89f59a97bb542e34b10e57fc351c0eaddd08e0aed7a3dc26f79a"
+            },
+            {
+              "id": "SOURCE_b9b727669481bc18ee25603f",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 10,
+                "section": "Page 10",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "parent_id": "PARENT_34b6e3264205f0e1d3ae6779",
+                "block_index": 9,
+                "start": 0,
+                "end": 3509,
+                "logical_group": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "offset": 1995,
+                "end_offset": 2695,
+                "chunk_index": 45
+              },
+              "text_sha256": "bf9bf661bac42b06dbde18d08c95869aebc88ad10ee5c71db48c9d7fb8256af3"
+            }
+          ],
+          "coverage": null,
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "However, you may notice that some libraries are set up to provide an explanation with the prediction- this does not necessarily mean the explanation is intrinsic, as it may be that the service first generates the prediction, then the explanation, before returning both together.",
+              "source_ids": [
+                "SOURCE_6b7a71da764f21e207a39fdf"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Most of the techniques we discuss in this book are post-hoc explanations because they are more portable and can be decoupled from the model itself.",
+              "source_ids": [
+                "SOURCE_6b7a71da764f21e207a39fdf"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "By contrast, generating intrinsic explanations often requires modifications to the model itself or using an interpretable model.",
+              "source_ids": [
+                "SOURCE_6b7a71da764f21e207a39fdf"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "According to the book,",
+              "source_ids": [
+                "SOURCE_6b7a71da764f21e207a39fdf"
+              ],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": ", receiving a prediction and explanation together does not necessarily mean the explanation is intrinsic.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "The text states that \"it may be that the service first generates the prediction, then the explanation, before returning both together.\" This suggests that the explanation may be post-hoc, meaning it is generated after the prediction, rather than being an intrinsic part of the model's decision-making process.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": true,
+          "abstained": false,
+          "recovery_limited_by_abstention": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "88718c7e37bac3b60ac6a1fef601b857abb6cb92163881047db1b23661a785ef",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "generation_ms": 5170.5,
+        "estimated_input_tokens": 1131,
+        "model_token_usage": [
+          {
+            "purpose": "routing",
+            "prompt_eval_count": 143,
+            "eval_count": 65,
+            "prompt_eval_duration": 278098000,
+            "eval_duration": 1199508000
+          },
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 1273,
+            "eval_count": 83,
+            "prompt_eval_duration": 229242000,
+            "eval_duration": 1043865000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "routing": 1,
+          "metadata": 2,
+          "embedding": 1,
+          "generation": 1
+        },
+        "model_call_count": 3,
+        "timings_ms": {
+          "model_queue": 0.02,
+          "model_inference": 3233.3,
+          "routing": 2047.8,
+          "history_compression": 0.01,
+          "query_rewrite": 0.0,
+          "lexical_search": 3.72,
+          "embedding": 15.64,
+          "dense_search": 26.66,
+          "reranking": 3.18,
+          "document_preparation": 2692.9,
+          "answer_generation": 1350.05,
+          "answer_verification": 7.38
+        },
+        "total_ms": 5170.88,
+        "time_to_first_token_ms": 4395.54,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+      "expected": [
+        "local",
+        "cohort",
+        "global",
+        "novel"
+      ],
+      "passed": true,
+      "answer": "A local explanation seeks to provide context and understanding for a single prediction. [SOURCE_49737d1ff092fcb1a90e1621]\n\nA global explanation provides information about the overall behavior of the model across all predictions. [SOURCE_49737d1ff092fcb1a90e1621]\n\nCohort explanations lie in between, providing an understanding for a subset of predictions made by the model. [SOURCE_49737d1ff092fcb1a90e1621]\n\nOnce a model is deployed and is exposed to novel data not seen during training, it is possible that during inference local explanations can differ from or even directly contradict global explanations. [SOURCE_4e8df26218625dcc4766f6b6]\n\nLocal, Cohort, and Global Explanations Explanations themselves can cover a wide variety of topics, but one of the most fundamental is whether the explanation is local, cohort, or global with respect to the range of predictions the explanation covers. [SOURCE_49737d1ff092fcb1a90e1621]\n\nExplainable methods for cohorts are usually the same techniques as what is used to calculate global explanations, just applied to a smaller set of data. [SOURCE_b468831212cc41b4d5e263a9]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+      "content_match": true,
+      "required_page_groups_found": 2,
+      "required_page_groups": 2,
+      "cited_pages": [
+        10,
+        11
+      ],
+      "citation_resolution": [
+        {
+          "id": "SOURCE_49737d1ff092fcb1a90e1621",
+          "status": 200
+        },
+        {
+          "id": "SOURCE_4e8df26218625dcc4766f6b6",
+          "status": 200
+        },
+        {
+          "id": "SOURCE_b468831212cc41b4d5e263a9",
+          "status": 200
+        }
+      ],
+      "seconds": 9.160773499999777,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 7,
+          "assistant_message_id": 8,
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "status",
+          "message": "Document task: document qa...",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "status",
+          "message": "Checking evidence before releasing the answer...",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": "A local explanation seeks to pro",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": "vide context and understanding for a single prediction. [SOURCE_49737d1ff092fcb1a90e1621]\n\nA global explanation provides information about the overall behavior of the model across all predictions. [SOURCE_49737d1ff092fcb1a90e1621]\n\nCohort explanations lie ",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": "in between, providing an understanding for a subset of predictions made by the model. [SOURCE_49737d1ff092fcb1a90e1621]\n\nOnce a model is deployed and is exposed to novel data not seen during training, it is possible that during inference local explanations",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": " can differ from or even directly contradict global explanations. [SOURCE_4e8df26218625dcc4766f6b6]\n\nLocal, Cohort, and Global Explanations Explanations themselves can cover a wide variety of topics, but one of the most fundamental is whether the explanati",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": "on is local, cohort, or global with respect to the range of predictions the explanation covers. [SOURCE_49737d1ff092fcb1a90e1621]\n\nExplainable methods for cohorts are usually the same techniques as what is used to calculate global explanations, just applie",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "delta",
+          "content": "d to a smaller set of data. [SOURCE_b468831212cc41b4d5e263a9]\n\nI couldn't verify the remaining drafted claims against the selected sources.",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "32a34181-8feb-413a-b647-ab0404583620"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SOURCE_49737d1ff092fcb1a90e1621",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 10, \"section\": \"Page 10\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_8d6e9dc4b356c3c7a118dd1f\", \"parent_id\": \"PARENT_34b6e3264205f0e1d3ae6779\", \"block_index\": 9, \"start\": 0, \"end\": 3509, \"logical_group\": \"BLOCK_8d6e9dc4b356c3c7a118dd1f\", \"offset\": 2625, \"end_offset\": 3325, \"chunk_index\": 46}",
+          "ordinal": 0
+        },
+        {
+          "id": "SOURCE_4e8df26218625dcc4766f6b6",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 11, \"section\": \"Page 11\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_5dfcb69601b548ecd3a8e0a9\", \"parent_id\": \"PARENT_8a90cdccd775685864c70c5d\", \"block_index\": 10, \"start\": 0, \"end\": 3560, \"logical_group\": \"BLOCK_5dfcb69601b548ecd3a8e0a9\", \"offset\": 910, \"end_offset\": 1435, \"chunk_index\": 50}",
+          "ordinal": 1
+        },
+        {
+          "id": "SOURCE_b468831212cc41b4d5e263a9",
+          "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+          "original_filename": "Explainable-AI-for-Practitioners.pdf",
+          "metadata": "{\"page\": 11, \"section\": \"Page 11\", \"type\": \"page_text\", \"origin\": \"native\", \"id\": \"BLOCK_5dfcb69601b548ecd3a8e0a9\", \"parent_id\": \"PARENT_8a90cdccd775685864c70c5d\", \"block_index\": 10, \"start\": 0, \"end\": 3560, \"logical_group\": \"BLOCK_5dfcb69601b548ecd3a8e0a9\", \"offset\": 1365, \"end_offset\": 2065, \"chunk_index\": 51}",
+          "ordinal": 2
+        }
+      ],
+      "tools": [],
+      "trace": {
+        "route": "DOCUMENT_QA",
+        "original_query": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "DOCUMENT_QA",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+          "files": [
+            {
+              "id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "name": "Explainable-AI-for-Practitioners.pdf"
+            }
+          ],
+          "tools": []
+        },
+        "task_state": {
+          "version": 1,
+          "objective": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+          "authorized_files": [
+            "3dbd42a3bf51424881bb4831ddd12cad"
+          ],
+          "required_scope": "selected documents",
+          "audience_and_format": "Follow the requirements in the original objective.",
+          "unresolved": [],
+          "limits": {
+            "planning_steps": 4,
+            "tools": 8,
+            "retrieval_rounds": 2
+          }
+        },
+        "answer_prompt_version": "attachment-answer-v3-request-scope",
+        "research": {
+          "version": 1,
+          "paths": [
+            {
+              "round": 1,
+              "query": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+              "source_ids": [
+                "SOURCE_4e8df26218625dcc4766f6b6",
+                "SOURCE_49737d1ff092fcb1a90e1621",
+                "SOURCE_b468831212cc41b4d5e263a9"
+              ]
+            }
+          ],
+          "coverage": {
+            "subquestions": [
+              {
+                "question": "Contrast local, cohort and global explanations",
+                "source_ids": [
+                  "SOURCE_4e8df26218625dcc4766f6b6",
+                  "SOURCE_49737d1ff092fcb1a90e1621",
+                  "SOURCE_b468831212cc41b4d5e263a9"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              },
+              {
+                "question": "explain why local explanations on novel data can contradict global explanations.",
+                "source_ids": [
+                  "SOURCE_4e8df26218625dcc4766f6b6",
+                  "SOURCE_49737d1ff092fcb1a90e1621",
+                  "SOURCE_b468831212cc41b4d5e263a9"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          },
+          "stop_reason": "candidate_coverage_sufficient",
+          "round_limit": 2,
+          "supplied_coverage": {
+            "subquestions": [
+              {
+                "question": "Contrast local, cohort and global explanations",
+                "source_ids": [
+                  "SOURCE_4e8df26218625dcc4766f6b6",
+                  "SOURCE_49737d1ff092fcb1a90e1621",
+                  "SOURCE_b468831212cc41b4d5e263a9"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              },
+              {
+                "question": "explain why local explanations on novel data can contradict global explanations.",
+                "source_ids": [
+                  "SOURCE_4e8df26218625dcc4766f6b6",
+                  "SOURCE_49737d1ff092fcb1a90e1621",
+                  "SOURCE_b468831212cc41b4d5e263a9"
+                ],
+                "status": "candidate_evidence",
+                "semantic_completeness_verified": false
+              }
+            ],
+            "missing_files": [],
+            "complete": true,
+            "subquestion_budget": 4,
+            "partial": false,
+            "policy": "Lexical acquisition coverage only; not final-answer entailment."
+          }
+        },
+        "field_conflicts": [],
+        "acquisition": "hybrid_retrieval",
+        "evidence_bundle": {
+          "version": 2,
+          "strategy": "hybrid_retrieval",
+          "documents": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ],
+          "sources": [
+            {
+              "id": "SOURCE_4e8df26218625dcc4766f6b6",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "6d2ba019ee19115b5be3cdf5eee041ee25bc46a4aa9f446ca4b6178da3b044b0",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_49737d1ff092fcb1a90e1621",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "bc6523783d7aecde11242e7fcb0d0aab8a2c1d7fc40a5f314617691494993aad",
+              "origin": "native"
+            },
+            {
+              "id": "SOURCE_b468831212cc41b4d5e263a9",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "text_fingerprint": "96bd4029d4e45eeefcf87f017f140619d9dfdbe91df7282c7f241c071614dff8",
+              "origin": "native"
+            }
+          ]
+        },
+        "rewritten_query": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+        "rewrite": "not needed",
+        "embedding_config": "structured-v2:tokens350:parent-v2:hybrid-rrf60:embeddinggemma:latest:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1:title:  | text: :task: search result | query: ",
+        "rounds": 1,
+        "sources": [
+          {
+            "id": "SOURCE_4e8df26218625dcc4766f6b6",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03252247488101534
+          },
+          {
+            "id": "SOURCE_49737d1ff092fcb1a90e1621",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.03252247488101534
+          },
+          {
+            "id": "SOURCE_b468831212cc41b4d5e263a9",
+            "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+            "score": 0.031746031746031744
+          }
+        ],
+        "evidence_revision": {
+          "version": 1,
+          "identity": "a6ddd297c7d491463e48e802c91f693a85543cb0f69aa1c5e67e2007bff40797",
+          "files": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "rerank_status": "deterministic lexical/structural ranking",
+        "ranking_features": [
+          {
+            "id": "SOURCE_4e8df26218625dcc4766f6b6",
+            "lexical_overlap": 0.8888888888888888,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03252247488101534
+          },
+          {
+            "id": "SOURCE_49737d1ff092fcb1a90e1621",
+            "lexical_overlap": 0.5555555555555556,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.03252247488101534
+          },
+          {
+            "id": "SOURCE_b468831212cc41b4d5e263a9",
+            "lexical_overlap": 0.5555555555555556,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.031746031746031744
+          },
+          {
+            "id": "SOURCE_b9b727669481bc18ee25603f",
+            "lexical_overlap": 0.4444444444444444,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.030776515151515152
+          },
+          {
+            "id": "SOURCE_0ffc8502bbc48f25df46e3cd",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.030536130536130537
+          },
+          {
+            "id": "SOURCE_6b7a71da764f21e207a39fdf",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.027912386121341344
+          },
+          {
+            "id": "SOURCE_30b0e85a58932f2ab5c5bcaa",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.02564102564102564
+          },
+          {
+            "id": "SOURCE_8fbf364d398e1a7090838c10",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_5e7e77bc4289703138a2f2f0",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_2fcbba49951b76d1bf717b3e",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0125
+          },
+          {
+            "id": "SOURCE_369c88f39c03a031e4031af7",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0125
+          },
+          {
+            "id": "SOURCE_e951fa932182dd708eaf8455",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_439809fbbe246ecd3c20d4ca",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_39ef159dccd6743e836af297",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          },
+          {
+            "id": "SOURCE_b3ee814b98b35c5e3816afa1",
+            "lexical_overlap": 0.3333333333333333,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_09cba5206dfa29644d0e9f27",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.030330882352941176
+          },
+          {
+            "id": "SOURCE_b063421ecf45296455e76865",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.027031963470319637
+          },
+          {
+            "id": "SOURCE_a349fc2dfa61df79c2cbf9a9",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.023581634068525453
+          },
+          {
+            "id": "SOURCE_662e1c8a78cee1b0f5a84448",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.015384615384615385
+          },
+          {
+            "id": "SOURCE_db85d55df2cf14f47ec9ccb6",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014705882352941176
+          },
+          {
+            "id": "SOURCE_a8a2f3c3a8695f66a795f179",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_b45d9ad676764ba480587e57",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_f987aa871d9dbfda7571023e",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013888888888888888
+          },
+          {
+            "id": "SOURCE_8bf591f0c94d6d6effdfe731",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013513513513513514
+          },
+          {
+            "id": "SOURCE_bf566a6414b689981cc7e8ab",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013513513513513514
+          },
+          {
+            "id": "SOURCE_6f123a8d0306146ba2d3f002",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_21e9ea38ef1b5770ff24133b",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011904761904761904
+          },
+          {
+            "id": "SOURCE_b229876aba0d0c1ba445b8a6",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_d5d3196602ff8a55a9a19aea",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_73b8ec514bb2242e00ccc1b6",
+            "lexical_overlap": 0.2222222222222222,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011111111111111112
+          },
+          {
+            "id": "SOURCE_db98c54311e4a42c89ae899a",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.027912386121341344
+          },
+          {
+            "id": "SOURCE_6c0ab2489dd035d91b987d82",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014492753623188406
+          },
+          {
+            "id": "SOURCE_3c90d97b0c04f2a059684b91",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_f0cb68ca11b766684173e2db",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014084507042253521
+          },
+          {
+            "id": "SOURCE_5fa62ee173b94b53f111353b",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013333333333333334
+          },
+          {
+            "id": "SOURCE_2bb40daa2429b7d1fbf610c6",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_defb81fea20b1a554d036ea2",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.013157894736842105
+          },
+          {
+            "id": "SOURCE_adac36746b994d6cb4b6150a",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012658227848101266
+          },
+          {
+            "id": "SOURCE_952876e14b6739916584d4e2",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012345679012345678
+          },
+          {
+            "id": "SOURCE_af9d4c737d0500927a48ac90",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012195121951219513
+          },
+          {
+            "id": "SOURCE_c37caa11cdb5d62b1e75435a",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.012048192771084338
+          },
+          {
+            "id": "SOURCE_5e1e22aac89b4d22389f0b78",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011904761904761904
+          },
+          {
+            "id": "SOURCE_dac532c491a343346c727cab",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011764705882352941
+          },
+          {
+            "id": "SOURCE_65b368740256fe2ac9861724",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011627906976744186
+          },
+          {
+            "id": "SOURCE_cd4e1e16ab4e3e1947cf96e9",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011363636363636364
+          },
+          {
+            "id": "SOURCE_d9ebf3bfb8da207ba9dff05e",
+            "lexical_overlap": 0.1111111111111111,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011235955056179775
+          },
+          {
+            "id": "SOURCE_f30496cc9f48da745ce1fe11",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.014285714285714285
+          },
+          {
+            "id": "SOURCE_6c7554a3dacfa8f40197cce0",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.0136986301369863
+          },
+          {
+            "id": "SOURCE_e4d4de702f35b6eb81735f6a",
+            "lexical_overlap": 0.0,
+            "identifier_match": 0,
+            "heading_overlap": 0,
+            "structured": 0,
+            "fusion": 0.011494252873563218
+          }
+        ],
+        "mode": "DEEP",
+        "evidence_assessment": {
+          "answerable": true,
+          "reason": "supported candidates",
+          "policy": "evidence-v2"
+        },
+        "reranking_skipped": false,
+        "vector_cache": {
+          "bytes": 985038,
+          "hits": 4,
+          "misses": 1
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "before_release": true,
+          "status": "semantic_review_disabled",
+          "latency_ms": 0,
+          "independent": false,
+          "repair_attempts": 0
+        },
+        "evidence_packet": {
+          "version": 1,
+          "intent": {
+            "original_request": "Contrast local, cohort and global explanations; explain why local explanations on novel data can contradict global explanations.",
+            "subquestions": [
+              "Contrast local, cohort and global explanations",
+              "explain why local explanations on novel data can contradict global explanations."
+            ],
+            "scope": [
+              "3dbd42a3bf51424881bb4831ddd12cad"
+            ],
+            "audience_and_format": "Retain the original request"
+          },
+          "sources": [
+            {
+              "id": "SOURCE_4e8df26218625dcc4766f6b6",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 11,
+                "section": "Page 11",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_5dfcb69601b548ecd3a8e0a9",
+                "parent_id": "PARENT_8a90cdccd775685864c70c5d",
+                "block_index": 10,
+                "start": 0,
+                "end": 3560,
+                "logical_group": "BLOCK_5dfcb69601b548ecd3a8e0a9",
+                "offset": 910,
+                "end_offset": 1435,
+                "chunk_index": 50
+              },
+              "text_sha256": "6d2ba019ee19115b5be3cdf5eee041ee25bc46a4aa9f446ca4b6178da3b044b0"
+            },
+            {
+              "id": "SOURCE_49737d1ff092fcb1a90e1621",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 10,
+                "section": "Page 10",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "parent_id": "PARENT_34b6e3264205f0e1d3ae6779",
+                "block_index": 9,
+                "start": 0,
+                "end": 3509,
+                "logical_group": "BLOCK_8d6e9dc4b356c3c7a118dd1f",
+                "offset": 2625,
+                "end_offset": 3325,
+                "chunk_index": 46
+              },
+              "text_sha256": "bc6523783d7aecde11242e7fcb0d0aab8a2c1d7fc40a5f314617691494993aad"
+            },
+            {
+              "id": "SOURCE_b468831212cc41b4d5e263a9",
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "location": {
+                "page": 11,
+                "section": "Page 11",
+                "type": "page_text",
+                "origin": "native",
+                "id": "BLOCK_5dfcb69601b548ecd3a8e0a9",
+                "parent_id": "PARENT_8a90cdccd775685864c70c5d",
+                "block_index": 10,
+                "start": 0,
+                "end": 3560,
+                "logical_group": "BLOCK_5dfcb69601b548ecd3a8e0a9",
+                "offset": 1365,
+                "end_offset": 2065,
+                "chunk_index": 51
+              },
+              "text_sha256": "96bd4029d4e45eeefcf87f017f140619d9dfdbe91df7282c7f241c071614dff8"
+            }
+          ],
+          "coverage": null,
+          "prior_answer_is_evidence": false
+        },
+        "answer_recovery": "complete_source_sentences; semantic completeness not established",
+        "claim_gate": {
+          "version": "pre-release-v2-claim-support",
+          "before_release": true,
+          "claims": [
+            {
+              "text": "A local explanation seeks to provide context and understanding for a single prediction.",
+              "source_ids": [
+                "SOURCE_49737d1ff092fcb1a90e1621"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "A global explanation provides information about the overall behavior of the model across all predictions.",
+              "source_ids": [
+                "SOURCE_49737d1ff092fcb1a90e1621"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Cohort explanations lie in between, providing an understanding for a subset of predictions made by the model.",
+              "source_ids": [
+                "SOURCE_49737d1ff092fcb1a90e1621"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Once a model is deployed and is exposed to novel data not seen during training, it is possible that during inference local explanations can differ from or even directly contradict global explanations.",
+              "source_ids": [
+                "SOURCE_4e8df26218625dcc4766f6b6"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Local, Cohort, and Global Explanations Explanations themselves can cover a wide variety of topics, but one of the most fundamental is whether the explanation is local, cohort, or global with respect to the range of predictions the explanation covers.",
+              "source_ids": [
+                "SOURCE_49737d1ff092fcb1a90e1621"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            },
+            {
+              "text": "Explainable methods for cohorts are usually the same techniques as what is used to calculate global explanations, just applied to a smaller set of data.",
+              "source_ids": [
+                "SOURCE_b468831212cc41b4d5e263a9"
+              ],
+              "status": "supported",
+              "method": "extractive_recovery"
+            }
+          ],
+          "rejected": [
+            {
+              "text": "**Explainable AI Methods** ==========================",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Local, cohort, and global explanations are three types of explanations used in Explainable AI (XAI) methods.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "While they share some similarities, they differ in their focus and scope.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Local Explanations** --------------------",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Local explanations provide context and understanding for a single prediction made by a model.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "They aim to explain the reasoning behind a specific output, often using techniques such as feature importance or partial dependence plots.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Cohort Explanations** ---------------------",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Cohort explanations, on the other hand, provide insights into the behavior of a model on a subset of predictions made by the model.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "They aim to explain the model's behavior on a specific group of data points, often using techniques such as clustering or dimensionality reduction.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Global Explanations** ---------------------",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Global explanations, also known as global interpretability methods, provide information about the overall behavior of a model across all predictions.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "They aim to explain the model's behavior on the entire dataset, often using techniques such as SHAP values or LIME.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Contrasting Local, Cohort, and Global Explanations** ---------------------------------------------------",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "While local explanations focus on individual predictions, cohort explanations focus on a subset of predictions, and global explanations focus on the entire dataset.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "This means that local explanations may not be directly comparable to cohort or global explanations.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "**Why Local Explanations on Novel Data Can Contradict Global Explanations** -------------------------------------------------------------------------",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "Local explanations on novel data can contradict global explanations because the model's behavior on novel data may not be representative of its behavior on the training data.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "The model's performance on the training data may not generalize well to new, unseen data, leading to different explanations for the same prediction.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "For example, consider a model that is trained on a dataset of images of cats and dogs.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "The model may perform well on the training data, but when presented with a new image of a cat, the model may provide a different explanation for its prediction compared to the explanation it would provide for a prediction made on the training data.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "This is because the model's behavior on novel data may not be representative of its behavior on the training data.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "In summary, local explanations provide context for individual predictions, cohort explanations provide insights into the model's behavior on a subset of predictions, and global explanations provide information about the model's overall behavior across all predictions.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            },
+            {
+              "text": "However, local explanations on novel data can contradict global explanations because the model's behavior on novel data may not be representative of its behavior on the training data.",
+              "source_ids": [],
+              "status": "unavailable",
+              "reason": "No source-exact or independently checked relationship support",
+              "support": "unresolved"
+            }
+          ],
+          "fallback": true,
+          "abstained": false,
+          "recovery_limited_by_abstention": false,
+          "field_conflicts": [],
+          "independent_semantic_verification": false,
+          "output_sha256": "17bfe9b978c0c057e034ea119af069f78f7506cc015c4f217c2577cbb60ff91b",
+          "semantic_review_status": "semantic_review_disabled",
+          "limitation": "Exact relationships and source statements are checked deterministically; optional same-model review is bounded, not independent human verification."
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "generation_ms": 8470.2,
+        "estimated_input_tokens": 1536,
+        "model_token_usage": [
+          {
+            "purpose": "generation",
+            "prompt_eval_count": 1590,
+            "eval_count": 510,
+            "prompt_eval_duration": 469656000,
+            "eval_duration": 6616787000
+          }
+        ],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {
+          "metadata": 2,
+          "embedding": 1,
+          "generation": 1
+        },
+        "model_call_count": 2,
+        "timings_ms": {
+          "history_compression": 0.01,
+          "query_rewrite": 0.0,
+          "lexical_search": 4.68,
+          "embedding": 170.4,
+          "dense_search": 184.22,
+          "reranking": 5.35,
+          "document_preparation": 736.57,
+          "model_queue": 0.01,
+          "model_inference": 7191.89,
+          "answer_generation": 7193.16,
+          "answer_verification": 23.42
+        },
+        "total_ms": 8470.44,
+        "time_to_first_token_ms": 8268.57,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    },
+    {
+      "question": "How many check valve symbols appear on PDF page 1?",
+      "expected": [
+        "Unverified"
+      ],
+      "passed": true,
+      "answer": "**Unverified:** select a symbol reference or define a supported template in the drawing viewer. No symbol total has been established.\n\nSource: Explainable-AI-for-Practitioners.pdf \u00b7 PDF page 1. Open the drawing evidence to inspect the original region.",
+      "content_match": true,
+      "required_page_groups_found": 0,
+      "required_page_groups": 0,
+      "cited_pages": [],
+      "citation_resolution": [],
+      "seconds": 2.8042002999973192,
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 9,
+          "assistant_message_id": 10,
+          "generation_id": "cef3fd6e-685c-42e3-9c36-343b45342f71"
+        },
+        {
+          "type": "status",
+          "message": "Inspecting native drawing geometry and title-block evidence...",
+          "generation_id": "cef3fd6e-685c-42e3-9c36-343b45342f71"
+        },
+        {
+          "type": "delta",
+          "content": "**Unverified:** select a symbol ",
+          "generation_id": "cef3fd6e-685c-42e3-9c36-343b45342f71"
+        },
+        {
+          "type": "delta",
+          "content": "reference or define a supported template in the drawing viewer. No symbol total has been established.\n\nSource: Explainable-AI-for-Practitioners.pdf \u00b7 PDF page 1. Open the drawing evidence to inspect the original region.",
+          "generation_id": "cef3fd6e-685c-42e3-9c36-343b45342f71"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "cef3fd6e-685c-42e3-9c36-343b45342f71"
+        }
+      ],
+      "sources": [],
+      "tools": [
+        {
+          "id": "TOOL_3645ba44a386631699b97d56",
+          "ordinal": 0
+        }
+      ],
+      "trace": {
+        "route": "DRAWING_SYMBOLS",
+        "original_query": "How many check valve symbols appear on PDF page 1?",
+        "drawing_unavailable": [],
+        "drawing_context": {
+          "files": {
+            "3dbd42a3bf51424881bb4831ddd12cad": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21"
+          },
+          "page": 1,
+          "kind": "symbols"
+        },
+        "claim_gate": {
+          "before_release": true,
+          "method": "deterministic_drawing_tool",
+          "independent_semantic_verification": false
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "49784c4612755c5b746f676585db7b305fe3780aa1161ca39385021f10f879f5",
+          "files": [
+            {
+              "file_id": "3dbd42a3bf51424881bb4831ddd12cad",
+              "fingerprint": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+              "generation": 374,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 2019.6,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 1472.82,
+          "answer_generation": 0.04,
+          "answer_verification": 3.69
+        },
+        "total_ms": 2019.62,
+        "time_to_first_token_ms": 1748.16,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      }
+    }
+  ],
+  "artifacts": "D:\\Projects\\LLM-chat-interface-tutorial\\Stage 9(Files attachments and RAG)\\tests\\.artifacts\\drawing-qa-391a3a75dabb416c8a9cee5a26af5466",
+  "ingestion": [
+    {
+      "name": "Explainable-AI-for-Practitioners.pdf",
+      "sha256": "92f92d40c9b94deefa0d98d0c384a0402755d69cf7485641513fc8bbeb968d21",
+      "state": "ready",
+      "seconds": 32.11464689999775
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "p50_seconds": 3.188273499999923,
+  "p95_seconds": null,
+  "percentile_limit": "No p95 for fewer than 20 observations; these small development cohorts are not latency qualification."
+}

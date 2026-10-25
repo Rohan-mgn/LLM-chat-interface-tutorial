@@ -1,0 +1,1969 @@
+{
+  "kind": "table interpretation probe",
+  "fixture": "tests\\table_comparisons_heldout.json",
+  "fixture_sha256": "3bbce94271ee8af00e57698d6da730106fb162c48a011b2699a77c589e636bbf",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "embeddinggemma:latest",
+      "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    },
+    {
+      "model": "phi4-mini:latest",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+    }
+  ],
+  "rows": [
+    {
+      "case": {
+        "id": "monthly-decline",
+        "document": "Month,Sales\nMarch,80\nApril,60\n",
+        "question": "What is the percentage change in Sales from March to April?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "-25.000000"
+        }
+      },
+      "seconds": 3.238,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nMonth: April\n\n- sum Sales: 60\n\nMonth: March\n\n- sum Sales: 80\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Sales: \\{'Month': 'March'\\} \\(baseline\\) to \\{'Month': 'April'\\} \\(current\\)\\.\n\nSales decreased by 25\\.000000%, from 80 to 60\\.\n\n- percent change: -25\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nMonth: April\n\n- sum Sales: 60\n\nMonth: March\n\n- sum Sales: 80\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Sales: \\{'Month': 'March'\\} \\(baseline\\) to \\{'Month': 'April'\\} \\(cur",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "delta",
+          "content": "rent\\)\\.\n\nSales decreased by 25\\.000000%, from 80 to 60\\.\n\n- percent change: -25\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their c",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "delta",
+          "content": "auses.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "d3591b17-4567-4a52-bea1-92f1585a6020"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "56f406cc2ddf42b09779301fc55999f7"
+          ],
+          "file_id": "56f406cc2ddf42b09779301fc55999f7",
+          "fingerprint": "de1880017cb6f25d3ecbab7ca1139873f2b7323b42953a0b0e28f602e9d44f3c",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Month"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Sales",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Month": "March"
+                },
+                "current": {
+                  "Month": "April"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 3,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Month"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Sales",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "March"
+                  },
+                  "current": {
+                    "Month": "April"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 2,
+            "cells_examined": 4,
+            "columns_examined": [
+              "Month",
+              "Sales"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Month": "April"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Sales",
+                    "result": "60",
+                    "exact_fraction": {
+                      "numerator": "60",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_8cd32d00f2dfbe6d67d1f06d"
+                  ],
+                  "truncated": false,
+                  "sha256": "3f3bc032022cf1215426763ed991ea3757fcb50db3dbc4c3b7d13bf177640736"
+                }
+              },
+              {
+                "group": {
+                  "Month": "March"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Sales",
+                    "result": "80",
+                    "exact_fraction": {
+                      "numerator": "80",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_83065e60ac69ea0c0dff6451"
+                  ],
+                  "truncated": false,
+                  "sha256": "f885ef2741fec37e04add7496473183a3e2114456eeffa7aaa6c75eda0fc5f2c"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "March"
+                  },
+                  "current": {
+                    "Month": "April"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "-25.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "-25",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "80",
+                "current": "60",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage change in Sales from March to April?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage change in Sales from March to April?",
+          "files": [
+            {
+              "id": "56f406cc2ddf42b09779301fc55999f7",
+              "fingerprint": "de1880017cb6f25d3ecbab7ca1139873f2b7323b42953a0b0e28f602e9d44f3c",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "56f406cc2ddf42b09779301fc55999f7",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Month"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Sales",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Month": "March"
+                    },
+                    "current": {
+                      "Month": "April"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "b7a1d32189f42d713e7e61688ebfd380d25df2fb5ad07d0398d73c922712b842",
+          "files": [
+            {
+              "file_id": "56f406cc2ddf42b09779301fc55999f7",
+              "fingerprint": "de1880017cb6f25d3ecbab7ca1139873f2b7323b42953a0b0e28f602e9d44f3c",
+              "generation": 8,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1395.7,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 14.65,
+          "answer_generation": 0.04,
+          "answer_verification": 1.99
+        },
+        "total_ms": 1395.69,
+        "time_to_first_token_ms": 368.9,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "tied-teams",
+        "document": "Team,Cost\nNorth,30\nSouth,20\nSouth,10\n",
+        "question": "Rank the teams by total Cost, highest first. Show the highest rank including ties.",
+        "expected": {
+          "rank_groups": [
+            {
+              "Team": "North"
+            },
+            {
+              "Team": "South"
+            }
+          ],
+          "value": "30"
+        }
+      },
+      "seconds": 1.907,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nTeam: North\n\n- sum Cost: 30\n\nTeam: South\n\n- sum Cost: 30\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Team': 'North'\\} = 30\n\n- Rank 1: \\{'Team': 'South'\\} = 30\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nTeam: North\n\n- sum Cost: 30\n\nTeam: South\n\n- sum Cost: 30\n\nExamined 3 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nRanking (ties share rank):\n\n- Rank 1: \\{'Team': 'North'\\} = 30\n\n- Rank 1: \\{'Team': 'S",
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        },
+        {
+          "type": "delta",
+          "content": "outh'\\} = 30\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "4784fcc8-30a1-4934-b8e5-74f4589ca596"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "43bfd6f246e646d3a90e925a828e15f9"
+          ],
+          "file_id": "43bfd6f246e646d3a90e925a828e15f9",
+          "fingerprint": "f205d482df1171062b523ddd9a467e9e65e374c39d5bd04101ce18554e59a69b",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Team"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Cost",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [],
+            "ranking": {
+              "aggregate": 0,
+              "direction": "descending",
+              "limit": 1
+            }
+          },
+          "blocks_examined": 4,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Team"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Cost",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [],
+              "ranking": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              }
+            },
+            "rows_examined": 3,
+            "cells_examined": 6,
+            "columns_examined": [
+              "Cost",
+              "Team"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 3,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Team": "North"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Cost",
+                    "result": "30",
+                    "exact_fraction": {
+                      "numerator": "30",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_fceff1578ddda0f3e1d9cae4"
+                  ],
+                  "truncated": false,
+                  "sha256": "fb020ada6deec47d0efae5221752826a0b9060a1b2804630f4435453b5058e55"
+                }
+              },
+              {
+                "group": {
+                  "Team": "South"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Cost",
+                    "result": "30",
+                    "exact_fraction": {
+                      "numerator": "30",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_6f60c5e950ba8b13c1169251",
+                    "BLOCK_386750fc1b8508a375095a96"
+                  ],
+                  "truncated": false,
+                  "sha256": "8071616e67757674f992ef48c09f2c7c10d08b2528d97795f4affcc98234a138"
+                }
+              }
+            ],
+            "ranking": {
+              "arguments": {
+                "aggregate": 0,
+                "direction": "descending",
+                "limit": 1
+              },
+              "status": "ok",
+              "entries": [
+                {
+                  "rank": 1,
+                  "group": {
+                    "Team": "North"
+                  },
+                  "value": "30"
+                },
+                {
+                  "rank": 1,
+                  "group": {
+                    "Team": "South"
+                  },
+                  "value": "30"
+                }
+              ],
+              "groups_examined": 2,
+              "ties": "competition rank; all boundary ties included"
+            }
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "Rank the teams by total Cost, highest first. Show the highest rank including ties.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Rank the teams by total Cost, highest first. Show the highest rank including ties.",
+          "files": [
+            {
+              "id": "43bfd6f246e646d3a90e925a828e15f9",
+              "fingerprint": "f205d482df1171062b523ddd9a467e9e65e374c39d5bd04101ce18554e59a69b",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "43bfd6f246e646d3a90e925a828e15f9",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Team"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Cost",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [],
+                "ranking": {
+                  "aggregate": 0,
+                  "direction": "descending",
+                  "limit": 1
+                }
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "0346b2838fc90a3ba59e71497a376d34497e44243c28c42f2a2f4075c32e491d",
+          "files": [
+            {
+              "file_id": "43bfd6f246e646d3a90e925a828e15f9",
+              "fingerprint": "f205d482df1171062b523ddd9a467e9e65e374c39d5bd04101ce18554e59a69b",
+              "generation": 10,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 975.9,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 8.59,
+          "answer_generation": 0.04,
+          "answer_verification": 1.54
+        },
+        "total_ms": 975.95,
+        "time_to_first_token_ms": 297.84,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "mean-comparison",
+        "document": "Phase,Score\nBefore,1\nBefore,2\nAfter,2\nAfter,4\n",
+        "question": "What is the percentage change in average Score from Before to After?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "100.000000"
+        }
+      },
+      "seconds": 1.724,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPhase: After\n\n- average Score: 3\n\nPhase: Before\n\n- average Score: 1\\.5\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 4 of 4 rows.\n\nCompare average Score: \\{'Phase': 'Before'\\} \\(baseline\\) to \\{'Phase': 'After'\\} \\(current\\)\\.\n\nScore increased by 100\\.000000%, from 1\\.5 to 3\\.\n\n- percent change: 100\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPhase: After\n\n- average Score: 3\n\nPhase: Before\n\n- average Score: 1\\.5\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 4 of 4 rows.\n\nCompare average Score: \\{'Phase': 'Before'\\} \\(baseline\\) to \\{'Phase': ",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "delta",
+          "content": "'After'\\} \\(current\\)\\.\n\nScore increased by 100\\.000000%, from 1\\.5 to 3\\.\n\n- percent change: 100\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differe",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "delta",
+          "content": "nces, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "453667af-a200-4fa8-bdff-a0d1d2749840"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "125e21875d0640ea9f60a5c5929b75aa"
+          ],
+          "file_id": "125e21875d0640ea9f60a5c5929b75aa",
+          "fingerprint": "956e8c3a770af0f0ba3d893bcf086b821b09096375789fed7f5a3f00fc7cd451",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Phase"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Score",
+                "op": "average"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Phase": "Before"
+                },
+                "current": {
+                  "Phase": "After"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 5,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Phase"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Score",
+                  "op": "average"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Phase": "Before"
+                  },
+                  "current": {
+                    "Phase": "After"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 4,
+            "cells_examined": 8,
+            "columns_examined": [
+              "Phase",
+              "Score"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 4,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Phase": "After"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "average",
+                    "column": "Score",
+                    "result": "3",
+                    "exact_fraction": {
+                      "numerator": "3",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_a7cf0e3d50df91ddf503bfa0",
+                    "BLOCK_e5a5967c0782f3d218574bfd"
+                  ],
+                  "truncated": false,
+                  "sha256": "e08949606ecbf33a5c9ac5c7aab6f38dd64ec113550c0070af6031b238f0d4a1"
+                }
+              },
+              {
+                "group": {
+                  "Phase": "Before"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "average",
+                    "column": "Score",
+                    "result": "1.5",
+                    "exact_fraction": {
+                      "numerator": "3",
+                      "denominator": "2"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_d0f9b1a914ffedb11f7257b4",
+                    "BLOCK_83a527023652d1fe5d451528"
+                  ],
+                  "truncated": false,
+                  "sha256": "1e4e5912c558a7857556929d368db2fdd77e9c5be03191fa9e416b758bcec65d"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Phase": "Before"
+                  },
+                  "current": {
+                    "Phase": "After"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "100.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "100",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "1.5",
+                "current": "3",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage change in average Score from Before to After?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage change in average Score from Before to After?",
+          "files": [
+            {
+              "id": "125e21875d0640ea9f60a5c5929b75aa",
+              "fingerprint": "956e8c3a770af0f0ba3d893bcf086b821b09096375789fed7f5a3f00fc7cd451",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "125e21875d0640ea9f60a5c5929b75aa",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Phase"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Score",
+                    "op": "average"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Phase": "Before"
+                    },
+                    "current": {
+                      "Phase": "After"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "075d9b8dd189a0a4e8f7af10b2abf6c0090a87a724b3b989e5be2c38ae8dd5f7",
+          "files": [
+            {
+              "file_id": "125e21875d0640ea9f60a5c5929b75aa",
+              "fingerprint": "956e8c3a770af0f0ba3d893bcf086b821b09096375789fed7f5a3f00fc7cd451",
+              "generation": 12,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 243.0,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 6.59,
+          "answer_generation": 0.04,
+          "answer_verification": 1.54
+        },
+        "total_ms": 243.04,
+        "time_to_first_token_ms": 237.74,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "subset-renamed-fields",
+        "document": "Month,Zone,Units\nMay,South,20\nJune,South,40\nMay,North,1000\nJune,North,1\n",
+        "question": "What is the percentage change in Units from May to June for South only?",
+        "expected": {
+          "metric": "percent_change",
+          "value": "100.000000"
+        }
+      },
+      "seconds": 1.522,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nMonth: June\n\n- sum Units: 40\n\nMonth: May\n\n- sum Units: 20\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 4 rows.\n\nApplied filters (all must match): Zone eq South.\n\nResults describe this filtered subset. Check that these filters match your request.\n\nCompare sum Units: \\{'Month': 'May'\\} \\(baseline\\) to \\{'Month': 'June'\\} \\(current\\)\\.\n\nUnits increased by 100\\.000000%, from 20 to 40\\.\n\n- percent change: 100\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nMonth: June\n\n- sum Units: 40\n\nMonth: May\n\n- sum Units: 20\n\nExamined 4 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 4 rows.\n\nApplied filters (all must match): Zone eq South.\n\nResults describe this filtered subs",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "delta",
+          "content": "et. Check that these filters match your request.\n\nCompare sum Units: \\{'Month': 'May'\\} \\(baseline\\) to \\{'Month': 'June'\\} \\(current\\)\\.\n\nUnits increased by 100\\.000000%, from 20 to 40\\.\n\n- percent change: 100\\.000000%\n\nPercentage change uses (current - b",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "delta",
+          "content": "aseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "28e620f9-62bb-4bba-9e0f-ebdaba2a0f7e"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "fee8d145015e44abbf15b77df03915ca"
+          ],
+          "file_id": "fee8d145015e44abbf15b77df03915ca",
+          "fingerprint": "adcc2aed3ca5fc48105d86d009e122a2abba19cf4971b6b3cba3c0b525433a99",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Month"
+            ],
+            "filters": [
+              {
+                "column": "Zone",
+                "op": "eq",
+                "value": "South"
+              }
+            ],
+            "aggregates": [
+              {
+                "column": "Units",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Month": "May"
+                },
+                "current": {
+                  "Month": "June"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 5,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Month"
+              ],
+              "filters": [
+                {
+                  "column": "Zone",
+                  "op": "eq",
+                  "value": "South"
+                }
+              ],
+              "aggregates": [
+                {
+                  "column": "Units",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "May"
+                  },
+                  "current": {
+                    "Month": "June"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 4,
+            "cells_examined": 12,
+            "columns_examined": [
+              "Month",
+              "Units",
+              "Zone"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Month": "June"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Units",
+                    "result": "40",
+                    "exact_fraction": {
+                      "numerator": "40",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_5ed11e1d7a073c49f3cd1c7f"
+                  ],
+                  "truncated": false,
+                  "sha256": "e2825d82d67fe515b3d1b597b63a14030563d620c8bdffb9975b1b1b2bc8c16a"
+                }
+              },
+              {
+                "group": {
+                  "Month": "May"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Units",
+                    "result": "20",
+                    "exact_fraction": {
+                      "numerator": "20",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_e8ecde67b3a2c5a924db70e9"
+                  ],
+                  "truncated": false,
+                  "sha256": "8c479a6116c8407e14fdeb7ee5bca6438fbf4d98b2eaa54ff258dc4879fe52f6"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "May"
+                  },
+                  "current": {
+                    "Month": "June"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "100.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "100",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "20",
+                "current": "40",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage change in Units from May to June for South only?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage change in Units from May to June for South only?",
+          "files": [
+            {
+              "id": "fee8d145015e44abbf15b77df03915ca",
+              "fingerprint": "adcc2aed3ca5fc48105d86d009e122a2abba19cf4971b6b3cba3c0b525433a99",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "fee8d145015e44abbf15b77df03915ca",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Month"
+                ],
+                "filters": [
+                  {
+                    "column": "Zone",
+                    "op": "eq",
+                    "value": "South"
+                  }
+                ],
+                "aggregates": [
+                  {
+                    "column": "Units",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Month": "May"
+                    },
+                    "current": {
+                      "Month": "June"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "47106d16cae1fca9e47da24a56163eb8ed41d09dfd3b66509f9da6376ceeab2b",
+          "files": [
+            {
+              "file_id": "fee8d145015e44abbf15b77df03915ca",
+              "fingerprint": "adcc2aed3ca5fc48105d86d009e122a2abba19cf4971b6b3cba3c0b525433a99",
+              "generation": 12,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 267.3,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 9.08,
+          "answer_generation": 0.04,
+          "answer_verification": 2.0
+        },
+        "total_ms": 267.27,
+        "time_to_first_token_ms": 262.4,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "negative-baseline",
+        "document": "Period,Balance\nStart,-40\nEnd,-20\n",
+        "question": "Calculate the percentage change in Balance from Start to End using the signed starting balance as the denominator.",
+        "expected": {
+          "metric": "percent_change",
+          "value": "-50.000000"
+        }
+      },
+      "seconds": 2.798,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nPeriod: End\n\n- sum Balance: -20\n\nPeriod: Start\n\n- sum Balance: -40\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Balance: \\{'Period': 'Start'\\} \\(baseline\\) to \\{'Period': 'End'\\} \\(current\\)\\.\n\n- percent change: -50\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nPeriod: End\n\n- sum Balance: -20\n\nPeriod: Start\n\n- sum Balance: -40\n\nExamined 2 rows; 0 missing and 0 non-numeric aggregate values excluded.\n\nMatched 2 of 2 rows.\n\nCompare sum Balance: \\{'Period': 'Start'\\} \\(baseline\\) to \\{'Period': 'End'",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "delta",
+          "content": "\\} \\(current\\)\\.\n\n- percent change: -50\\.000000%\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to i",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "delta",
+          "content": "nspect the operation and source details.",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "ca8c5946-4715-4037-9f64-09ac9604f5f3"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "8ac054459ee94dee86b19bfebd4d8265"
+          ],
+          "file_id": "8ac054459ee94dee86b19bfebd4d8265",
+          "fingerprint": "a061eddbd946266d933cf064a402cc580dc36fdabfa4bde4898a4d6a24cd06b7",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Period"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Balance",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Period": "Start"
+                },
+                "current": {
+                  "Period": "End"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 3,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Period"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Balance",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Start"
+                  },
+                  "current": {
+                    "Period": "End"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 2,
+            "cells_examined": 4,
+            "columns_examined": [
+              "Balance",
+              "Period"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 2,
+            "missing_values": 0,
+            "excluded_values": 0,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Period": "End"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Balance",
+                    "result": "-20",
+                    "exact_fraction": {
+                      "numerator": "-20",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_fd8b0377adc5a87815d34832"
+                  ],
+                  "truncated": false,
+                  "sha256": "1836014e737da999db803cf7986686b24a224e26446d168a6cd57256081c8295"
+                }
+              },
+              {
+                "group": {
+                  "Period": "Start"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Balance",
+                    "result": "-40",
+                    "exact_fraction": {
+                      "numerator": "-40",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_bbf016d7ab7a2dea4c17ef9a"
+                  ],
+                  "truncated": false,
+                  "sha256": "dbdc8df99a3f64ce8fc954ad6d758251360507f7e4a02ebf26622dd3c5355048"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Period": "Start"
+                  },
+                  "current": {
+                    "Period": "End"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {
+                  "percent_change": {
+                    "value": "-50.000000",
+                    "status": "ok",
+                    "rounded": false,
+                    "exact_fraction": {
+                      "numerator": "-50",
+                      "denominator": "1"
+                    },
+                    "decimal_places": 6,
+                    "rounding": "half_even"
+                  }
+                },
+                "status": "ok",
+                "baseline": "-40",
+                "current": "-20",
+                "formula": "difference = current - baseline; percent_change = difference / baseline * 100; ratio = current / baseline"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "Calculate the percentage change in Balance from Start to End using the signed starting balance as the denominator.",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "Calculate the percentage change in Balance from Start to End using the signed starting balance as the denominator.",
+          "files": [
+            {
+              "id": "8ac054459ee94dee86b19bfebd4d8265",
+              "fingerprint": "a061eddbd946266d933cf064a402cc580dc36fdabfa4bde4898a4d6a24cd06b7",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "8ac054459ee94dee86b19bfebd4d8265",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Period"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Balance",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Period": "Start"
+                    },
+                    "current": {
+                      "Period": "End"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "fee787a89cc59f9fb3e098ba4427f621eb2bb57be61a9b69269cbe6598acf719",
+          "files": [
+            {
+              "file_id": "8ac054459ee94dee86b19bfebd4d8265",
+              "fingerprint": "a061eddbd946266d933cf064a402cc580dc36fdabfa4bde4898a4d6a24cd06b7",
+              "generation": 8,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 1301.2,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 7.19,
+          "answer_generation": 0.04,
+          "answer_verification": 1.49
+        },
+        "total_ms": 1301.21,
+        "time_to_first_token_ms": 430.46,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "incomplete-numeric-group",
+        "document": "Month,Revenue\nJuly,10\nJuly,unknown\nAugust,20\n",
+        "question": "What is the percentage change in total Revenue from July to August?",
+        "expected": {
+          "comparison_status": "incomplete_numeric_values"
+        }
+      },
+      "seconds": 1.941,
+      "answer": "### comparison\\.csv\n\nOperation: table\\_analysis\n\nMonth: August\n\n- sum Revenue: 20\n\nMonth: July\n\n- sum Revenue: 10\n\nExamined 3 rows; 0 missing and 1 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nCompare sum Revenue: \\{'Month': 'July'\\} \\(baseline\\) to \\{'Month': 'August'\\} \\(current\\)\\.\n\nComparison unavailable: incomplete\\_numeric\\_values.\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool evidence** below to inspect the operation and source details.",
+      "events": [
+        {
+          "type": "start",
+          "conversation_id": 1,
+          "user_message_id": 1,
+          "assistant_message_id": 2,
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "status",
+          "message": "Document task: table analysis...",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "delta",
+          "content": "### comparison\\.csv\n\nOperation: ",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "delta",
+          "content": "table\\_analysis\n\nMonth: August\n\n- sum Revenue: 20\n\nMonth: July\n\n- sum Revenue: 10\n\nExamined 3 rows; 0 missing and 1 non-numeric aggregate values excluded.\n\nMatched 3 of 3 rows.\n\nCompare sum Revenue: \\{'Month': 'July'\\} \\(baseline\\) to \\{'Month': 'August'\\}",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "delta",
+          "content": " \\(current\\)\\.\n\nComparison unavailable: incomplete\\_numeric\\_values.\n\nPercentage change uses (current - baseline) / baseline * 100; this is not a percentage-point change.\n\nThese calculations establish numerical differences, not their causes.\n\nOpen **Tool e",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "delta",
+          "content": "vidence** below to inspect the operation and source details.",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        },
+        {
+          "type": "done",
+          "status": "completed",
+          "generation_id": "e08a48d8-3c70-4234-b3f1-911f32404ce7"
+        }
+      ],
+      "evidence": [
+        {
+          "files": [
+            "8f0106b0ca2045c6815a43ae63f070cd"
+          ],
+          "file_id": "8f0106b0ca2045c6815a43ae63f070cd",
+          "fingerprint": "f2c02a46fd340d3ee781b7e65cf154c5f6039d14118cf10ffd148e2fa480f516",
+          "filename": "comparison.csv",
+          "operation": "table_analysis",
+          "arguments": {
+            "table": "CSV",
+            "group_by": [
+              "Month"
+            ],
+            "filters": [],
+            "aggregates": [
+              {
+                "column": "Revenue",
+                "op": "sum"
+              }
+            ],
+            "comparisons": [
+              {
+                "aggregate": 0,
+                "baseline": {
+                  "Month": "July"
+                },
+                "current": {
+                  "Month": "August"
+                },
+                "metrics": [
+                  "percent_change"
+                ]
+              }
+            ],
+            "ranking": null
+          },
+          "blocks_examined": 4,
+          "coverage": {
+            "complete": true,
+            "unreadable": [],
+            "vision": false,
+            "warning": null
+          },
+          "exact_result": {
+            "table": "CSV",
+            "arguments": {
+              "table": "CSV",
+              "group_by": [
+                "Month"
+              ],
+              "filters": [],
+              "aggregates": [
+                {
+                  "column": "Revenue",
+                  "op": "sum"
+                }
+              ],
+              "comparisons": [
+                {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "July"
+                  },
+                  "current": {
+                    "Month": "August"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                }
+              ],
+              "ranking": null
+            },
+            "rows_examined": 3,
+            "cells_examined": 6,
+            "columns_examined": [
+              "Month",
+              "Revenue"
+            ],
+            "formula_cells": 0,
+            "formula_examples": [],
+            "matched_rows": 3,
+            "missing_values": 0,
+            "excluded_values": 1,
+            "coverage": "complete",
+            "results": [
+              {
+                "group": {
+                  "Month": "August"
+                },
+                "matched_rows": 1,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Revenue",
+                    "result": "20",
+                    "exact_fraction": {
+                      "numerator": "20",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 0
+                  }
+                ],
+                "source_rows": {
+                  "count": 1,
+                  "ids": [
+                    "BLOCK_a1e467abf6c2c7601c8345e4"
+                  ],
+                  "truncated": false,
+                  "sha256": "a2ddf38d5454563f279f66375192f002a2a174fed634805495553d73f666119b"
+                }
+              },
+              {
+                "group": {
+                  "Month": "July"
+                },
+                "matched_rows": 2,
+                "values": [
+                  {
+                    "operation": "sum",
+                    "column": "Revenue",
+                    "result": "10",
+                    "exact_fraction": {
+                      "numerator": "10",
+                      "denominator": "1"
+                    },
+                    "missing_values": 0,
+                    "excluded_values": 1
+                  }
+                ],
+                "source_rows": {
+                  "count": 2,
+                  "ids": [
+                    "BLOCK_85d564c28989a636a6a46ad9",
+                    "BLOCK_030e1268d399f1e2d081bcbb"
+                  ],
+                  "truncated": false,
+                  "sha256": "27076ed8a2153ee5bc44a69760616ee3194ae3e0acb684b2a8de4c16f7196fca"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arguments": {
+                  "aggregate": 0,
+                  "baseline": {
+                    "Month": "July"
+                  },
+                  "current": {
+                    "Month": "August"
+                  },
+                  "metrics": [
+                    "percent_change"
+                  ]
+                },
+                "metrics": {},
+                "status": "incomplete_numeric_values"
+              }
+            ]
+          }
+        }
+      ],
+      "interpretations": [],
+      "details": {
+        "route": "TABLE_ANALYSIS",
+        "original_query": "What is the percentage change in total Revenue from July to August?",
+        "operation": {
+          "version": 1,
+          "route": {
+            "route": "TABLE_ANALYSIS",
+            "operation": "",
+            "term": "",
+            "section": "",
+            "page": 0,
+            "slide": 0,
+            "line_start": 0,
+            "line_end": 0,
+            "case_sensitive": false
+          },
+          "question": "What is the percentage change in total Revenue from July to August?",
+          "files": [
+            {
+              "id": "8f0106b0ca2045c6815a43ae63f070cd",
+              "fingerprint": "f2c02a46fd340d3ee781b7e65cf154c5f6039d14118cf10ffd148e2fa480f516",
+              "name": "comparison.csv"
+            }
+          ],
+          "tools": [
+            {
+              "file_id": "8f0106b0ca2045c6815a43ae63f070cd",
+              "operation": "table_analysis",
+              "arguments": {
+                "table": "CSV",
+                "group_by": [
+                  "Month"
+                ],
+                "filters": [],
+                "aggregates": [
+                  {
+                    "column": "Revenue",
+                    "op": "sum"
+                  }
+                ],
+                "comparisons": [
+                  {
+                    "aggregate": 0,
+                    "baseline": {
+                      "Month": "July"
+                    },
+                    "current": {
+                      "Month": "August"
+                    },
+                    "metrics": [
+                      "percent_change"
+                    ]
+                  }
+                ],
+                "ranking": null
+              }
+            }
+          ]
+        },
+        "evidence_revision": {
+          "version": 1,
+          "identity": "5f5571ff7e922e2ba0491f2b227babf1d3385a67a61ad3a7f5cfc605ee9ba164",
+          "files": [
+            {
+              "file_id": "8f0106b0ca2045c6815a43ae63f070cd",
+              "fingerprint": "f2c02a46fd340d3ee781b7e65cf154c5f6039d14118cf10ffd148e2fa480f516",
+              "generation": 10,
+              "parser": "structured-v2"
+            }
+          ]
+        },
+        "deterministic_grounding": {
+          "findings": [],
+          "scope": "Explicit citations, attributed quotes, page references and tool provenance; not general entailment proof."
+        },
+        "claim_review": {
+          "mode": "off",
+          "ran": false,
+          "latency_ms": 0,
+          "status": "disabled"
+        },
+        "generation_ms": 544.5,
+        "estimated_input_tokens": 32,
+        "model_token_usage": [],
+        "token_usage_scope": "Reported Ollama call counts only; missing counts are unknown",
+        "model_calls": {},
+        "model_call_count": 0,
+        "timings_ms": {
+          "document_preparation": 6.09,
+          "answer_generation": 0.04,
+          "answer_verification": 1.52
+        },
+        "total_ms": 544.48,
+        "time_to_first_token_ms": 290.94,
+        "output_accounting": "ASGI send completed; no client acknowledgments"
+      },
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "candidate": false,
+  "limitations": "Single observation per case; may overlap regression work. Grader checks deterministic results, not semantic correctness of every argument, explanations or general assistant quality. Ingestion is mocked and untimed. Not held-out acceptance or controlled latency benchmarking.",
+  "passed": 6,
+  "total": 6
+}

@@ -1,0 +1,596 @@
+D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_draft_line_wrap_cannot_remove_condition (check_completion_boundaries.ClaimBoundaries.test_draft_line_wrap_cannot_remove_condition) ... ok
+test_inline_citation_cannot_borrow_later_sentence_source (check_completion_boundaries.ClaimBoundaries.test_inline_citation_cannot_borrow_later_sentence_source) ... ok
+test_partial_qa_recovers_other_complete_supported_sentences (check_completion_boundaries.ClaimBoundaries.test_partial_qa_recovers_other_complete_supported_sentences) ... ok
+test_safe_active_passive_equivalence (check_completion_boundaries.ClaimBoundaries.test_safe_active_passive_equivalence) ... ok
+test_semantic_quote_cannot_drop_source_condition (check_completion_boundaries.ClaimBoundaries.test_semantic_quote_cannot_drop_source_condition) ... ok
+test_summary_recovery_keeps_process_verbs_and_imperatives (check_completion_boundaries.ClaimBoundaries.test_summary_recovery_keeps_process_verbs_and_imperatives) ... ok
+test_topic_fragment_cannot_satisfy_conceptual_request (check_completion_boundaries.ClaimBoundaries.test_topic_fragment_cannot_satisfy_conceptual_request) ... ok
+test_before_and_after_are_legitimate_period_labels (check_completion_boundaries.TableBoundaries.test_before_and_after_are_legitimate_period_labels) ... ok
+test_explicit_rank_grammar_preserves_sum_and_ties (check_completion_boundaries.TableBoundaries.test_explicit_rank_grammar_preserves_sum_and_ties) ... ok
+test_mixed_explicit_aggregates_remain_valid (check_completion_boundaries.TableBoundaries.test_mixed_explicit_aggregates_remain_valid) ... ok
+test_requested_population_cannot_be_omitted (check_completion_boundaries.TableBoundaries.test_requested_population_cannot_be_omitted) ... ok
+test_reversed_filter_direction_rejected (check_completion_boundaries.TableBoundaries.test_reversed_filter_direction_rejected) ... ok
+test_selector_does_not_swallow_denominator_instruction (check_completion_boundaries.TableBoundaries.test_selector_does_not_swallow_denominator_instruction) ... ok
+test_selector_does_not_swallow_trailing_population (check_completion_boundaries.TableBoundaries.test_selector_does_not_swallow_trailing_population) ... ok
+test_unknown_selector_suffix_cannot_be_invented_group (check_completion_boundaries.TableBoundaries.test_unknown_selector_suffix_cannot_be_invented_group) ... ok
+test_wrong_comparison_metric_rejected (check_completion_boundaries.TableBoundaries.test_wrong_comparison_metric_rejected) ... ok
+test_wrong_measure_rejected (check_completion_boundaries.TableBoundaries.test_wrong_measure_rejected) ... ok
+test_comparison_recovery_prioritizes_each_requested_definition (check_completion_closeout.ReleaseBoundaries.test_comparison_recovery_prioritizes_each_requested_definition) ... ok
+test_direct_output_cannot_append_a_forged_citation (check_completion_closeout.ReleaseBoundaries.test_direct_output_cannot_append_a_forged_citation) ... ok
+test_exact_tool_data_is_literal_but_provenance_is_still_checked (check_completion_closeout.ReleaseBoundaries.test_exact_tool_data_is_literal_but_provenance_is_still_checked) ... ok
+test_generated_fence_cannot_hide_forged_citation (check_completion_closeout.ReleaseBoundaries.test_generated_fence_cannot_hide_forged_citation) ... ok
+test_labeled_date_handles_pdf_tabs_and_hyphenated_request (check_completion_closeout.ReleaseBoundaries.test_labeled_date_handles_pdf_tabs_and_hyphenated_request) ... ok
+test_one_explicit_fact_does_not_replace_multiple_subquestions (check_completion_closeout.ReleaseBoundaries.test_one_explicit_fact_does_not_replace_multiple_subquestions) ... ok
+test_semantic_approval_cannot_change_identifier (check_completion_closeout.ReleaseBoundaries.test_semantic_approval_cannot_change_identifier) ... ok
+test_adjudication_correction_supersedes_without_erasing_original (check_completion_closeout.ReviewCorrections.test_adjudication_correction_supersedes_without_erasing_original) ... ok
+test_nonfinite_expiry_cannot_create_assignment (check_completion_closeout.ReviewCorrections.test_nonfinite_expiry_cannot_create_assignment) ... ok
+test_submission_timestamp_must_follow_issue_and_not_be_boolean (check_completion_closeout.ReviewCorrections.test_submission_timestamp_must_follow_issue_and_not_be_boolean) ... ok
+test_expired_verification_releases_and_saves_no_answer (check_completion_closeout.VerificationDeadline.test_expired_verification_releases_and_saves_no_answer) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e0925fddc5034811884ba88f0625fb28\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e0925fddc5034811884ba88f0625fb28\uploads
+ok
+test_explicit_author_relationship_is_a_direct_answer (check_completion_quality.ClaimQuality.test_explicit_author_relationship_is_a_direct_answer) ... ok
+test_explicit_byline_can_skip_generation (check_completion_quality.ClaimQuality.test_explicit_byline_can_skip_generation) ... ok
+test_factual_heading_is_not_exempt (check_completion_quality.ClaimQuality.test_factual_heading_is_not_exempt) ... ok
+test_lexical_overlap_does_not_verify_causality (check_completion_quality.ClaimQuality.test_lexical_overlap_does_not_verify_causality) ... ok
+test_names_are_not_authorship_without_relationship (check_completion_quality.ClaimQuality.test_names_are_not_authorship_without_relationship) ... ok
+test_negated_name_is_not_short_answer_support (check_completion_quality.ClaimQuality.test_negated_name_is_not_short_answer_support) ... ok
+test_partial_answer_keeps_supported_claim_not_failed_neighbor (check_completion_quality.ClaimQuality.test_partial_answer_keeps_supported_claim_not_failed_neighbor) ... ok
+test_pdf_line_wrap_cannot_drop_condition (check_completion_quality.ClaimQuality.test_pdf_line_wrap_cannot_drop_condition) ... ok
+test_review_off_does_not_call_model (check_completion_quality.ClaimQuality.test_review_off_does_not_call_model) ... ok
+test_source_exact_uncited_statement_gets_evidenced_citation (check_completion_quality.ClaimQuality.test_source_exact_uncited_statement_gets_evidenced_citation) ... ok
+test_wrong_citation_cannot_be_silently_redirected (check_completion_quality.ClaimQuality.test_wrong_citation_cannot_be_silently_redirected) ... ok
+test_exact_change_preserves_all_rows_without_model (check_completion_quality.TableIntentQuality.test_exact_change_preserves_all_rows_without_model) ... ok
+test_fraction_percentage_representation_is_explicit (check_completion_quality.TableIntentQuality.test_fraction_percentage_representation_is_explicit) ... ok
+test_full_catalog_reaches_values_after_first_three_rows (check_completion_quality.TableIntentQuality.test_full_catalog_reaches_values_after_first_three_rows) ... ok
+test_invented_missing_value_filter_rejected (check_completion_quality.TableIntentQuality.test_invented_missing_value_filter_rejected) ... ok
+test_percentage_points_use_explicit_units (check_completion_quality.TableIntentQuality.test_percentage_points_use_explicit_units) ... ok
+test_total_spending_ranks_sum_not_max (check_completion_quality.TableIntentQuality.test_total_spending_ranks_sum_not_max) ... ok
+test_unknown_subset_never_dropped (check_completion_quality.TableIntentQuality.test_unknown_subset_never_dropped) ... ok
+test_wrong_aggregate_rejected (check_completion_quality.TableIntentQuality.test_wrong_aggregate_rejected) ... ok
+test_attribution_frame_cannot_hide_changed_identifier_or_condition (check_completion_relevance.RecoveryRelevance.test_attribution_frame_cannot_hide_changed_identifier_or_condition) ... ok
+test_attribution_normalization_does_not_accept_arbitrary_suffix (check_completion_relevance.RecoveryRelevance.test_attribution_normalization_does_not_accept_arbitrary_suffix) ... ok
+test_explicit_negative_with_source_scope_keeps_direct_answer (check_completion_relevance.RecoveryRelevance.test_explicit_negative_with_source_scope_keeps_direct_answer) ... ok
+test_false_refusal_can_recover_an_explicit_requested_relationship (check_completion_relevance.RecoveryRelevance.test_false_refusal_can_recover_an_explicit_requested_relationship) ... ok
+test_literal_quoted_answer_survives_a_false_refusal (check_completion_relevance.RecoveryRelevance.test_literal_quoted_answer_survives_a_false_refusal) ... ok
+test_multiple_requested_identifiers_keep_both_supported_answers (check_completion_relevance.RecoveryRelevance.test_multiple_requested_identifiers_keep_both_supported_answers) ... ok
+test_quoted_frame_cannot_drop_condition_or_redirect_citation (check_completion_relevance.RecoveryRelevance.test_quoted_frame_cannot_drop_condition_or_redirect_citation) ... ok
+test_refusal_does_not_turn_into_a_related_fact (check_completion_relevance.RecoveryRelevance.test_refusal_does_not_turn_into_a_related_fact) ... ok
+test_refusal_never_becomes_a_global_absence_claim (check_completion_relevance.RecoveryRelevance.test_refusal_never_becomes_a_global_absence_claim) ... ok
+test_requested_identifier_does_not_borrow_neighbor_assignments (check_completion_relevance.RecoveryRelevance.test_requested_identifier_does_not_borrow_neighbor_assignments) ... ok
+test_source_attribution_frame_does_not_create_false_limitation (check_completion_relevance.RecoveryRelevance.test_source_attribution_frame_does_not_create_false_limitation) ... ok
+test_summary_keeps_related_equipment_conditions (check_completion_relevance.RecoveryRelevance.test_summary_keeps_related_equipment_conditions) ... ok
+test_supported_partial_answer_survives_missing_second_detail (check_completion_relevance.RecoveryRelevance.test_supported_partial_answer_survives_missing_second_detail) ... ok
+test_abstention_is_persisted_without_spurious_missing_citation_error (check_completion_relevance.RecoveryThroughChat.test_abstention_is_persisted_without_spurious_missing_citation_error) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9f9a2fed896f4726a17517fdce586a09\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9f9a2fed896f4726a17517fdce586a09\uploads
+ok
+test_ambiguous_assignment_does_not_choose_a_source_entity (check_completion_relevance.RecoveryThroughChat.test_ambiguous_assignment_does_not_choose_a_source_entity) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c1be5d9b9c394e66ad9ff5dad0b5f34c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c1be5d9b9c394e66ad9ff5dad0b5f34c\uploads
+ok
+test_assignment_reference_reuses_only_unique_immediate_user_entity (check_completion_relevance.RecoveryThroughChat.test_assignment_reference_reuses_only_unique_immediate_user_entity) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-45ba7812178d42909762e3caab3b525f\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-45ba7812178d42909762e3caab3b525f\uploads
+ok
+test_bounded_complete_qa_recovers_weak_lexical_question (check_completion_relevance.RecoveryThroughChat.test_bounded_complete_qa_recovers_weak_lexical_question) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-75e17ef447f34e1c876bf2741651e061\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-75e17ef447f34e1c876bf2741651e061\uploads
+ok
+test_complete_context_records_the_sources_actually_supplied (check_completion_relevance.RecoveryThroughChat.test_complete_context_records_the_sources_actually_supplied) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9118f2f8efb441359c6cd427b6833af3\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9118f2f8efb441359c6cd427b6833af3\uploads
+ok
+test_complete_qa_recovery_does_not_choose_one_of_multiple_files (check_completion_relevance.RecoveryThroughChat.test_complete_qa_recovery_does_not_choose_one_of_multiple_files) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-edf7cf06a48045a0b3c4544613331c30\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-edf7cf06a48045a0b3c4544613331c30\uploads
+ok
+test_complete_qa_recovery_never_sends_a_truncated_large_document (check_completion_relevance.RecoveryThroughChat.test_complete_qa_recovery_never_sends_a_truncated_large_document) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-009873f101334284b437a2605c4942f1\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-009873f101334284b437a2605c4942f1\uploads
+ok
+test_unrelated_immediate_question_cannot_reuse_an_older_entity (check_completion_relevance.RecoveryThroughChat.test_unrelated_immediate_question_cannot_reuse_an_older_entity) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-241c4e31d5264ad48180d0b14f0913c7\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-241c4e31d5264ad48180d0b14f0913c7\uploads
+ok
+test_unrelated_question_still_avoids_generation (check_completion_relevance.RecoveryThroughChat.test_unrelated_question_still_avoids_generation) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-80ca3a7a6dc24b2397743dd21d077585\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-80ca3a7a6dc24b2397743dd21d077585\uploads
+ok
+test_false_verified_dimension_blocks_release (check_review_drawings.DrawingReviewMetrics.test_false_verified_dimension_blocks_release) ... ok
+test_out_of_scope_and_duplicate_symbols_rejected (check_review_drawings.DrawingReviewMetrics.test_out_of_scope_and_duplicate_symbols_rejected) ... ok
+test_perfect_synthetic_fixture_is_not_qualified_real_corpus (check_review_drawings.DrawingReviewMetrics.test_perfect_synthetic_fixture_is_not_qualified_real_corpus) ... ok
+test_signal_line_cannot_pass_as_verified_process_connection (check_review_drawings.DrawingReviewMetrics.test_signal_line_cannot_pass_as_verified_process_connection) ... ok
+test_source_revision_mismatch_rejected (check_review_drawings.DrawingReviewMetrics.test_source_revision_mismatch_rejected) ... ok
+test_unresolved_exact_scope_fails_even_with_agreement (check_review_drawings.DrawingReviewMetrics.test_unresolved_exact_scope_fails_even_with_agreement) ... ok
+test_wrong_class_does_not_count_as_exact (check_review_drawings.DrawingReviewMetrics.test_wrong_class_does_not_count_as_exact) ... ok
+test_archives_paths_scripts_and_duplicate_json_are_rejected (check_review_security.OfflineReviewSecurity.test_archives_paths_scripts_and_duplicate_json_are_rejected) ... ok
+test_assignment_binding_tampering_rejected_even_with_reviewer_signature (check_review_security.OfflineReviewSecurity.test_assignment_binding_tampering_rejected_even_with_reviewer_signature) ... ok
+test_ciphertext_and_signature_tampering_rejected (check_review_security.OfflineReviewSecurity.test_ciphertext_and_signature_tampering_rejected) ... ok
+test_concurrent_head_change_rejected (check_review_security.OfflineReviewSecurity.test_concurrent_head_change_rejected) ... ok
+test_cross_file_material_not_exported (check_review_security.OfflineReviewSecurity.test_cross_file_material_not_exported) ... ok
+test_cross_file_review_citations_rejected (check_review_security.OfflineReviewSecurity.test_cross_file_review_citations_rejected) ... ok
+test_encrypted_signed_roundtrip_and_no_private_key_in_package (check_review_security.OfflineReviewSecurity.test_encrypted_signed_roundtrip_and_no_private_key_in_package) ... ok
+test_expiry_blocks_import (check_review_security.OfflineReviewSecurity.test_expiry_blocks_import) ... Timeout (0:02:00)!
+Thread 0x00001640 (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\review\store.py", line 53 in append
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\review\store.py", line 155 in package
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_review_security.py", line 50 in assignment
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_review_security.py", line 97 in test_expiry_blocks_import
+  File "E:\Python\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "E:\Python\Lib\unittest\case.py", line 669 in run
+  File "E:\Python\Lib\unittest\case.py", line 725 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\runner.py", line 257 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 60 in main
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 74 in <module>
+ok
+test_exponent_overflow_and_export_traversal_rejected (check_review_security.OfflineReviewSecurity.test_exponent_overflow_and_export_traversal_rejected) ... ok
+test_original_reviews_immutable (check_review_security.OfflineReviewSecurity.test_original_reviews_immutable) ... ok
+test_other_primary_does_not_see_first_submission (check_review_security.OfflineReviewSecurity.test_other_primary_does_not_see_first_submission) ... ok
+test_primary_cannot_adjudicate_same_item (check_review_security.OfflineReviewSecurity.test_primary_cannot_adjudicate_same_item) ... ok
+test_production_database_name_rejected (check_review_security.OfflineReviewSecurity.test_production_database_name_rejected) ... ok
+test_replay_identical_is_idempotent_conflict_requires_correction (check_review_security.OfflineReviewSecurity.test_replay_identical_is_idempotent_conflict_requires_correction) ... ok
+test_revocation_blocks_import (check_review_security.OfflineReviewSecurity.test_revocation_blocks_import) ... ok
+test_safety_violation_is_hard_failure_even_with_insufficient_sample (check_review_security.OfflineReviewSecurity.test_safety_violation_is_hard_failure_even_with_insufficient_sample) ... ok
+test_same_signing_key_cannot_create_second_reviewer (check_review_security.OfflineReviewSecurity.test_same_signing_key_cannot_create_second_reviewer) ... ok
+test_signed_withdrawal_preserves_original_and_is_idempotent (check_review_security.OfflineReviewSecurity.test_signed_withdrawal_preserves_original_and_is_idempotent) ... ok
+test_stale_source_or_candidate_is_rejected (check_review_security.OfflineReviewSecurity.test_stale_source_or_candidate_is_rejected) ... ok
+test_two_primary_reviews_required_and_disagreement_needs_third (check_review_security.OfflineReviewSecurity.test_two_primary_reviews_required_and_disagreement_needs_third) ... ok
+test_wrong_recipient_and_sender_rejected (check_review_security.OfflineReviewSecurity.test_wrong_recipient_and_sender_rejected) ... ok
+test_count_chat_and_review_cannot_automatically_become_exact (check_drawing_analysis.DrawingChatTests.test_count_chat_and_review_cannot_automatically_become_exact) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6119cc0cb9184a73a53612220a9c410a\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6119cc0cb9184a73a53612220a9c410a\uploads
+ok
+test_cross_conversation_render_and_stale_review_rejected (check_drawing_analysis.DrawingChatTests.test_cross_conversation_render_and_stale_review_rejected) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d9b8144c473b4d2eafe1c4dd9224c8cb\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d9b8144c473b4d2eafe1c4dd9224c8cb\uploads
+ok
+test_real_drawing_number_and_branch_followup_revision (check_drawing_analysis.DrawingChatTests.test_real_drawing_number_and_branch_followup_revision) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-94176b567c3648d3aadbe9531a271dfa\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-94176b567c3648d3aadbe9531a271dfa\uploads
+ok
+test_synthetic_title_block_beats_unrelated_revision_note (check_drawing_analysis.DrawingChatTests.test_synthetic_title_block_beats_unrelated_revision_note) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-40669ef5b378448e9b3264b08ecd5e57\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-40669ef5b378448e9b3264b08ecd5e57\uploads
+ok
+test_unavailable_symbol_is_not_text_count_or_zero (check_drawing_analysis.DrawingChatTests.test_unavailable_symbol_is_not_text_count_or_zero) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-605885c8543e49cb84331b605a1221be\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-605885c8543e49cb84331b605a1221be\uploads
+ok
+test_crop_and_user_unit_round_trip (check_drawing_analysis.GeometryTests.test_crop_and_user_unit_round_trip) ... ok
+test_crossing_lines_do_not_create_connections (check_drawing_analysis.GeometryTests.test_crossing_lines_do_not_create_connections) ... ok
+test_determinism_or_high_confidence_never_grants_exact (check_drawing_analysis.GeometryTests.test_determinism_or_high_confidence_never_grants_exact) ... ok
+test_duplicate_tiles_do_not_duplicate_symbols (check_drawing_analysis.GeometryTests.test_duplicate_tiles_do_not_duplicate_symbols) ... ok
+test_independent_matching_penalizes_misses_and_wrong_classes (check_drawing_analysis.GeometryTests.test_independent_matching_penalizes_misses_and_wrong_classes) ... ok
+test_opposed_triangles_rotated_scaled_and_distinct_internal_mark (check_drawing_analysis.GeometryTests.test_opposed_triangles_rotated_scaled_and_distinct_internal_mark) ... ok
+test_rendered_landmarks_match_crop_rotation_and_user_unit (check_drawing_analysis.GeometryTests.test_rendered_landmarks_match_crop_rotation_and_user_unit) ... ok
+test_rotations_have_independently_expected_corners (check_drawing_analysis.GeometryTests.test_rotations_have_independently_expected_corners) ... ok
+test_units_and_nts_are_guarded (check_drawing_analysis.GeometryTests.test_units_and_nts_are_guarded) ... ok
+test_exhaustive_review_total_uses_reviewed_boxes_and_saved_label (check_drawing_annotations.AnnotationTests.test_exhaustive_review_total_uses_reviewed_boxes_and_saved_label) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4b826fcd40df48e6bfc930f4db2b8a00\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4b826fcd40df48e6bfc930f4db2b8a00\uploads
+ok
+test_json_result_is_rejected_if_review_changes_before_release (check_drawing_annotations.AnnotationTests.test_json_result_is_rejected_if_review_changes_before_release) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-53666e34d86b410bbd857fa41b43529c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-53666e34d86b410bbd857fa41b43529c\uploads
+ok
+test_review_draft_restoration_is_scoped_versioned_and_never_attests (check_drawing_annotations.AnnotationTests.test_review_draft_restoration_is_scoped_versioned_and_never_attests) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ca3c78fadef24d26806e26210bedfd4c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ca3c78fadef24d26806e26210bedfd4c\uploads
+ok
+test_reviewed_connection_reaches_chat_and_signal_is_not_process (check_drawing_annotations.AnnotationTests.test_reviewed_connection_reaches_chat_and_signal_is_not_process) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c7fa270f10014906b05696a297a324be\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c7fa270f10014906b05696a297a324be\uploads
+ok
+test_uploaded_reference_is_scoped_and_deleted_reference_invalidates_template (check_drawing_annotations.AnnotationTests.test_uploaded_reference_is_scoped_and_deleted_reference_invalidates_template) ... Timeout (0:02:00)!
+Thread 0x00002e20 [asyncio-portal-2ba717cce10] (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 379 in upgrade
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 106 in init
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\main.py", line 175 in init_db
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\main.py", line 339 in lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 247 in merged_lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 247 in merged_lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\routing.py", line 654 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 2773 in app
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\routing.py", line 676 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 49 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\file_routes.py", line 17 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\middleware\errors.py", line 151 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\telemetry\_runtime.py", line 238 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\applications.py", line 1202 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\testclient.py", line 527 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 265 in _call_func
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 327 in _run_coro
+  File "E:\Python\Lib\asyncio\events.py", line 94 in _run
+  File "E:\Python\Lib\asyncio\base_events.py", line 2056 in _run_once
+  File "E:\Python\Lib\asyncio\base_events.py", line 677 in run_forever
+  File "E:\Python\Lib\asyncio\base_events.py", line 706 in run_until_complete
+  File "E:\Python\Lib\asyncio\runners.py", line 128 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2548 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 538 in run_blocking_portal
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00001640 (most recent call first):
+  File "E:\Python\Lib\threading.py", line 369 in wait
+  File "E:\Python\Lib\concurrent\futures\_base.py", line 449 in result
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 340 in call
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\testclient.py", line 511 in __enter__
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_rag.py", line 63 in setUp
+  File "E:\Python\Lib\unittest\case.py", line 612 in _callSetUp
+  File "E:\Python\Lib\unittest\case.py", line 665 in run
+  File "E:\Python\Lib\unittest\case.py", line 725 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\runner.py", line 257 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 60 in main
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 74 in <module>
+SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0b4bac0b202947e990548f783d4ff921\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0b4bac0b202947e990548f783d4ff921\uploads
+ok
+test_artifact_integrity_and_delete_outbox (check_drawing_safety.DrawingSafetyTests.test_artifact_integrity_and_delete_outbox) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-73ee4673b9f449e781fb414062eeae98\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-73ee4673b9f449e781fb414062eeae98\uploads
+ok
+test_explicit_table_dimension_and_unit_conversion_through_chat (check_drawing_safety.DrawingSafetyTests.test_explicit_table_dimension_and_unit_conversion_through_chat) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-2bfbfe65b5a641d68e67cfe8d5b24b71\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-2bfbfe65b5a641d68e67cfe8d5b24b71\uploads
+ok
+test_review_change_invalidates_saved_tool_evidence_and_release_revision (check_drawing_safety.DrawingSafetyTests.test_review_change_invalidates_saved_tool_evidence_and_release_revision) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4a9c9735a4204cbb95d99924dddb330d\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4a9c9735a4204cbb95d99924dddb330d\uploads
+ok
+test_revision_table_corroborates_without_selecting_largest_revision (check_drawing_safety.DrawingSafetyTests.test_revision_table_corroborates_without_selecting_largest_revision) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5c680a3b1cf84811b3caa734b1939378\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5c680a3b1cf84811b3caa734b1939378\uploads
+ok
+test_zero_count_review_requires_analyzed_real_page (check_drawing_safety.DrawingSafetyTests.test_zero_count_review_requires_analyzed_real_page) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5976ccc9f6e24cca865d0b491191f684\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5976ccc9f6e24cca865d0b491191f684\uploads
+ok
+test_changed_embedding_model_requires_reindex (check_rag.Checks.test_changed_embedding_model_requires_reindex) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-b9eeb284fe394a36b051dc80bf411d05\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-b9eeb284fe394a36b051dc80bf411d05\uploads
+ok
+test_citation_chunk_boundaries_unknown_and_unfinished (check_rag.Checks.test_citation_chunk_boundaries_unknown_and_unfinished) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-699a164d84e142fda1ee277e465d5e9b\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-699a164d84e142fda1ee277e465d5e9b\uploads
+ok
+test_conflicting_documents_both_reach_model_as_scoped_data (check_rag.Checks.test_conflicting_documents_both_reach_model_as_scoped_data) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0251a803fee94e9cba6d5cd35276c29a\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0251a803fee94e9cba6d5cd35276c29a\uploads
+ok
+test_context_budget_and_dimension_mismatch_fail_explicitly (check_rag.Checks.test_context_budget_and_dimension_mismatch_fail_explicitly) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cf69cb4796fa4a6ab0c8c8c3eaf92093\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cf69cb4796fa4a6ab0c8c8c3eaf92093\uploads
+ok
+test_cross_conversation_file_cannot_attach_or_retrieve (check_rag.Checks.test_cross_conversation_file_cannot_attach_or_retrieve) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-91ceef3a7dd0437da67730082d55d67e\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-91ceef3a7dd0437da67730082d55d67e\uploads
+ok
+test_csv_rows_metadata_and_docx (check_rag.Checks.test_csv_rows_metadata_and_docx) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c625a60b995543718d08b77902c1503b\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c625a60b995543718d08b77902c1503b\uploads
+ok
+test_delete_conversation_removes_files (check_rag.Checks.test_delete_conversation_removes_files) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-7d03353935e046a4aefd044f9122b0a5\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-7d03353935e046a4aefd044f9122b0a5\uploads
+ok
+test_delete_file_cascades_vectors_citations_and_physical_bytes (check_rag.Checks.test_delete_file_cascades_vectors_citations_and_physical_bytes) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d6d4d1245c93406e9c69b4f8127b4fdb\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d6d4d1245c93406e9c69b4f8127b4fdb\uploads
+ok
+test_duplicate_upload_and_index_reuse (check_rag.Checks.test_duplicate_upload_and_index_reuse) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f993d07e4a194f03b696fca402bac306\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f993d07e4a194f03b696fca402bac306\uploads
+ok
+test_edit_and_retry_preserve_attachment_and_retrieval_scope (check_rag.Checks.test_edit_and_retry_preserve_attachment_and_retrieval_scope) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5f0a86f8841f4c92983d65631bed1c63\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5f0a86f8841f4c92983d65631bed1c63\uploads
+ok
+test_filename_safety_download_headers_and_image_preview (check_rag.Checks.test_filename_safety_download_headers_and_image_preview) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-30833e8f52964e2dab8e5d7bc52d3813\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-30833e8f52964e2dab8e5d7bc52d3813\uploads
+ok
+test_index_failure_can_retry_and_pending_restart_is_not_stuck (check_rag.Checks.test_index_failure_can_retry_and_pending_restart_is_not_stuck) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-86c54588b96d47d6b31ec1eff6070c5c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-86c54588b96d47d6b31ec1eff6070c5c\uploads
+ok
+test_injection_is_untrusted_data_and_debug_disabled_by_default (check_rag.Checks.test_injection_is_untrusted_data_and_debug_disabled_by_default) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-7cce3668fb7e4a81a7e906e84beda5b4\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-7cce3668fb7e4a81a7e906e84beda5b4\uploads
+Timeout (0:02:00)!
+Thread 0x0000447c [AnyIO worker thread] (most recent call first):
+  File "E:\Python\Lib\threading.py", line 369 in wait
+  File "E:\Python\Lib\queue.py", line 199 in get
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1089 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005f78 [asyncio-portal-2ba705b0590] (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\rag.py", line 120 in state
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\rag.py", line 184 in _index
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\rag.py", line 139 in index
+  File "E:\Python\Lib\asyncio\events.py", line 94 in _run
+  File "E:\Python\Lib\asyncio\base_events.py", line 2056 in _run_once
+  File "E:\Python\Lib\asyncio\base_events.py", line 677 in run_forever
+  File "E:\Python\Lib\asyncio\base_events.py", line 706 in run_until_complete
+  File "E:\Python\Lib\asyncio\runners.py", line 128 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2548 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 538 in run_blocking_portal
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00001640 (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 135 in row
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_rag.py", line 76 in upload
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_rag.py", line 217 in test_injection_is_untrusted_data_and_debug_disabled_by_default
+  File "E:\Python\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "E:\Python\Lib\unittest\case.py", line 669 in run
+  File "E:\Python\Lib\unittest\case.py", line 725 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\runner.py", line 257 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 60 in main
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 74 in <module>
+ok
+test_invalid_content_mime_empty_and_size_rejected (check_rag.Checks.test_invalid_content_mime_empty_and_size_rejected) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-afa20a0fdd29449fb383c6ba9d29df28\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-afa20a0fdd29449fb383c6ba9d29df28\uploads
+ok
+test_multiple_attachments_and_limits_are_enforced (check_rag.Checks.test_multiple_attachments_and_limits_are_enforced) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9ef7cf7171c14dd9ad408231143cf43c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-9ef7cf7171c14dd9ad408231143cf43c\uploads
+ok
+test_no_evidence_does_not_hallucinate_a_model_answer (check_rag.Checks.test_no_evidence_does_not_hallucinate_a_model_answer) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fa9e5fd48de742259215b4632c77fb12\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fa9e5fd48de742259215b4632c77fb12\uploads
+ok
+test_pdf_text_extraction_preserves_page_number (check_rag.Checks.test_pdf_text_extraction_preserves_page_number) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fd4c7d0a131145e2a25bd528d18beb9c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fd4c7d0a131145e2a25bd528d18beb9c\uploads
+ok
+test_query_rewrite_and_fallback_use_selected_history (check_rag.Checks.test_query_rewrite_and_fallback_use_selected_history) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0ec144cc21874c8388cf7e0d33834b38\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0ec144cc21874c8388cf7e0d33834b38\uploads
+ok
+test_replacement_invalidates_old_sources_and_relinks_message (check_rag.Checks.test_replacement_invalidates_old_sources_and_relinks_message) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-918305671c644598a1c3b64fd8192dde\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-918305671c644598a1c3b64fd8192dde\uploads
+ok
+test_restart_marks_interrupted_index_and_keeps_ready_vectors (check_rag.Checks.test_restart_marks_interrupted_index_and_keeps_ready_vectors) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fd1d1b8fa49545c9b5431825874f6fbf\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-fd1d1b8fa49545c9b5431825874f6fbf\uploads
+ok
+test_scanned_pdf_is_an_explicit_failed_state (check_rag.Checks.test_scanned_pdf_is_an_explicit_failed_state) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-a7593f8d24da4f1c97342b35fd13e226\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-a7593f8d24da4f1c97342b35fd13e226\uploads
+ok
+test_scoped_retrieval_stream_citations_and_restoration (check_rag.Checks.test_scoped_retrieval_stream_citations_and_restoration) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e6f43016371c4c3a817b2a1cee3fab93\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e6f43016371c4c3a817b2a1cee3fab93\uploads
+ok
+test_required_sources_are_all_or_nothing_with_shared_formatter (check_answer_references.CompleteEvidenceBudget.test_required_sources_are_all_or_nothing_with_shared_formatter) ... ok
+test_changed_or_deselected_file_cannot_supply_old_answer_evidence (check_answer_references.ReferenceIntegration.test_changed_or_deselected_file_cannot_supply_old_answer_evidence) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d107081d5e524736961f99e547203245\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d107081d5e524736961f99e547203245\uploads
+ok
+test_exact_operation_is_never_downgraded_to_approximate_retrieval (check_answer_references.ReferenceIntegration.test_exact_operation_is_never_downgraded_to_approximate_retrieval) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-48c4e6e0278d4674bf4b34e079c747d3\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-48c4e6e0278d4674bf4b34e079c747d3\uploads
+ok
+test_explicit_filename_is_not_interpreted_as_previous_answer (check_answer_references.ReferenceIntegration.test_explicit_filename_is_not_interpreted_as_previous_answer) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-dca9ef3076274341bc8bc09a053217ac\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-dca9ef3076274341bc8bc09a053217ac\uploads
+ok
+test_followup_targets_answer_point_and_keeps_original_question (check_answer_references.ReferenceIntegration.test_followup_targets_answer_point_and_keeps_original_question) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f147b65ad1354b18aad7e53351d6b8b9\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f147b65ad1354b18aad7e53351d6b8b9\uploads
+ok
+test_known_canonical_citation_remains_readable_with_index_unavailable (check_answer_references.ReferenceIntegration.test_known_canonical_citation_remains_readable_with_index_unavailable) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e90c5542bfd540c0a70caf870a14e9e4\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-e90c5542bfd540c0a70caf870a14e9e4\uploads
+ok
+test_known_source_and_retrieval_send_identical_generation_prompts (check_answer_references.ReferenceIntegration.test_known_source_and_retrieval_send_identical_generation_prompts) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6578c219c85b4f0e867a2d49dfaeae0b\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6578c219c85b4f0e867a2d49dfaeae0b\uploads
+ok
+test_original_section_scope_is_preserved_without_using_answer_ordinal (check_answer_references.ReferenceIntegration.test_original_section_scope_is_preserved_without_using_answer_ordinal) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-59b1bd3af11e4d69bc309eb81106e215\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-59b1bd3af11e4d69bc309eb81106e215\uploads
+Timeout (0:02:00)!
+Thread 0x00000e7c [Thread-224 (_readerthread)] (most recent call first):
+  File "E:\Python\Lib\subprocess.py", line 1614 in _readerthread
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x000005c8 [Thread-223 (_readerthread)] (most recent call first):
+  File "E:\Python\Lib\subprocess.py", line 1614 in _readerthread
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002080 [AnyIO worker thread] (most recent call first):
+  File "E:\Python\Lib\threading.py", line 1133 in join
+  File "E:\Python\Lib\subprocess.py", line 1662 in _communicate
+  File "E:\Python\Lib\subprocess.py", line 1221 in communicate
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\parser_registry.py", line 118 in extract_isolated
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 39 in extract
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00000c8c [asyncio-portal-2ba71b74c90] (most recent call first):
+  File "E:\Python\Lib\asyncio\windows_events.py", line 778 in _poll
+  File "E:\Python\Lib\asyncio\windows_events.py", line 446 in select
+  File "E:\Python\Lib\asyncio\base_events.py", line 2018 in _run_once
+  File "E:\Python\Lib\asyncio\base_events.py", line 677 in run_forever
+  File "E:\Python\Lib\asyncio\base_events.py", line 706 in run_until_complete
+  File "E:\Python\Lib\asyncio\runners.py", line 128 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2548 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 538 in run_blocking_portal
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00001640 (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 135 in row
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_rag.py", line 76 in upload
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_answer_references.py", line 119 in test_original_section_scope_is_preserved_without_using_answer_ordinal
+  File "E:\Python\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "E:\Python\Lib\unittest\case.py", line 669 in run
+  File "E:\Python\Lib\unittest\case.py", line 725 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\runner.py", line 257 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 60 in main
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 74 in <module>
+ok
+test_reference_uses_parent_branch_not_newest_sibling (check_answer_references.ReferenceIntegration.test_reference_uses_parent_branch_not_newest_sibling) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ab3f5200b8e2478d82fd20d2b9d2c519\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ab3f5200b8e2478d82fd20d2b9d2c519\uploads
+ok
+test_removed_citation_is_not_redirected_to_current_content (check_answer_references.ReferenceIntegration.test_removed_citation_is_not_redirected_to_current_content) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ec8421156ee147429743abecada6d9e3\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-ec8421156ee147429743abecada6d9e3\uploads
+ok
+test_summarize_point_does_not_become_whole_document_summary (check_answer_references.ReferenceIntegration.test_summarize_point_does_not_become_whole_document_summary) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4b5b781be7df4616aa623a26e2f64d53\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4b5b781be7df4616aa623a26e2f64d53\uploads
+ok
+test_uncited_prior_point_uses_current_retrieval_instead_of_trusting_history (check_answer_references.ReferenceIntegration.test_uncited_prior_point_uses_current_retrieval_instead_of_trusting_history) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5ed5d6232cd9440197ac8fb431cc48a9\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-5ed5d6232cd9440197ac8fb431cc48a9\uploads
+ok
+test_bullets_are_positional_not_document_numbers (check_answer_references.StructureTests.test_bullets_are_positional_not_document_numbers) ... ok
+test_heading_reference_uses_answer_headings (check_answer_references.StructureTests.test_heading_reference_uses_answer_headings) ... ok
+test_multiple_lists_require_clarification (check_answer_references.StructureTests.test_multiple_lists_require_clarification) ... ok
+test_nonexistent_and_oversized_references_do_not_guess (check_answer_references.StructureTests.test_nonexistent_and_oversized_references_do_not_guess) ... ok
+test_ordered_points_skip_nested_lists_code_and_quotes (check_answer_references.StructureTests.test_ordered_points_skip_nested_lists_code_and_quotes) ... ok
+test_fabricated_numeric_claim_never_reaches_sse (check_claim_release.ClaimReleaseTests.test_fabricated_numeric_claim_never_reaches_sse) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6d6a20bf5e284c75a0396889af2967ee\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6d6a20bf5e284c75a0396889af2967ee\uploads
+ok
+test_missing_citations_fall_back_to_actual_passages (check_claim_release.ClaimReleaseTests.test_missing_citations_fall_back_to_actual_passages) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c36b303f6ae149e1a877861e50556802\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c36b303f6ae149e1a877861e50556802\uploads
+ok
+test_omitted_competing_value_is_disclosed_before_sse_release (check_claim_release.ClaimReleaseTests.test_omitted_competing_value_is_disclosed_before_sse_release) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6d38e2f91abe4cef9b225022c61c7b63\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-6d38e2f91abe4cef9b225022c61c7b63\uploads
+ok
+test_source_substring_cannot_remove_a_numeric_condition (check_claim_release.ClaimReleaseTests.test_source_substring_cannot_remove_a_numeric_condition) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f7deefd364444275b4263e4c32311e25\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f7deefd364444275b4263e4c32311e25\uploads
+ok
+test_spelled_out_numbers_cannot_bypass_critical_value_gate (check_claim_release.ClaimReleaseTests.test_spelled_out_numbers_cannot_bypass_critical_value_gate) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4846e18671c24505a5fa8cb4e5383a8c\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-4846e18671c24505a5fa8cb4e5383a8c\uploads
+ok
+test_conceptual_contrast_routes_to_document_evidence (check_claim_release.ResearchTests.test_conceptual_contrast_routes_to_document_evidence) ... ok
+test_field_conflicts_normalize_units_but_not_revision_identifiers (check_claim_release.ResearchTests.test_field_conflicts_normalize_units_but_not_revision_identifiers) ... ok
+test_gap_matrix_preserves_missing_subquestion_and_file (check_claim_release.ResearchTests.test_gap_matrix_preserves_missing_subquestion_and_file) ... ok
+test_ranking_keeps_features_and_exact_identifier (check_claim_release.ResearchTests.test_ranking_keeps_features_and_exact_identifier) ... ok
+test_short_excerpt_preserves_byline_and_normalizes_layout_whitespace (check_claim_release.ResearchTests.test_short_excerpt_preserves_byline_and_normalizes_layout_whitespace) ... ok
+test_subquestion_budget_is_disclosed_instead_of_dropping_requests (check_claim_release.ResearchTests.test_subquestion_budget_is_disclosed_instead_of_dropping_requests) ... ok
+test_comparisons_use_exact_averages_before_rounding (check_table_comparisons.ArithmeticTests.test_comparisons_use_exact_averages_before_rounding) ... ok
+test_exact_decimal_change_and_source_rows (check_table_comparisons.ArithmeticTests.test_exact_decimal_change_and_source_rows) ... ok
+test_filter_is_applied_before_comparison (check_table_comparisons.ArithmeticTests.test_filter_is_applied_before_comparison) ... ok
+test_formula_without_cache_cannot_be_compared (check_table_comparisons.ArithmeticTests.test_formula_without_cache_cannot_be_compared) ... ok
+test_missing_group_is_not_zero (check_table_comparisons.ArithmeticTests.test_missing_group_is_not_zero) ... ok
+test_multicolumn_selectors_must_be_complete_and_exact (check_table_comparisons.ArithmeticTests.test_multicolumn_selectors_must_be_complete_and_exact) ... ok
+test_partial_sum_cannot_be_compared_or_ranked (check_table_comparisons.ArithmeticTests.test_partial_sum_cannot_be_compared_or_ranked) ... ok
+test_rank_ties_and_ascending_order (check_table_comparisons.ArithmeticTests.test_rank_ties_and_ascending_order) ... ok
+test_repeating_ratio_preserves_fraction_and_rounding (check_table_comparisons.ArithmeticTests.test_repeating_ratio_preserves_fraction_and_rounding) ... ok
+test_schema_rejects_untrusted_options_and_legacy_spec_still_works (check_table_comparisons.ArithmeticTests.test_schema_rejects_untrusted_options_and_legacy_spec_still_works) ... ok
+test_source_row_manifest_is_bounded_but_sensitive (check_table_comparisons.ArithmeticTests.test_source_row_manifest_is_bounded_but_sensitive) ... ok
+test_untrusted_derived_arguments_are_rejected (check_table_comparisons.ArithmeticTests.test_untrusted_derived_arguments_are_rejected) ... ok
+test_zero_and_negative_baselines_are_explicit (check_table_comparisons.ArithmeticTests.test_zero_and_negative_baselines_are_explicit) ... ok
+test_chat_uses_deterministic_values_and_persists_tool_evidence (check_table_comparisons.ComparisonChatTests.test_chat_uses_deterministic_values_and_persists_tool_evidence) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cb8bb34cd8e04b08b8434d891bcd9395\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cb8bb34cd8e04b08b8434d891bcd9395\uploads
+ok
+test_planner_tool_uses_same_arithmetic_and_revision_boundary (check_table_comparisons.ComparisonChatTests.test_planner_tool_uses_same_arithmetic_and_revision_boundary) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-793a17184b3b4568b9cbe0a5d675d2e3\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-793a17184b3b4568b9cbe0a5d675d2e3\uploads
+ok
+test_single_spreadsheet_comparison_does_not_require_two_files (check_table_comparisons.ComparisonChatTests.test_single_spreadsheet_comparison_does_not_require_two_files) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-de67d6fb3e2e490a8491fe88a2d03d44\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-de67d6fb3e2e490a8491fe88a2d03d44\uploads
+ok
+test_unrequested_model_filter_cannot_change_population (check_table_comparisons.ComparisonChatTests.test_unrequested_model_filter_cannot_change_population) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-eda52163e4d2416ba74489b948767517\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-eda52163e4d2416ba74489b948767517\uploads
+ok
+test_compact_packet_keeps_provenance_and_cannot_override_citation (check_answering.AnsweringTests.test_compact_packet_keeps_provenance_and_cannot_override_citation) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-8e300eeb598b42c3b5a3a4529118e0d8\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-8e300eeb598b42c3b5a3a4529118e0d8\uploads
+ok
+test_complete_context_never_silently_drops_sections (check_answering.AnsweringTests.test_complete_context_never_silently_drops_sections) ... Timeout (0:02:00)!
+Thread 0x00003f24 [asyncio-portal-2ba72a3b690] (most recent call first):
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 379 in upgrade
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\documents.py", line 106 in init
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\main.py", line 175 in init_db
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\main.py", line 339 in lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 247 in merged_lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 247 in merged_lifespan
+  File "E:\Python\Lib\contextlib.py", line 214 in __aenter__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\routing.py", line 654 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\routing.py", line 2773 in app
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\routing.py", line 676 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 49 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\RAG\file_routes.py", line 17 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\middleware\errors.py", line 151 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\telemetry\_runtime.py", line 238 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\fastapi\applications.py", line 1202 in __call__
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\testclient.py", line 527 in lifespan
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 265 in _call_func
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 327 in _run_coro
+  File "E:\Python\Lib\asyncio\events.py", line 94 in _run
+  File "E:\Python\Lib\asyncio\base_events.py", line 2056 in _run_once
+  File "E:\Python\Lib\asyncio\base_events.py", line 677 in run_forever
+  File "E:\Python\Lib\asyncio\base_events.py", line 706 in run_until_complete
+  File "E:\Python\Lib\asyncio\runners.py", line 128 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2548 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 538 in run_blocking_portal
+  File "E:\Python\Lib\threading.py", line 1024 in run
+  File "E:\Python\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "E:\Python\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00001640 (most recent call first):
+  File "E:\Python\Lib\threading.py", line 369 in wait
+  File "E:\Python\Lib\concurrent\futures\_base.py", line 449 in result
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\anyio\from_thread.py", line 340 in call
+  File "D:\Projects\LLM-chat-interface-tutorial\.venv\Lib\site-packages\starlette\testclient.py", line 511 in __enter__
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\check_rag.py", line 63 in setUp
+  File "E:\Python\Lib\unittest\case.py", line 612 in _callSetUp
+  File "E:\Python\Lib\unittest\case.py", line 665 in run
+  File "E:\Python\Lib\unittest\case.py", line 725 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\suite.py", line 122 in run
+  File "E:\Python\Lib\unittest\suite.py", line 84 in __call__
+  File "E:\Python\Lib\unittest\runner.py", line 257 in run
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 60 in main
+  File "D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\run_regression.py", line 74 in <module>
+SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0fb1f2f7ac8d467098801a05ed8f0b9e\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-0fb1f2f7ac8d467098801a05ed8f0b9e\uploads
+ok
+test_coverage_requires_substantive_output_and_does_not_claim_proof (check_answering.AnsweringTests.test_coverage_requires_substantive_output_and_does_not_claim_proof) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-937cfc9fc8744ada9a88ec1da8d31cd4\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-937cfc9fc8744ada9a88ec1da8d31cd4\uploads
+ok
+test_curly_quotes_are_verified_as_quotes_not_question_marks (check_answering.AnsweringTests.test_curly_quotes_are_verified_as_quotes_not_question_marks) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-51b7e370545a4c47ad159ab2ba55bc18\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-51b7e370545a4c47ad159ab2ba55bc18\uploads
+ok
+test_huge_task_rejected_before_model_inference (check_answering.AnsweringTests.test_huge_task_rejected_before_model_inference) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-3b4c6abc414d403eb8f19db77facb489\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-3b4c6abc414d403eb8f19db77facb489\uploads
+ok
+test_ollama_usage_survives_streaming_and_missing_counts_stay_unknown (check_answering.AnsweringTests.test_ollama_usage_survives_streaming_and_missing_counts_stay_unknown) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c996d9e5096d474a99996c03119c6903\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-c996d9e5096d474a99996c03119c6903\uploads
+ok
+test_output_sections_are_not_document_section_selectors (check_answering.AnsweringTests.test_output_sections_are_not_document_section_selectors) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cef0327d256d4375bebc3b0c7ef85512\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-cef0327d256d4375bebc3b0c7ef85512\uploads
+ok
+test_parsed_document_works_without_semantic_index (check_answering.AnsweringTests.test_parsed_document_works_without_semantic_index) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-29134cc99c0743d58da88969eec4e1f5\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-29134cc99c0743d58da88969eec4e1f5\uploads
+ok
+test_partial_coverage_warning_is_emitted_and_persisted (check_answering.AnsweringTests.test_partial_coverage_warning_is_emitted_and_persisted) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-2c01ac7ace444f3eb0a6d4635e28f913\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-2c01ac7ace444f3eb0a6d4635e28f913\uploads
+ok
+test_selected_section_and_file_scope_are_preserved (check_answering.AnsweringTests.test_selected_section_and_file_scope_are_preserved) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d8e5f377ac4747f581a89b45b88e4370\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-d8e5f377ac4747f581a89b45b88e4370\uploads
+ok
+test_small_complete_document_skips_summary_and_retrieval (check_answering.AnsweringTests.test_small_complete_document_skips_summary_and_retrieval) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-85ab2728a86a41889557352cf569c53e\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-85ab2728a86a41889557352cf569c53e\uploads
+ok
+test_task_changes_invalidate_summary_cache_and_reduction_keeps_objective (check_answering.AnsweringTests.test_task_changes_invalidate_summary_cache_and_reduction_keeps_objective) ... SQLite database: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f066c37c93cf4bc3bcab7cd976bc13ce\chat.db
+Uploads: D:\Projects\LLM-chat-interface-tutorial\Stage 9(Files attachments and RAG)\tests\.artifacts\stage9-rag-test-f066c37c93cf4bc3bcab7cd976bc13ce\uploads
+ok
+
+----------------------------------------------------------------------
+Ran 200 tests in 648.977s
+
+OK

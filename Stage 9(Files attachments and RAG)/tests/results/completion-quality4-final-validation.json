@@ -1,0 +1,204 @@
+{
+  "created_at_utc": "2026-10-25T02:42:56.973918+00:00",
+  "checks": {
+    "regression_complete": true,
+    "regression_unchanged": true,
+    "regression_snapshot": true,
+    "browser_complete": true,
+    "browser_unchanged": true,
+    "browser_snapshot": true,
+    "live_complete": true,
+    "live_unchanged": true,
+    "live_snapshot": true,
+    "performance_complete": true,
+    "performance_unchanged": true,
+    "performance_snapshot": true,
+    "qa-performance_complete": true,
+    "qa-performance_unchanged": true,
+    "qa-performance_snapshot": true,
+    "focused_passed": true,
+    "focused_snapshot": true,
+    "full_passed": true,
+    "full_snapshot": true,
+    "source_hashes": true,
+    "database_sha256": true,
+    "models": true,
+    "settings": true,
+    "effective_frozen_settings": true,
+    "dependencies": true,
+    "entry_database_sha256": true,
+    "entry_models": true,
+    "entry_settings": true,
+    "entry_effective_frozen_settings": true,
+    "entry_dependencies": true,
+    "released_equals_persisted": true,
+    "baseline_qa": true,
+    "candidate_qa": true
+  },
+  "all_closeout_checks_passed": true,
+  "remaining_metric_misses": [
+    {
+      "id": "museum_agreements-4",
+      "metrics": {
+        "hit_at_k": 0,
+        "answer_fact_terms": 0
+      }
+    },
+    {
+      "id": "poisoned_catalog-2",
+      "metrics": {
+        "abstention_correct": 0
+      }
+    },
+    {
+      "id": "cargo_registry-2",
+      "metrics": {
+        "abstention_correct": 0
+      }
+    }
+  ],
+  "before": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 1.0,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9666666666666667,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 23
+    },
+    "abstention_correct": {
+      "mean": 0.8,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 2820.755,
+      "p95": 4328.89
+    },
+    "ttft_ms": {
+      "median": 1631.035,
+      "p95": 3001.83
+    },
+    "retrieval_ms": {
+      "median": 24.575,
+      "p95": 100.37
+    },
+    "model_ms": {
+      "median": 596.7049999999999,
+      "p95": 1933.42
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "after": {
+    "cases": 40,
+    "hit_at_k": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "recall_at_k": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "mrr": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "ndcg": {
+      "mean": 0.95,
+      "measured_cases": 20
+    },
+    "route_correct": {
+      "mean": 1.0,
+      "measured_cases": 40
+    },
+    "tool_correct": {
+      "mean": 1.0,
+      "measured_cases": 10
+    },
+    "answer_fact_terms": {
+      "mean": 0.9666666666666667,
+      "measured_cases": 30
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "measured_cases": 23
+    },
+    "abstention_correct": {
+      "mean": 0.8,
+      "measured_cases": 10
+    },
+    "total_ms": {
+      "median": 3025.745,
+      "p95": 4507.29
+    },
+    "ttft_ms": {
+      "median": 1692.025,
+      "p95": 3185.5
+    },
+    "retrieval_ms": {
+      "median": 21.994999999999997,
+      "p95": 515.85
+    },
+    "model_ms": {
+      "median": 628.22,
+      "p95": 1259.43
+    },
+    "model_calls": {
+      "median": 2.0,
+      "p95": 3
+    }
+  },
+  "human_acceptance": {
+    "general": "Pending",
+    "real_pid": "Pending",
+    "release_owner": "Pending"
+  },
+  "artifact_sha256": {
+    "tests/results/completion-quality4-final-regression/commands.json": "d52cfa6078d14ec5b48711fde1f37ae3adebee352c274cb2893b96b37aba08d3",
+    "tests/results/completion-quality4-final-regression/focused.json": "a969d45bad8608c9f6765d96fd377f28df9a2b1c6d7d99f1152b0eb5c5a17b0b",
+    "tests/results/completion-quality4-final-regression/full.json": "06e3746b992f6e26af7e16e83c67e2fa44bad941625caf59ce5848aeb93262c4",
+    "tests/results/completion-quality4-final-browser/commands.json": "acff10171f543b51bc13a1b382a73a4ca2fbac0bc437887c1063c1e6475cb432",
+    "tests/results/completion-quality4-final-live/book.json": "754768bd9ac0c9f57f5420e5cb892ed60967049d99c6cbcdb2e9565cbad65c85",
+    "tests/results/completion-quality4-final-live/commands.json": "85635ef3a4538116d643e297c4c27656b93e9d381e9873d47f97434d887e0cb0",
+    "tests/results/completion-quality4-final-live/complete-context.json": "0394c25db0997671869ebae5726374e24591347b68257493a2b4af3e0b01eb3c",
+    "tests/results/completion-quality4-final-live/drawings.json": "2e179d1727ac486b2f0fe1a66a463edb66597af12b551fd8537ee0a80e874fbf",
+    "tests/results/completion-quality4-final-live/planner.json": "ff0289bbbcd67e8da6f17ff7f5663df154232cb27d24702cfcf81aacb3f736bb",
+    "tests/results/completion-quality4-final-live/retrieval-historical.json": "c49acf2757feb05a605737ff2df181a8f8c29698a4a1d0e2491c434ab4e24244",
+    "tests/results/completion-quality4-final-live/table-development.json": "bbed97d5447e04f467427a61ae83334302fef03ba7ae7c64b41dedf1e6baaa25",
+    "tests/results/completion-quality4-final-live/table-historical-regression.json": "01a40f6916f9f123b29463f98e1742632a5f0fcd6dbb8fbb4b79d673c9021b15",
+    "tests/results/completion-quality4-final-performance/baseline.json": "1b0bacea18d19eb09d9df204937bbcb0d333c66fbf5dcc63bef819bed241bbbe",
+    "tests/results/completion-quality4-final-performance/candidate.json": "57a851a91dd17511812583e87d02a4199d3ca3f2afe1dbdb5b64558e2af04f6a",
+    "tests/results/completion-quality4-final-performance/commands.json": "8afb5d1e316d9d2647d0eedda68e62f7bd08f9dbbc3aad5410f8144550ed5d83",
+    "tests/results/completion-quality4-final-qa-performance/baseline.json": "dc0a5377116c1ae3081f420370b421d4d19e8456c92de0a9bd74203f8a58b28c",
+    "tests/results/completion-quality4-final-qa-performance/candidate.json": "80f609e8663dc57af9905d5d30b802e1e314524d19da481deca212976eb924c4",
+    "tests/results/completion-quality4-final-qa-performance/commands.json": "22c9a51a445372d622ac255d5d0b77be470c77a9f5cf0c6df00f7e7242475ff9"
+  },
+  "qualification": "Engineering checks passed; automated general quality and planner remain Not Qualified; human gates Pending."
+}

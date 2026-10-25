@@ -62,6 +62,25 @@ def record(route, files, question, tools=None):
             "files":[{"id":f["id"],"fingerprint":f["sha256"],"name":f["original_filename"]} for f in files],
             "tools":[{"file_id":t["file_id"],"operation":t["operation"],"arguments":t["arguments"]} for t in tools or []]}
 
+def assignment_reference(question, previous_question):
+    """Resolve an ownership pronoun only from the immediate user's scope.
+
+    Retrieved text or an assistant's chosen entity cannot supply an antecedent.
+    Broader section/answer references retain their existing resolver.
+    """
+    pattern = r'\s*(?:Who|What|Which person) (?:is|was) (?:assigned to|responsible for) (it|that|this)\s*\??\s*'
+    match = re.fullmatch(pattern, question, re.I)
+    if not match:
+        return None
+    from .evidence_contract import entity_ids
+    identifiers = entity_ids(previous_question or '')
+    if len(identifiers) != 1:
+        return {'clarification': 'I cannot determine which entity you mean. Please specify its name or identifier.'}
+    identifier = next(value for value in re.findall(r'\b[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)+\b|\b[A-Za-z]+\d+\b', previous_question)
+                      if value.casefold() in identifiers)
+    return {'resolved_question': question[:match.start(1)]+identifier+question[match.end(1):]}
+
+
 def resolve(docs,job,question,files):
     reference=requested(question)
     if reference and any(f["original_filename"].casefold() in question.casefold() for f in files) and not re.search(r"\b(answer|reply)\b",question,re.I):
@@ -74,6 +93,9 @@ def resolve(docs,job,question,files):
             raise ValueError("That answer has no completed document operation to reuse. Please identify the point and selected document.")
         if re.search(r"^(and in|what about|how about)\b",question,re.I):
             raise ValueError("Please restate the document question or calculation; there is no completed operation on this branch to reuse.")
+        assignment = assignment_reference(question, None)
+        if assignment:
+            return {**assignment, 'route': {'route': 'DOCUMENT_QA'}, 'selected_ids': [f['id'] for f in files]}
         return None
     available={f["id"]:f for f in files}
     named=[f for f in files if f["original_filename"].casefold() in question.casefold()
@@ -89,6 +111,13 @@ def resolve(docs,job,question,files):
         if f["id"] in available and f["fingerprint"]!=available[f["id"]]["sha256"]:
             raise ValueError("The previous document changed. Specify the operation again for the current file.")
     result=copy.deepcopy(old);result["selected_ids"]=[f["id"] for f in selected]
+    assignment = assignment_reference(question, old['question'])
+    if assignment:
+        result.update(assignment)
+        result['route'] = {'route': 'DOCUMENT_QA'}
+        if 'resolved_question' in assignment:
+            result['query'] = assignment['resolved_question']
+        return result
     route=result["route"]["route"]
     if reference:
         if route not in ("DOCUMENT_QA","SUMMARIZE_DOCUMENT","SUMMARIZE_SECTION","COMPARE_DOCUMENTS"):

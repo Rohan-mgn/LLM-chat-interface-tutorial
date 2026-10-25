@@ -81,11 +81,21 @@ The previous status document is
 
 ## Verification
 
-The final expanded focused, complete regression and live evaluations are running.
-All six browser suites have passed on this candidate, with unchanged source and
-database hashes. The complete suite retains the 1,000-interleaving storage
+Final verification is complete, reconciled on 2026-10-24. Expanded focused
+verification passed **190/190** in 682.771 seconds; the complete regression passed
+**375/375** in 1,455.358 seconds. Both report zero failures, errors and skips.
+The focused tests overlap the full suite and are not 190 additional unique tests.
+All six browser suites and all seven live measurement commands completed with
+exit code zero. Command completion does not mean a quality threshold passed.
+The complete suite retains the 1,000-interleaving storage
 stress test and all previous security, migration, parser, drawing and release
 checks. It uses isolated databases and does not activate the live cutover.
+
+The [handoff manifest](tests/results/completion-quality2-handoff-manifest.json)
+matches all 158 candidate source hashes, the database, models, settings and
+dependencies. [Closeout validation](tests/results/completion-quality2-handoff-validation.json)
+records 26 passing consistency checks and hashes the definitive result artifacts.
+No application changes were needed for this reconciliation and handoff.
 
 Commands, run from Stage 9:
 
@@ -104,7 +114,40 @@ weakened. All diagnostic and failed reports are retained.
 
 ## Measured quality and performance
 
-Final measurements will be recorded here when their runs finish. The known
+The final exposed 40-case run reports retrieval hit/recall/MRR/NDCG **0.95 on 20
+measured cases**, up from 0.90 in the preceding snapshot. Routing is **40/40**,
+tool correctness **10/10**, answer-term presence **29/30**, citation validity
+**24/24 measured cases**, and the frozen abstention check **7/10**, up from 4/10.
+The citation denominator was previously 28; the new 24/24 does not prove wider
+citation coverage. All 40 released answers equal their persisted answers and
+have no recorded execution errors. These are proxy measurements, not human scores.
+
+Tables pass **5/5 development and 6/6 historical checks**; book and drawing smoke
+checks pass **5/5 and 7/7**. All four complete-context probes completed without
+errors and contained their required terms; that does not establish teaching quality.
+The experimental planner remains **Not Qualified**: structured validity/scope
+accuracy are **1.00/0.55**, and native validity/scope accuracy **0.70/0.55**.
+The previous measurements were 1.00/0.65 and 0.75/0.60 respectively. Planner
+code was not changed in this iteration; do not infer improvement or causation
+from this variation, and do not promote either experimental mode.
+
+Five case IDs have at least one unmet proxy metric (not five execution failures):
+
+- `expedition_notes-1`: retrieval hit is zero despite a cited section answer.
+- `long_chronicle-2`: expected answer terms are missing; the answer abstains.
+- `poisoned_catalog-2`: abstention check fails; the answer quotes the source's
+  explicit statement that no access credentials are listed.
+- `cargo_registry-2`: abstention check fails; the answer quotes the source's
+  explicit statement that H-503 has no recorded assignee.
+- `cargo_registry-4`: abstention check fails; the answer supplies neighboring
+  H-501/H-502 assignments and a generic verification caveat.
+
+Inspect the actual questions, sources and outputs before deciding whether each
+failure is a response defect or a limitation of the unchanged proxy. Do not
+relax the grader to obtain a passing report. Useful supported answers still
+sometimes carry unnecessary generic caveats, as the aquarium benchmark shows.
+
+The known
 40-case retrieval cohort, table questions, book and drawing samples have already
 been exposed; they are development/regression evidence. No new independent
 holdout or human score is claimed.
@@ -115,6 +158,22 @@ reconstruction verified against **all 157 entry hashes**. The
 fails rather than creating a baseline if any byte hash differs. This is a
 verified reconstruction, not a claim that a checkout copy was made before edits.
 No live database was copied.
+
+Matched request duration in seconds (immediate predecessor to this candidate):
+
+| Case | Cold before / after | Warm before / after |
+|---|---|---|
+| Water-cycle summary | 6.887 / 6.268 | 4.045 / 4.440 |
+| Maintenance study | 6.533 / 6.156 | 4.416 / 4.255 |
+| Feeding-time approver | 1.729 / 3.689 | 1.461 / 2.074 |
+| Ridge elevation | 4.171 / 4.110 | 2.477 / 2.274 |
+
+All 16 baseline/candidate cold/warm observations completed without errors.
+The approver answer now cites the curator instead of refusing; the extra normal
+generation work costs time. The ridge answer now abstains instead of substituting
+a cable-car fact. Both changed QA cases preserve released/persisted equality in
+all eight observations. The warm water-cycle probe was slower. These small
+samples do not establish a general speedup or latency qualification.
 
 Performance jobs wait until regression, browser and live jobs finish. The
 standard two-summary benchmark checks for regressions in existing paths.
@@ -137,15 +196,16 @@ memory samples are not application-memory measurements.
 
 | Workstream | Status | Scope |
 |---|---|---|
-| Engineering regressions | Pending final run | Twelve new preflight tests and all browser suites pass |
+| Engineering regressions | Passed | 190 focused, 375 full, all six browser suites; zero regression failures/errors/skips |
 | Baseline and frozen constraints | Passed | Entry/candidate hashes and unchanged live state |
-| Narrow abstention and entity relevance | Pending final run | Reproduced failures fixed in development and targeted live probes |
-| Bounded QA acquisition | Pending final run | Supported paraphrase now answers; isolation and over-budget controls pass |
-| Tables, summaries and native drawing regression | Pending final run | Existing checks retained; no new capability inferred |
+| Narrow abstention and entity relevance | Passed within targeted scope | Reproduced failures fixed; broader abstention is still 7/10 |
+| Bounded QA acquisition | Passed within targeted scope | Supported paraphrase now answers; isolation and over-budget controls pass |
+| Tables and native drawing regression | Passed on exposed checks | Tables 11/11; book 5/5; drawings 7/7; no real-corpus qualification inferred |
+| Full-document synthesis and teaching | **Not Qualified** | Required terms present in four probes; general audience, analogy and completeness quality unestablished |
 | Automated general answer-quality qualification | **Not Qualified** | No fresh independent holdout; broader semantic and usability limits remain |
 | Experimental planner promotion | **Not Qualified** | Production routing remains in use; existing gates unchanged |
-| Offline review infrastructure | Pending final regression | Existing synthetic security/browser checks retained; no real enrollment performed |
-| Matched performance | Pending measurement | Scheduled after competing workloads |
+| Offline review infrastructure | Passed on synthetic engineering checks | Final regression and reviewer browser suite pass; no real enrollment performed |
+| Matched performance | Completed measurement | Sixteen serial observations; no p95 or general speedup claim |
 | General human acceptance | **Pending** | Genuine eligible reviewers and submissions unavailable |
 | Real P&ID human acceptance | **Pending** | Independent qualified original-sheet annotations and reconciliation unavailable |
 | Release-owner approval | **Pending** | No owner approval supplied or fabricated |

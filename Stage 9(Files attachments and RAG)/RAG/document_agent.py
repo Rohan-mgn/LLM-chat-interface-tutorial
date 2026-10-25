@@ -306,6 +306,12 @@ class DocumentAgent:
         progress=lambda text:job["queue"].put_nowait({"type":"status","message":text})
         progress("Document task: "+route.route.replace("_"," ").lower()+"...")
         result={"sources":[],"tools":[],"instructions":RAG_INSTRUCTIONS,"debug":{"route":route.route,"original_query":question}}
+        if followup and followup.get('clarification'):
+            result['direct'] = followup['clarification']
+            result['debug'].update(unresolved_reference=True, operation=record(route, files, question))
+            return [], result
+        if followup and followup.get('resolved_question'):
+            result['debug']['resolved_question'] = followup['resolved_question']
         if route.route in ("COUNT","EXACT_SEARCH","PAGE_SEARCH","EXTRACT","TABLE_ANALYSIS"):
             records=[]
             for file in files:
@@ -342,6 +348,8 @@ class DocumentAgent:
         async with asyncio.timeout_at(job.get("document_deadline")):
             with phase("history_compression"):
                 history=await self.history(cid,messages,meter=history_meter) if long_operation else fit_history(messages,1800) if followup or needs_reference(question) else [messages[-1]]
+        if followup and followup.get('resolved_question'):
+            history = history[:-1]+[{**history[-1], 'content': followup['resolved_question']}]
         if long_operation:
             all_sources=canonical_sources(self.docs,cid,files,route.section if route.route=="SUMMARIZE_SECTION" else None)
             revision.validate(self.docs)
@@ -351,6 +359,7 @@ class DocumentAgent:
                 packed,sources,context=direct
                 result["sources"]=sources
                 result["debug"].update(context=context,acquisition="direct_complete",
+                    sources=[{"id":s["id"],"file_id":s["file_id"],"score":s["score"]} for s in sources],
                     evidence_bundle=bundle_metadata(files,sources,"direct_complete"))
                 return packed,result
             if route.route=="COMPARE_DOCUMENTS" and len(files)<2:raise ValueError("Select at least two documents to compare.")
@@ -361,6 +370,7 @@ class DocumentAgent:
                 task=task)
             result["sources"]=sources;result["debug"].update(diagnostics)
             result["debug"].update(acquisition="hierarchical_complete",
+                sources=[{"id":s["id"],"file_id":s["file_id"],"score":s.get("score",1)} for s in sources],
                 evidence_bundle=bundle_metadata(files,sources,"hierarchical_complete"))
             aliases={s["id"]:f"S{i+1}" for i,s in enumerate(sources)}
             for summary in summaries:
@@ -383,6 +393,7 @@ class DocumentAgent:
                 revision.validate(self.docs)
                 result["sources"]=sources
                 result["debug"].update(acquisition="direct_answer_reference",context=context,
+                    sources=[{"id":s["id"],"file_id":s["file_id"],"score":s["score"]} for s in sources],
                     rewrite="resolved from completed ancestor operation",
                     evidence_bundle=bundle_metadata(files,sources,"direct_answer_reference"))
                 return packed,result

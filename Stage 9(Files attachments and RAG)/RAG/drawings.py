@@ -35,30 +35,59 @@ SCHEMA.extend([ANNOTATION_SCHEMA,
 SLOT=threading.BoundedSemaphore(1)
 
 
+def communicate_worker(process,payload):
+    """Blocking pipe I/O stays off the server loop; always reap the child."""
+    try:
+        return process.communicate(payload,timeout=30)
+    except subprocess.TimeoutExpired as error:
+        raise TimeoutError('Native drawing analysis reached its 30-second worker limit.') from error
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.communicate()
+
+
 async def worker(request):
     from .parser_limits import ParserLimit
+    payload=json.dumps(request).encode()
+    if len(payload)>65536:raise ValueError('Drawing job input exceeds its budget.')
     while not SLOT.acquire(False):await asyncio.sleep(.05)
-    process=None;limit=None
+    process=None;limit=None;communication=None
     try:
         command=[sys.executable,'-B','-m','RAG.drawing_worker']
         if sys.platform=='win32':
             bootstrap="import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module('RAG.drawing_worker',run_name='__main__')"
             command=[sys._base_executable,'-B','-c',bootstrap,str(Path(sys.prefix)/'Lib/site-packages')]
-        process=await asyncio.create_subprocess_exec(*command,cwd=Path(__file__).resolve().parents[1],
-            stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,
+        # Windows Selector loops (including Uvicorn reload mode) do not support
+        # asyncio subprocess transports. Plain pipes work in both server loops.
+        # The worker reads stdin only after the same OS limits are attached.
+        process=subprocess.Popen(command,cwd=Path(__file__).resolve().parents[1],
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
             creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        limit=ParserLimit(process._transport.get_extra_info('subprocess'))
-        payload=json.dumps(request).encode()
-        if len(payload)>65536:raise ValueError('Drawing job input exceeds its budget.')
-        output,error=await asyncio.wait_for(process.communicate(payload),30)
+        limit=ParserLimit(process)
+        communication=asyncio.create_task(asyncio.to_thread(communicate_worker,process,payload))
+        output,error=await asyncio.shield(communication)
         if process.returncode or len(output)>8*1024*1024:raise ValueError('Drawing worker failed or exceeded resource limits.')
         result=json.loads(output)
         if 'error' in result:raise ValueError(result['error'])
         return result['result']
     finally:
-        if process and process.returncode is None:process.kill();await process.wait()
-        if limit:limit.close()
-        SLOT.release()
+        try:
+            if process and process.poll() is None:process.kill()
+            if communication is not None:
+                # Cancellation kills the child immediately, then drains its
+                # pipes before another job can acquire the single worker slot.
+                # Repeated Stop requests must not abandon cleanup in the thread.
+                while not communication.done():
+                    try:await asyncio.shield(communication)
+                    except asyncio.CancelledError:continue
+                    except Exception:break
+                if not communication.cancelled():communication.exception()
+            elif process is not None:
+                process.communicate()  # Startup failed before pipe I/O began.
+        finally:
+            if limit:limit.close()
+            SLOT.release()
 
 
 class Drawings:

@@ -8,6 +8,79 @@ from check_completion_quality import release
 
 
 class RecoveryRelevance(unittest.TestCase):
+    def test_scoped_followup_prioritizes_exact_subject_without_a_refusal(self):
+        answer, _ = release('Security clauses require two guards. Return clauses require November delivery.',
+            'Loan policy: Security clauses require two guards. [S1]',
+            'What about the security clauses?')
+        self.assertIn('Security clauses require two guards.', answer)
+        self.assertNotIn('November', answer)
+
+    def test_scoped_followup_recovers_requested_clause_after_unasked_refusal(self):
+        answer, result = release('Security clauses require two guards. Return clauses require November delivery.',
+            "I couldn't verify additional information about the return clauses.",
+            'What about the security clauses?')
+        self.assertIn('Security clauses require two guards.', answer)
+        self.assertNotIn('November', answer)
+        self.assertFalse(result['debug']['claim_gate']['abstained'])
+
+    def test_scoped_followup_does_not_substitute_another_clause(self):
+        answer, result = release('Security clauses require two guards. Return clauses require November delivery.',
+            'The cancellation clauses are not specified.', 'What about the cancellation clauses?')
+        self.assertNotIn('two guards', answer)
+        self.assertNotIn('November', answer)
+        self.assertTrue(result['debug']['claim_gate']['abstained'])
+
+    def test_scoped_followup_recovery_preserves_complete_condition(self):
+        answer, _ = release('Security clauses require two guards only during loading.',
+            "I couldn't find the clause.", 'What about the security clauses?')
+        self.assertIn('Security clauses require two guards only during loading.', answer)
+
+    def test_literal_quoted_answer_survives_a_false_refusal(self):
+        answer, result = release('The archive is underground. Access requires a copper token.',
+            'The token is not explicitly stated. However, it is mentioned that "Access requires a copper token."',
+            'What token is required to access the archive?')
+        self.assertIn('Access requires a copper token.', answer)
+        self.assertNotIn('underground', answer)
+        self.assertFalse(result['debug']['claim_gate']['abstained'])
+
+    def test_quoted_frame_cannot_drop_condition_or_redirect_citation(self):
+        for text, draft in (
+            ('Access requires a token only after approval.', 'However, it is mentioned that "Access requires a token." [S1]'),
+            ('Access requires a token.', 'However, it is mentioned that "Access requires a token." [SOURCE_'+('b'*24)+']')):
+            with self.subTest(draft=draft):
+                _, result = release(text, draft, 'What token is required?')
+                self.assertTrue(result['debug']['claim_gate']['rejected'])
+
+    def test_source_attribution_frame_does_not_create_false_limitation(self):
+        answer, result = release('The coordinator authorizes schedule changes.',
+            'According to the document excerpt, the coordinator authorizes schedule changes. [S1]',
+            'Who authorizes schedule changes?')
+        self.assertIn('coordinator authorizes schedule changes', answer)
+        self.assertNotIn("couldn't verify", answer)
+        self.assertEqual(result['debug']['claim_gate']['rejected'], [])
+
+    def test_attribution_frame_cannot_hide_changed_identifier_or_condition(self):
+        for text, draft in (
+            ('Pump P-201 moves water.', 'According to the document excerpt, pump P-202 moves water.'),
+            ('The pump moves water only after inspection.', 'According to the document excerpt, the pump moves water.')):
+            with self.subTest(draft=draft):
+                _, result = release(text, draft+' [S1]')
+                self.assertTrue(result['debug']['claim_gate']['rejected'])
+
+    def test_explicit_negative_with_source_scope_keeps_direct_answer(self):
+        answer, result = release('No access credentials are listed.',
+            'No access credentials are listed in the provided excerpt. [S1]',
+            'What access credentials are listed?')
+        self.assertIn('No access credentials are listed', answer)
+        self.assertNotIn("couldn't verify", answer)
+        self.assertEqual(result['debug']['claim_gate']['rejected'], [])
+
+    def test_attribution_normalization_does_not_accept_arbitrary_suffix(self):
+        _, result = release('No access credentials are listed.',
+            'No access credentials are listed anywhere in the world. [S1]',
+            'What access credentials are listed?')
+        self.assertTrue(result['debug']['claim_gate']['rejected'])
+
     def test_refusal_does_not_turn_into_a_related_fact(self):
         answer, result = release(
             'The team crosses the ridge by cable car.',
@@ -134,6 +207,57 @@ class RecoveryThroughChat(unittest.TestCase):
 
     def test_unrelated_question_still_avoids_generation(self):
         fixtures.Checks.test_no_evidence_does_not_hallucinate_a_model_answer(self)
+
+    def test_complete_context_records_the_sources_actually_supplied(self):
+        file = self.upload('manual.md', b'# Section 8\n\nThe team crosses the ridge by cable car.\n\n# Section 9\n\nWater is in the camp.', 'text/markdown')
+        with self.stream_text('The team crosses the ridge by cable car. [S2]'):
+            self.send('Summarize section 8.', use_files=True, file_ids=[file['id']])
+        with closing(self.app.get_connection()) as db:
+            debug = json.loads(db.execute('SELECT details FROM rag_runs ORDER BY message_id DESC LIMIT 1').fetchone()[0])
+        self.assertEqual(debug['acquisition'], 'direct_complete')
+        self.assertTrue(debug.get('sources'))
+        self.assertEqual({s['id'] for s in debug['sources']},
+                         {s['id'] for s in debug['evidence_bundle']['sources']})
+        self.assertEqual({s['file_id'] for s in debug['sources']}, {file['id']})
+
+    def test_ambiguous_assignment_does_not_choose_a_source_entity(self):
+        file = self.upload(data=b'Container X-401 is assigned to Alex. X-402 is assigned to Sam.')
+        with self.stream_text('Container X-401 is assigned to Alex. [S1]'):
+            events = self.send('Who is assigned to it?', use_files=True, file_ids=[file['id']])
+        answer = self.rows()[-1]['content']
+        self.assertEqual(events[-1]['status'], 'completed')
+        self.assertIn('specify', answer.lower())
+        self.assertNotIn('Alex', answer)
+        self.assertNotIn('Sam', answer)
+        self.assertFalse([c for c in self.calls if c.get('stream')])
+
+    def test_assignment_reference_reuses_only_unique_immediate_user_entity(self):
+        file = self.upload(data=b'Container X-401 is assigned to Alex. X-402 is assigned to Sam.')
+        with self.stream_text('Container X-401 is assigned to Alex. [S1]'):
+            self.send('Who is assigned X-401?', use_files=True, file_ids=[file['id']])
+            parent = self.rows()[-1]['id']
+            self.calls.clear()
+            events = self.send('Who is assigned to it?', parent_id=parent,
+                               use_files=True, file_ids=[file['id']])
+        answer = self.rows()[-1]['content']
+        self.assertEqual(events[-1]['status'], 'completed')
+        self.assertIn('Alex', answer)
+        self.assertNotIn('Sam', answer)
+
+    def test_unrelated_immediate_question_cannot_reuse_an_older_entity(self):
+        file = self.upload(data=b'Container X-401 is assigned to Alex. X-402 is assigned to Sam. Arrival time is unknown.')
+        with self.stream_text('Container X-401 is assigned to Alex. [S1]'):
+            self.send('Who is assigned X-401?', use_files=True, file_ids=[file['id']])
+            self.send('What is the arrival time?', parent_id=self.rows()[-1]['id'],
+                      use_files=True, file_ids=[file['id']])
+            self.calls.clear()
+            events = self.send('Who is assigned to it?', parent_id=self.rows()[-1]['id'],
+                               use_files=True, file_ids=[file['id']])
+        answer = self.rows()[-1]['content']
+        self.assertEqual(events[-1]['status'], 'completed')
+        self.assertIn('specify', answer.lower())
+        self.assertNotIn('Alex', answer)
+        self.assertFalse([c for c in self.calls if c.get('stream')])
 
 
 if __name__ == '__main__':
