@@ -10,6 +10,8 @@ import shutil
 import sys
 import time
 import unittest
+import httpx
+import ollama
 from unittest.mock import patch
 from uuid import uuid4
 from PIL import Image
@@ -147,6 +149,31 @@ class Checks(unittest.TestCase):
         asyncio.run(self.app.rag.index(self.cid,first["id"]))
         self.assertEqual(self.embeds,calls)
         self.assertEqual(len(self.app.documents.list(self.cid)),1)
+
+    def test_ollama_failure_reports_recovery_and_reindex_preserves_file(self):
+        file = self.upload()
+        cases = (
+            ("list", ConnectionError("Ollama is restarting"), "Cannot reach Ollama"),
+            ("embed", httpx.ReadTimeout("Model is loading"), "Ollama timed out"),
+            ("embed", ollama.ResponseError("private server detail", 500), "Ollama rejected"),
+            ("embed", ollama.ResponseError("missing model", 404), "could not find embedding model"),
+        )
+        for method, error, expected in cases:
+            with self.subTest(method=method, error=type(error).__name__):
+                self.app.rag.state(file["id"], "failed")
+                with patch.object(FakeModel, method, side_effect=error), self.assertLogs("RAG.rag", level="ERROR"):
+                    asyncio.run(self.app.rag.index(self.cid, file["id"]))
+                failed = self.app.documents.row(self.cid, file["id"])
+                self.assertEqual(failed["state"], "failed")
+                self.assertIn(expected, failed["error"])
+                self.assertIn("Re-index", failed["error"])
+                self.assertNotIn("private server detail", failed["error"])
+                self.assertEqual(failed["extracted"], file["extracted"])
+                asyncio.run(self.app.rag.index(self.cid, file["id"]))
+                recovered = self.app.documents.row(self.cid, file["id"])
+                self.assertEqual(recovered["state"], "ready", recovered["error"])
+                self.assertIsNone(recovered["error"])
+                self.assertEqual(len(self.app.documents.list(self.cid)), 1)
     def test_delete_file_cascades_vectors_citations_and_physical_bytes(self):
         f=self.upload();self.send(attachment_ids=[f["id"]],use_files=True,file_ids=[f["id"]])
         path=self.app.documents.path(f["stored_filename"])

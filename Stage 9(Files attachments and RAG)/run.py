@@ -20,6 +20,7 @@ RUNTIME_FILES = (
     "RAG/drawing_revisions.py",
     "RAG/drawing_chat.py",
     "RAG/drawing_extract.py", "RAG/drawing_measurements.py",
+    "RAG/drawing_ocr.py",
     "RAG/drawing_geometry.py",
     "RAG/drawing_graph.py",
     "RAG/drawing_routes.py",

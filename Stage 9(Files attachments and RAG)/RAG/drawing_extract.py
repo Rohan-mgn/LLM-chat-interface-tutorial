@@ -5,7 +5,7 @@ import json
 import re
 from .drawing_geometry import geometry, box, contains
 
-VERSION='drawing-native-v4'
+VERSION='drawing-native-v6'
 MAX_PRIMITIVES=150000
 
 
@@ -37,13 +37,16 @@ def extract_page(path,page_number):
             display=transform(bounds)
             return {'bbox':display,'pdf_bbox':box(geo['page_to_pdf'],display)}
         words=[]
-        for word in page.extract_words(x_tolerance=1,y_tolerance=2,keep_blank_chars=False):
+        # CAD exports can paint identical glyphs twice at the same coordinates.
+        # Deduplicate glyphs before word assembly, not repeated words elsewhere.
+        text_page=page.dedupe_chars(tolerance=1,extra_attrs=('fontname','size'))
+        for word in text_page.extract_words(x_tolerance=1,y_tolerance=2,keep_blank_chars=False):
             location=locate([word[k] for k in ('x0','top','x1','bottom')])
             if contains([0,0,geo['width'],geo['height']],location['bbox'],.5):
                 words.append({'text':word['text'],**location,'id':identifier('TEXT',[page_number,word['text'],location])})
         characters=[[char.get('text',''),transform([char[k] for k in ('x0','top','x1','bottom')]),
-                     char.get('fontname',''),char.get('size',0)*u] for char in page.chars[:100000]]
-        if len(page.chars)>100000:warnings.append('Character geometry budget exceeded; native character coverage is partial.')
+                     char.get('fontname',''),char.get('size',0)*u] for char in text_page.chars[:100000]]
+        if len(text_page.chars)>100000:warnings.append('Character geometry budget exceeded; native character coverage is partial.')
         paths=[];segments=0
         for kind,objects in (('line',page.lines),('curve',page.curves),('rectangle',page.rects)):
             for obj in objects:
@@ -79,7 +82,38 @@ def extract_page(path,page_number):
         cross_check(result)
         from .drawing_measurements import extract as explicit_dimensions
         result['dimensions']=explicit_dimensions(result)
+        if not any(f['value'] is not None for f in result['fields']):
+            from .drawing_ocr import supplement_title_block
+            supplement_title_block(path,result)
         return result
+
+
+def drawing_number_candidates(words):
+    """Read the identifier and optional sheet suffix on one line of its cell."""
+    rows=[]
+    for word in sorted(words,key=lambda w:(w['bbox'][1],w['bbox'][0])):
+        height=max(1,word['bbox'][3]-word['bbox'][1])
+        row=next((r for r in rows if abs(r[0]['bbox'][1]-word['bbox'][1])<height*.25),None)
+        if row is None:
+            row=[];rows.append(row)
+        row.append(word)
+    candidates=[]
+    for row in rows:
+        row.sort(key=lambda w:w['bbox'][0])
+        base=row[0]['text']
+        if len(base)<5 or not re.fullmatch(r'[\w./-]+',base) or not any(c.isdigit() for c in base):continue
+        if re.fullmatch(r'(?:SHT|SHEET)\.?\d+',base,re.I):continue
+        # Never absorb a neighboring revision cell, another identifier, or an
+        # ambiguous sheet annotation. All input words already belong to this cell.
+        suffix=' '.join(w['text'] for w in row[1:])
+        if suffix and not re.fullmatch(r'(?:SHT|SHEET)\.?\s*\d+',suffix,re.I):continue
+        bounds=[min(w['bbox'][0] for w in row),min(w['bbox'][1] for w in row),
+                max(w['bbox'][2] for w in row),max(w['bbox'][3] for w in row)]
+        pdf_bounds=[min(w['pdf_bbox'][0] for w in row),min(w['pdf_bbox'][1] for w in row),
+                    max(w['pdf_bbox'][2] for w in row),max(w['pdf_bbox'][3] for w in row)]
+        candidates.append({**row[0],'text':' '.join(w['text'] for w in row),'bbox':bounds,
+                           'pdf_bbox':pdf_bounds,'source_ids':[w['id'] for w in row]})
+    return candidates
 
 
 def title_fields(page):
@@ -97,7 +131,6 @@ def title_fields(page):
         if label in ('drawing','project'):
             near=[w for w in words if 0<=w['bbox'][0]-word['bbox'][2]<30 and abs(w['bbox'][1]-word['bbox'][1])<3]
             if any(word_label(w) in ('no','number') for w in near):anchors.append((label+'_number',word))
-        if label in ('scale','project') and word['text'].endswith(':'):anchors.append((label+'_title',word))
     drawing_labels=[a for key,a in anchors if key=='drawing_number']
     for key,anchor in anchors:
         x0,y0,x1,y1=anchor['bbox'];h=max(5,y1-y0)
@@ -109,12 +142,12 @@ def title_fields(page):
         bottom=min(boundaries[min(1,len(boundaries)-1)] if boundaries else y1+h*7,y1+h*7)
         candidates=[w for w in words if left<=w['bbox'][0] and w['bbox'][2]<=right+1 and y1<w['bbox'][1]<bottom and w['bbox'][3]<=y1+h*7]
         if key=='revision':candidates=[w for w in candidates if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]{0,9}',w['text'])]
-        if key=='drawing_number':candidates=[w for w in candidates if len(w['text'])>=5 and any(c.isdigit() for c in w['text']) and re.fullmatch(r'[\w./-]+',w['text'])]
+        if key=='drawing_number':candidates=drawing_number_candidates(candidates)
         if key=='project_number':candidates=[w for w in candidates if re.fullmatch(r'[\w./-]+',w['text']) and any(c.isdigit() for c in w['text'])]
         supported=len(candidates)==1 and len(vertical)>=2
         fields.append({'id':identifier('FIELD',[key,anchor['id']]),'key':key,'value':candidates[0]['text'] if supported else None,
             'bbox':candidates[0]['bbox'] if supported else anchor['bbox'],'label_bbox':anchor['bbox'],
-            'source_ids':[anchor['id'],*[w['id'] for w in candidates]],'candidates':candidates,
+            'source_ids':[anchor['id'],*[source for w in candidates for source in w.get('source_ids',[w['id']])]],'candidates':candidates,
             'method':'native_text_in_ruled_title_block_column','status':'observed' if supported else 'unresolved',
             'independently_verified':False})
     # Conflicting title-block candidates remain explicit; no max-revision heuristic.
@@ -125,17 +158,21 @@ def title_fields(page):
                 if f['key']==key:f['status']='conflicting';f['value']=None
     for word in words:
         label=word_label(word)
-        if label not in ('project','drawing'):continue
+        if label not in ('project','drawing','title'):continue
         nearby=[w for w in words if 0<=w['bbox'][0]-word['bbox'][2]<40 and abs(w['bbox'][1]-word['bbox'][1])<3]
         if label=='project' and any(word_label(w) in ('no','number') for w in nearby):continue
         if label=='drawing' and not any(word_label(w)=='title' for w in nearby):continue
         cell=ruled_cell(page,word['bbox'])
         if cell is None:continue
+        # A trailing word such as '(...) PROJECT' is a value, not a label.
+        if word['bbox'][0]>cell[0]+max(12,2*(word['bbox'][3]-word['bbox'][1])):continue
+        if label=='title' and not any(cell[0]<=a['bbox'][0]<=cell[2] and
+                0<a['bbox'][1]-word['bbox'][1]<max(100,(cell[3]-cell[1])*5) for a in drawing_labels):continue
         label_ids={word['id'],*[w['id'] for w in nearby if w['text']==':' or (label=='drawing' and word_label(w)=='title')]}
         values=[w for w in words if contains(cell,w['bbox'],.5) and w['id'] not in label_ids]
         if not values:continue
         values.sort(key=lambda w:(round(w['bbox'][1]/4),w['bbox'][0]))
-        key=label+'_title'
+        key='drawing_title' if label=='title' else label+'_title'
         fields.append({'id':identifier('FIELD',[key,word['id']]),'key':key,'value':' '.join(w['text'] for w in values),
             'bbox':cell,'label_bbox':word['bbox'],'source_ids':[word['id'],*[w['id'] for w in values]],
             'method':'native_text_in_enclosing_ruled_cell','status':'observed','independently_verified':False,'candidates':values})
@@ -143,7 +180,6 @@ def title_fields(page):
 
 
 def ruled_cell(page,bounds):
-    x=(bounds[0]+bounds[2])/2;y=(bounds[1]+bounds[3])/2
     horizontal=[];vertical=[]
     for path in page['paths']:
         a,b,c,d=path['bbox']
@@ -152,12 +188,18 @@ def ruled_cell(page,bounds):
         elif path['kind']=='line':
             if abs(a-c)<.5:vertical.append([a,b,c,d])
             if abs(b-d)<.5:horizontal.append([a,b,c,d])
-    left=[v[0] for v in vertical if v[0]<bounds[0] and v[1]<=y<=v[3]]
-    right=[v[0] for v in vertical if v[0]>bounds[2] and v[1]<=y<=v[3]]
-    above=[h[1] for h in horizontal if h[1]<bounds[1] and h[0]<=x<=h[2]]
-    below=[h[1] for h in horizontal if h[1]>bounds[3] and h[0]<=x<=h[2]]
-    if not all((left,right,above,below)):return None
-    return [max(left),max(above),min(right),min(below)]
+    # Outlined glyphs also contain short horizontal/vertical strokes. A cell
+    # needs four joined borders, not merely a stroke passing the label's center.
+    above=sorted({tuple(h) for h in horizontal if h[1]<bounds[1] and h[0]<=bounds[0] and h[2]>=bounds[2]},key=lambda h:-h[1])[:32]
+    below=sorted({tuple(h) for h in horizontal if h[1]>bounds[3] and h[0]<=bounds[0] and h[2]>=bounds[2]},key=lambda h:h[1])[:32]
+    cells=[]
+    for top in above:
+        for bottom in below:
+            sides=[v[0] for v in vertical if v[1]<=top[1]+.5 and v[3]>=bottom[1]-.5
+                   and max(top[0],bottom[0])-.5<=v[0]<=min(top[2],bottom[2])+.5]
+            left=[x for x in sides if x<bounds[0]];right=[x for x in sides if x>bounds[2]]
+            if left and right:cells.append([max(left),top[1],min(right),bottom[1]])
+    return min(cells,key=lambda c:(c[2]-c[0])*(c[3]-c[1])) if cells else None
 
 
 def dimensions(page):

@@ -1,5 +1,31 @@
 # Stage 9 implementation status
 
+## Overprinted title blocks and drawing sheet identifiers
+
+The `drawing-native-v5` extractor removes overlapping identical native glyphs
+before assembling text. Repeated words at different coordinates remain intact.
+Drawing numbers retain a same-line `SHT`/`SHEET` suffix inside the ruled drawing
+number cell, including its source word IDs and complete evidence bounds.
+Conflicting suffixes remain unresolved; revision values come from their own cell.
+
+The supplied page_18.pdf now yields all five title-block fields without duplicated
+text. Pages 20/21 retain `000014 SHT1`/`000014 SHT2`, and pages 22/23 retain
+`000015 SHT1`/`000015 SHT2`, with the original `GP3201-G41-PA081-` prefix.
+Native worker checks against pages 13 through 23 preserve the other verified fields.
+Restart Stage 9 and ask the question again: the versioned cache automatically
+re-extracts existing uploads. Embedding re-indexing is unnecessary. Previously saved
+answers and their historical evidence are not rewritten.
+
+Regression coverage includes overprinted text, legitimate repeated words, sheet
+suffix provenance, conflicting suffixes, old-cache replacement, and streamed/saved
+chat answers. To include the five supplied PDF regressions, set
+`DRAWING_FIXTURE_DIR` to their directory before running `check_drawing_metadata.py`.
+All 34 tests across metadata, drawing analysis and drawing safety passed, including
+the supplied PDF chat cases. Four metadata tests initially hit sandbox temporary
+directory permissions and passed when rerun outside the sandbox. The full repository
+suite and browser suites were not rerun for this extraction-only change.
+The older full-suite counts below describe their original checkpoints.
+
 ## Current drawing-metadata fix (supersedes the earlier checkpoints)
 
 The reported five-field question now completes for page_13.pdf, page_14.pdf and

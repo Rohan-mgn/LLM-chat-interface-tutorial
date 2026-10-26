@@ -50,7 +50,14 @@ def metadata_answer(data,question):
         else:
             value=None
             answer=f"The {field.replace('_',' ')} is unresolved. The native title-block and revision-table evidence does not identify one consistent, structurally supported value."
+            ocr=data.get('coverage',{}).get('title_block_ocr',{})
+            if ocr.get('status')=='completed':
+                answer=f"The {field.replace('_',' ')} is unresolved. No unambiguous labeled value was found in the inspected title block; it has not been inferred from other identifiers."
+            elif ocr.get('status')=='unavailable':
+                answer=f"The {field.replace('_',' ')} is unresolved. "+ocr['reason']
         answers.append(answer);results[field]={'value':value,'fields':candidates}
+    if any(f.get('origin')=='windows_ocr' for f in regions):
+        answers.append('These fields were read from the rendered title block using OCR. Inspect the original evidence region to verify the transcription.')
     details={'field_results':results}
     if len(requested)==1:details.update(field=requested[0],**results[requested[0]])
     return '\n\n'.join(answers),regions,details
@@ -164,7 +171,7 @@ async def prepare(docs,job,question,files,_kind=None):
         else:
             observed=[f for f in data['fields'] if f['value'] is not None]
             answer='\n'.join(f"{f['key'].replace('_',' ').capitalize()}: **{escape(f['value'])}**." for f in observed)
-            answer+='\n\nNative text and vector geometry were processed. General image interpretation, raster-only text recognition, and unspecified engineering classifications are unavailable in model-free mode.'
+            answer+='\n\nNative text and vector geometry were processed. Title-block OCR, when available, is limited to the recorded evidence region. Full-page OCR, general image interpretation, and unspecified engineering classifications are unavailable in this drawing tool.'
             result['fields']=observed;regions=observed
         evidence_revision=result.get('analysis_revision',evidence_revision)
         service.check(job['conversation_id'],{file['id']:evidence_revision})

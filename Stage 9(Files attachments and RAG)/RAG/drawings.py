@@ -139,7 +139,11 @@ class Drawings:
         with closing(self.docs.connect()) as db:
             old=db.execute("SELECT data FROM drawing_runs WHERE file_id=? AND source_hash=? AND page=? AND version=? AND status='ready' ORDER BY rowid DESC LIMIT 1",
                 (fid,file['sha256'],page,VERSION)).fetchone()
-            if old:return self.load(cid,fid,old[0])
+            if old:
+                cached=self.load(cid,fid,old[0])
+                # Installing OCR support or restoring its language pack should
+                # recover on the next question without re-uploading the source.
+                if cached.get('coverage',{}).get('title_block_ocr',{}).get('status')!='unavailable':return cached
         run_id='DRAW_'+uuid4().hex
         def start(db):db.execute('INSERT INTO drawing_runs VALUES(?,?,?,?,?,?,?)',(run_id,fid,file['sha256'],page,VERSION,'pending','{}'))
         self.mutate(cid,fid,file['sha256'],start)

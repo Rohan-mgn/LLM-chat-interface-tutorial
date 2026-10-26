@@ -5,10 +5,13 @@ import asyncio
 from contextlib import closing, nullcontext
 import hashlib
 import json
+import logging
 import math
 import os
 import re
 import time
+import httpx
+import ollama
 from threading import BoundedSemaphore
 from .model_provider import ModelProvider, EMBED_MODEL
 from .vector_cache import VectorCache
@@ -23,6 +26,22 @@ from .documents import extract, PARSER_VERSION
 
 PIPELINE = f"{PARSER_VERSION}:tokens350:parent-v2:hybrid-rrf60"
 from .answering import ANSWER_INSTRUCTIONS as RAG_INSTRUCTIONS
+
+logger = logging.getLogger(__name__)
+
+
+def indexing_error(error):
+    if isinstance(error, (ConnectionError, httpx.NetworkError)):
+        return "Cannot reach Ollama. Start Ollama or wait for its update/restart to finish, then choose Re-index. Extracted text remains available."
+    if isinstance(error, (TimeoutError, httpx.TimeoutException)):
+        return "Ollama timed out while indexing. Wait for the model to finish loading or other model jobs to finish, then choose Re-index. Extracted text remains available."
+    if isinstance(error, ollama.ResponseError):
+        if error.status_code == 404:
+            return f"Ollama could not find embedding model {EMBED_MODEL}. Restore the configured model, then choose Re-index."
+        return "Ollama rejected the embedding request. Check the Ollama server logs, then choose Re-index. Extracted text remains available."
+    if isinstance(error, ValueError):
+        return str(error)
+    return "Indexing failed. Check the application server logs, then choose Re-index."
 
 def make_chunks(sections):
     """Small children retain structural locations; table rows remain indivisible."""
@@ -283,7 +302,8 @@ class Rag:
             self.state(fid,"failed","Indexing interrupted. Choose Re-index; extracted tools may remain available.")
             raise
         except Exception as error:
-            message=str(error) if isinstance(error,ValueError) else "Indexing failed. Check the document and Ollama, then Re-index."
+            logger.exception("Document indexing failed (file_id=%s)", fid)
+            message = indexing_error(error)
             self.state(fid,"failed",message[:300])
         finally:
             if build:
