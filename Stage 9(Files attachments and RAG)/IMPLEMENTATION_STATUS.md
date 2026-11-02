@@ -1,5 +1,132 @@
 # Stage 9 implementation status
 
+## Compact labels, shared title cells and multiple drawing numbers
+
+`drawing-native-v8` recognizes joined labels such as `DWG.No.`, `JOB No.` and
+company-prefixed `DRG. No.`. Ruled cells also use straight polyline borders and
+small CAD border gaps. Shared project/drawing-title cells are split at their
+labels so neither answer includes the other label or value. Reference-drawing
+tables are excluded from the current drawing identity.
+
+Segmented drawing numbers retain their source components and are displayed with
+hyphens; an adjacent labeled sheet column is retained as `SHT` plus its value.
+Company-prefixed drawing numbers are reported separately with their source label,
+instead of being confused with the primary drawing number. Native facility and
+location headings can be read from a client cell aligned with an otherwise
+identified JOB/DWG/REV title block. No document names or expected values are
+hardcoded into extraction.
+
+Visually checked results for the new PDFs:
+
+| Field | `5. 1134-C 1.pdf` | `6214-B-13241-001-VER-C0300.pdf` |
+| --- | --- | --- |
+| Project | MNW PROCESS PLATFORM BOMBAY HIGH FIELD | LIFE EXTENSION OF WELL PLATFORM-03 |
+| Drawing title | PIPING AND INSTRUMENTATION DIAGRAM FUEL GAS CONDITIONING SKID | PIPING & INSTRUMENTATION DIAGRAM FIRE FIGHTING SYSTEM WI-2 WELL PLATFORM |
+| Project/job number | 4937 (`JOB No.`) | 6214 (`NPCC JOB No.`) |
+| Drawing number | 1134-C | LEWP-B-170-1141 SHT001 |
+| Revision | 6 | 3 |
+
+The NPCC drawing number is separately reported as `6214-B-13241 SHT001`.
+`A792-170-16-47-1002` belongs to the reference-drawings table and is not this
+drawing's number. `page_12.pdf` retains the previously verified five fields.
+Restart Stage 9 and ask again; the versioned extraction cache refreshes without
+re-uploading or embedding re-indexing. Historical answers remain unchanged.
+
+`tests/check_drawing_layouts.py` covers compact labels, polyline borders, separate
+title bands, reference-table exclusion, and combined streamed/saved chat evidence
+for all three PDFs. Set `DRAWING_LAYOUT_FIXTURE_DIR` to their directory to enable
+the supplied-file test.
+Validation: all 50 tests across layouts, selection, OCR, metadata, drawing analysis
+and drawing safety passed with all supplied-file fixture settings enabled.
+Supplemental worker checks for pages 16, 17 and 19 also matched their previously
+verified five fields. The full repository and browser suites were not rerun.
+
+## Current attachment scope and mixed title blocks
+
+Drawing requests now prioritize an explicit selected filename, then PDFs attached
+to the current message. A generic question no longer silently narrows multiple
+selected PDFs to the previous drawing. Explicit follow-ups can reuse the prior
+scope; named follow-ups retain the requested metadata fields while changing the
+source. A named PDF that is not selected produces a clarification instead of an
+answer from another drawing. Changing documents resets the default page to 1.
+
+`drawing-native-v7` supports `DWG NO` and `JOB CODE`, retains parenthesized drawing
+identifiers, and distinguishes `OWNER DWG NO` from the primary drawing number.
+A prominent standalone project heading is supported within a ruled title-block
+cell immediately above a labeled drawing-number row. Same-cell values accommodate
+small font-box overlap with the borders. Missing title-block fields can use OCR
+even when other fields have native text. Native words take precedence at overlapping
+coordinates, so native `PART 1` cannot become OCR `PART I`. Mixed evidence retains
+source coordinates and OCR provenance; revision-table checks run after merging.
+
+The supplied `page_12.pdf` was visually checked and yields:
+
+- Project: `SAKURA PROJECT`
+- Drawing title: `PIPING & INSTRUMENTATION DIAGRAM BATTERY LIMIT DIAGRAM PART 1`
+- Project number: `0-8988-20-0000` (explicitly identified as `JOB CODE`)
+- Drawing number: `D-A000-1225-0101 (A000)`
+- Revision: `1A`
+
+The separate owner drawing number is `MTP/CAV/P902/70000/009`; it does not replace
+the primary drawing number. The previously supplied C20001 drawing still yields
+the four verified values below and no separately labeled project number.
+Restart Stage 9 and ask again with the intended PDF selected; versioned caches
+refresh extraction without re-uploading or embedding re-indexing.
+
+`tests/check_drawing_selection.py` covers attachment precedence, explicit filename
+precedence, missing selections, ambiguous generic questions, named follow-ups,
+native/OCR word merging, and streamed/saved evidence for the supplied page 12.
+Set `DRAWING_MIXED_FIXTURE` to that PDF to enable its real-file regression.
+Validation: all 46 focused checks passed across selection, OCR, metadata, drawing
+analysis and drawing safety, with all three real-file fixture settings enabled.
+The first run's only failure was an assertion expecting an unescaped filename
+in Markdown; the saved answer and evidence were correct. That assertion was
+corrected and the real-file test passed on rerun. The full repository and browser
+suites were not rerun for this change.
+
+## Outlined title-block lettering and local OCR
+
+`drawing-native-v6` adds a bounded Windows OCR fallback when native extraction
+finds no usable metadata. It locates labels in the lower-right page region and
+reads a tighter ruled title-block region. Four joined borders are required for a
+cell, so strokes inside outlined letters cannot masquerade as table boundaries.
+The standalone `TITLE` label is supported alongside `DRAWING TITLE`.
+
+The supplied `C20001-HS-NQL-PID-2077.pdf` yields:
+
+- Project: `NEW LQ & REVAMP AT NQ COMPLEX (NLRNC-RT2) PROJECT`
+- Drawing title: `PIPING AND INSTRUMENTATION DIAGRAM LQ & TG SPRINKLER SYSTEM LEVEL 1 NQL PLATFORM`
+- Drawing number: `C20001-HS-NQL-PID-2077`
+- Revision: `1`
+- Project number: unresolved; no separate labeled project-number value was found.
+  The drawing-number prefix is not substituted for an absent field.
+
+OCR runs locally using the Windows English language pack and the platform-specific
+bindings pinned in `requirements-drawing.txt`. It retains page coordinates,
+source IDs and OCR provenance; responses disclose that transcription came from
+OCR. This is not full-page OCR or independent verification of engineering content.
+The worker's existing process, memory and time limits still apply. Unsupported
+platforms or missing OCR support produce an explicit availability explanation.
+
+Restart Stage 9 to load the new worker module and its reload watch entry, then ask
+the question again. Versioned caches invalidate older extraction results;
+unavailable OCR attempts are retried after support is restored. Re-uploading or
+embedding re-indexing is unnecessary, and historical answers are not rewritten.
+
+For the real-file chat regression, set `DRAWING_OUTLINE_FIXTURE` to the supplied
+PDF and run `tests/check_drawing_ocr.py`. Set `DRAWING_FIXTURE_DIR` to the earlier
+page-PDF directory to include those cases in `tests/check_drawing_metadata.py`.
+
+Validation: all 40 tests across OCR, metadata, drawing analysis and drawing safety
+passed with both real-file fixture settings enabled. Additional worker checks for
+pages 16, 17 and 19 matched their visually verified metadata, completing coverage
+of the earlier pages 13 through 23. `pip check` reported no broken requirements.
+The standalone reload check passed every restart and ignore assertion, including
+the new OCR module; its exit was nonzero because sandbox permissions prevented
+stopping its temporary server. The verified test process tree was subsequently
+stopped with elevated permissions and its isolated fixture removed.
+The full repository and browser suites were not rerun for this change.
+
 ## Overprinted title blocks and drawing sheet identifiers
 
 The `drawing-native-v5` extractor removes overlapping identical native glyphs

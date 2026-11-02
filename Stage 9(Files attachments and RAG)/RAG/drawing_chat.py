@@ -1,6 +1,7 @@
 """Production routing for source-bound drawing questions, before text counters."""
 import json
 import re
+from contextlib import closing
 from .drawings import Drawings
 from .operations import previous_reply
 from .claim_gate import escape
@@ -36,8 +37,8 @@ def intent(question):
     return None
 
 
-def metadata_answer(data,question):
-    requested=metadata_fields(question) or ['revision']
+def metadata_answer(data,question,requested=None):
+    requested=requested or metadata_fields(question) or ['revision']
     answers=[];regions=[];results={}
     for field in requested:
         candidates=[f for f in data['fields'] if f['key']==field]
@@ -45,6 +46,9 @@ def metadata_answer(data,question):
         if observed and len({f['value'] for f in observed})==1:
             value=observed[0]['value']
             answer=f"{field.replace('_',' ').capitalize()}: **{escape(value)}**."
+            source_labels={f['source_label'] for f in observed if f.get('source_label')}
+            if field=='project_number' and len(source_labels)==1:
+                answer=answer[:-1]+' (labeled '+escape(next(iter(source_labels)))+').'
             if len(requested)==1 and re.search(r'what does\s+\w+\s+mean',question,re.I):answer=f"**{escape(value)}** is the {field.replace('_',' ')} shown in this drawing's title block."
             regions.extend(observed+[region for finding in observed for region in finding.get('corroborating_regions',[])])
         else:
@@ -56,9 +60,18 @@ def metadata_answer(data,question):
             elif ocr.get('status')=='unavailable':
                 answer=f"The {field.replace('_',' ')} is unresolved. "+ocr['reason']
         answers.append(answer);results[field]={'value':value,'fields':candidates}
-    if any(f.get('origin')=='windows_ocr' for f in regions):
-        answers.append('These fields were read from the rendered title block using OCR. Inspect the original evidence region to verify the transcription.')
+    alternatives=[]
+    if 'drawing_number' in requested:
+        for field in data['fields']:
+            if field['key']!='alternate_drawing_number' or field['status']!='observed' or field['value'] is None:continue
+            label=field.get('source_label','Alternate drawing number')
+            if (label,field['value']) in alternatives:continue
+            alternatives.append((label,field['value']));regions.append(field)
+            answers.append(escape(label)+': **'+escape(field['value'])+'**.')
+    if any(f.get('origin') in ('windows_ocr','mixed_native_ocr') for f in regions):
+        answers.append('Some title-block text was read using OCR. Inspect the original evidence region to verify the transcription.')
     details={'field_results':results}
+    if alternatives:details['alternate_drawing_numbers']=[{'label':label,'value':value} for label,value in alternatives]
     if len(requested)==1:details.update(field=requested[0],**results[requested[0]])
     return '\n\n'.join(answers),regions,details
 
@@ -92,9 +105,20 @@ async def prepare(docs,job,question,files,_kind=None):
     if not kind and context and re.search(r'\b(what does|what about|same|that|its)\b',question,re.I):kind='metadata'
     if not kind:return None
     named=[f for f in pdfs if f['original_filename'].casefold() in question.casefold()]
+    unnamed=question.casefold()
+    for file in files:unnamed=unnamed.replace(file['original_filename'].casefold(),'')
+    missing=re.findall(r'[\w.-]+\.pdf\b',unnamed)
+    if missing:
+        return {'sources':[],'tools':[],'direct':'Select or attach the requested PDF before asking again: '+', '.join(escape(n) for n in missing)+'.',
+            'instructions':'','debug':{'route':'DRAWING_AMBIGUITY'}}
     selected=named
     all_selected=bool(re.search(r'\b(all|across|each|these|drawings|pdfs)\b',question,re.I))
-    if not selected and context and not all_selected:
+    with closing(docs.connect()) as db:
+        attached={r[0] for r in db.execute('SELECT file_id FROM message_files WHERE message_id=?',(job['user_message_id'],))}
+    if not selected and not all_selected:
+        selected=[f for f in pdfs if f['id'] in attached]
+    followup=bool(re.search(r'\b(its|that|same|previous|what about|what does)\b',question,re.I))
+    if not selected and context and not all_selected and followup:
         selected=[f for f in pdfs if f['id'] in context['files']]
         if any(f['sha256']!=context['files'][f['id']] for f in selected):
             raise ValueError('The earlier drawing changed. Identify the current drawing and operation.')
@@ -105,7 +129,11 @@ async def prepare(docs,job,question,files,_kind=None):
     clean=question
     for f in files:clean=clean.replace(f['original_filename'],'')
     page_match=re.search(r'\bpage\s+(\d+)\b',clean,re.I)
-    page=int(page_match[1]) if page_match else (context.get('page',1) if context and not named else 1)
+    same_scope=context and {f['id'] for f in selected}==set(context['files'])
+    page=int(page_match[1]) if page_match else (context.get('page',1) if same_scope and followup and not named else 1)
+    requested_fields=metadata_fields(question)
+    if kind=='metadata' and not requested_fields and followup and context:
+        requested_fields=context.get('metadata_fields') or metadata_fields(json.loads(previous['details']).get('original_query',''))
     service=Drawings(docs);answers=[];tools=[]
     for file in selected:
         job['queue'].put_nowait({'type':'status','message':'Inspecting native drawing geometry and title-block evidence...'})
@@ -127,7 +155,7 @@ async def prepare(docs,job,question,files,_kind=None):
         location=f"{file['original_filename']} · PDF page {page}"
         regions=[];result={'page':page,'analysis_id':data['id'],'geometry_processed':True,'coverage':data['coverage']}
         if kind=='metadata':
-            answer,regions,fields=metadata_answer(data,question);result.update(fields)
+            answer,regions,fields=metadata_answer(data,question,requested_fields);result.update(fields)
         elif kind=='symbols':
             templates=service.templates(job['conversation_id'],file['id'])
             matching=[key for key,t in templates.items() if any(alias in question.casefold() for alias in [t['name'].casefold(),*[a.casefold() for a in t.get('aliases',[])]])]
@@ -185,5 +213,5 @@ async def prepare(docs,job,question,files,_kind=None):
     return {'sources':[],'tools':tools,'direct':'\n\n'.join(answers),'instructions':'',
         'debug':{'route':'DRAWING_'+kind.upper(),'original_query':question,
             'drawing_unavailable':job.get('drawing_unavailable',[]),
-            'drawing_context':{'files':{f['id']:f['sha256'] for f in selected},'page':page,'kind':kind},
+            'drawing_context':{'files':{f['id']:f['sha256'] for f in selected},'page':page,'kind':kind,'metadata_fields':requested_fields},
             'claim_gate':{'before_release':True,'method':'deterministic_drawing_tool','independent_semantic_verification':False}}}

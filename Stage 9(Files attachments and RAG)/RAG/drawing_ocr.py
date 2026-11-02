@@ -74,7 +74,7 @@ async def title_block_words(path, page):
     # the labels beside small values, avoiding adjacent diagrams and tables.
     coarse = await read_region(path, page, bounds, scale)
     cells = []
-    for field in title_fields({**page, 'words': coarse}):
+    for field in title_fields({**page, 'words': merge_words(page['words'], coarse)}):
         for region in (field['label_bbox'],field['bbox']):
             cell = ruled_cell(page, region)
             if cell and contains(bounds, cell, .5) and cell not in cells:
@@ -89,6 +89,17 @@ async def title_block_words(path, page):
     return await read_region(path, page, region, scale), [region]
 
 
+def merge_words(native, recognized):
+    """Use native glyph text wherever OCR reads the same physical word."""
+    result=list(native)
+    for word in recognized:
+        a,b,c,d=word['bbox'];area=max(.01,(c-a)*(d-b))
+        overlap=sum(max(0,min(c,w['bbox'][2])-max(a,w['bbox'][0]))*
+                    max(0,min(d,w['bbox'][3])-max(b,w['bbox'][1])) for w in native)
+        if overlap<area*.5:result.append(word)
+    return result
+
+
 def supplement_title_block(path, page):
     from .drawing_extract import title_fields
     try:
@@ -98,11 +109,16 @@ def supplement_title_block(path, page):
         logger.warning('Title-block OCR unavailable: %s', type(error).__name__)
         page['coverage']['title_block_ocr'] = {'status': 'unavailable', 'reason': reason}
         return
-    fields = title_fields({**page, 'words': words})
+    combined=merge_words(page.get('words',[]),words)
+    fields = title_fields({**page, 'words': combined})
+    ocr_ids={w['id'] for w in combined if w.get('origin')=='windows_ocr'}
+    existing={f['key'] for f in page['fields'] if f['value'] is not None or f['status']=='conflicting'}
+    fields=[f for f in fields if f['key'] not in existing]
     for field in fields:
-        field['method'] = field['method'].replace('native_text', 'ocr_text')
-        field['origin'] = 'windows_ocr'
-    page['words'].extend(words)
+        if ocr_ids.intersection(field['source_ids']):
+            field['method'] = field['method'].replace('native_text', 'ocr_text')
+            field['origin'] = 'windows_ocr' if set(field['source_ids'])<=ocr_ids else 'mixed_native_ocr'
+    page['words']=combined
     page['fields'].extend(fields)
     page['coverage']['title_block_ocr'] = {
         'status': 'completed', 'engine': 'Windows OCR', 'language': 'en-US',
