@@ -741,4 +741,4 @@ API, tests and retrieval-evaluation instructions.
 
 Use **Attach files**, wait for indexing, and select documents under **Files in this chat**.
 Images support preview/download; scanned PDFs require OCR, which is not included.
-Stage 9 is in progress
+Stage 9 is still in progress
